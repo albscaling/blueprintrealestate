@@ -1,0 +1,169 @@
+<script>
+	import { onMount } from 'svelte';
+	import { supabase } from '$lib/supabaseClient';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import { extractRole } from '$lib/services/auth';
+	import { page } from '$app/stores';
+
+	let user = null;
+	let activeTab = 'pending';
+	let pending = [];
+	let approved = [];
+	let declined = [];
+	let loading = true;
+
+	async function checkAuth() {
+		const { data: authData } = await supabase.auth.getUser();
+		user = authData?.user || null;
+		const role = extractRole(user);
+		if (!user || role !== 'agent') {
+			goto(resolve('/login'));
+			return;
+		}
+
+		// Fetch requests client-side
+		await loadRequests();
+	}
+
+	async function loadRequests() {
+		loading = true;
+		const { data: requests } = await supabase
+			.from('property_requests')
+			.select('*')
+			.eq('agent_id', user.id)
+			.order('created_at', { ascending: false });
+
+		pending = requests?.filter((r) => r.status === 'pending') || [];
+		approved = requests?.filter((r) => r.status === 'approved') || [];
+		declined = requests?.filter((r) => r.status === 'declined') || [];
+		loading = false;
+	}
+
+	onMount(checkAuth);
+
+	$: tabs = [
+		{ id: 'pending', label: 'Pending', count: pending.length },
+		{ id: 'approved', label: 'Approved', count: approved.length },
+		{ id: 'declined', label: 'Declined', count: declined.length }
+	];
+
+	$: currentRequests =
+		activeTab === 'pending' ? pending : activeTab === 'approved' ? approved : declined;
+</script>
+
+<section class="mx-auto max-w-4xl space-y-6 px-4 py-12 sm:px-6 lg:px-8">
+	<div>
+		<a
+			href={resolve(`/agent/${$page.params.name}`)}
+			class="text-sm text-blue-600 hover:text-blue-700">← Back to Dashboard</a
+		>
+		<h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">My Requests</h1>
+		<p class="mt-2 text-slate-600">Track the status of your property submissions</p>
+	</div>
+
+	{#if loading}
+		<div class="rounded-xl border border-slate-200 bg-white p-8 text-center">
+			<p class="text-slate-600">Loading requests...</p>
+		</div>
+	{:else}
+		<div class="border-b border-slate-200">
+			<nav class="-mb-px flex gap-6">
+				{#each tabs as tab (tab.id)}
+					<button
+						type="button"
+						onclick={() => (activeTab = tab.id)}
+						class="border-b-2 px-1 py-4 text-sm font-medium transition {activeTab === tab.id
+							? 'border-blue-600 text-blue-600'
+							: 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900'}"
+					>
+						{tab.label}
+						<span
+							class="ml-2 rounded-full px-2 py-0.5 text-xs {activeTab === tab.id
+								? 'bg-blue-100 text-blue-600'
+								: 'bg-slate-100 text-slate-600'}"
+						>
+							{tab.count}
+						</span>
+					</button>
+				{/each}
+			</nav>
+		</div>
+
+		{#if currentRequests.length === 0}
+			<div class="rounded-xl border border-slate-200 bg-white p-8 text-center">
+				<p class="text-slate-600">No {activeTab} requests.</p>
+			</div>
+		{:else}
+			<div class="space-y-4">
+				{#each currentRequests as req (req.id)}
+					<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+						<div class="flex items-start justify-between">
+							<div class="flex-1">
+								<h3 class="text-lg font-semibold text-slate-900">{req.title}</h3>
+								<p class="mt-1 text-sm text-slate-600">{req.description || 'No description'}</p>
+								<div class="mt-3 flex gap-4 text-sm text-slate-700">
+									<span><strong>Price:</strong> ${req.price?.toLocaleString()}</span>
+									<span><strong>Location:</strong> {req.location || 'N/A'}</span>
+								</div>
+								{#if req.image_urls && req.image_urls.length > 0}
+									<div class="mt-2">
+										<p class="text-sm font-medium text-slate-700">
+											Images ({req.image_urls.length}):
+										</p>
+										<div class="mt-1 flex flex-wrap gap-2">
+											{#each req.image_urls as imageUrl, idx (imageUrl)}
+												<a
+													href={imageUrl}
+													target="_blank"
+													class="text-sm text-blue-600 hover:underline"
+												>
+													Image {idx + 1} →
+												</a>
+											{/each}
+										</div>
+									</div>
+								{:else if req.image_url}
+									<div class="mt-2">
+										<a
+											href={req.image_url}
+											target="_blank"
+											class="text-sm text-blue-600 hover:underline"
+										>
+											View Image →
+										</a>
+									</div>
+								{/if}
+								<div class="mt-3 text-xs text-slate-500">
+									Submitted: {new Date(req.created_at).toLocaleDateString()}
+									{#if req.reviewed_at}
+										• Reviewed: {new Date(req.reviewed_at).toLocaleDateString()}
+									{/if}
+								</div>
+							</div>
+							<div>
+								<span
+									class="inline-block rounded-full px-3 py-1 text-xs font-medium {req.status ===
+									'approved'
+										? 'bg-green-100 text-green-800'
+										: req.status === 'declined'
+											? 'bg-red-100 text-red-800'
+											: 'bg-yellow-100 text-yellow-800'}"
+								>
+									{req.status}
+								</span>
+							</div>
+						</div>
+
+						{#if req.status === 'declined' && req.admin_comment}
+							<div class="mt-4 rounded-lg bg-red-50 p-4">
+								<p class="text-sm font-medium text-red-800">Reason for Decline:</p>
+								<p class="mt-1 text-sm text-red-700">{req.admin_comment}</p>
+							</div>
+						{/if}
+					</div>
+				{/each}
+			</div>
+		{/if}
+	{/if}
+</section>
