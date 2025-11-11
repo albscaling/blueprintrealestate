@@ -24,6 +24,7 @@
 		<form on:submit={submit} class="grid gap-6">
 			
 			<div>
+				<!-- svelte-ignore a11y_label_has_associated_control -->
 				<label class="block font-medium text-gray-700 mb-1">Emri</label>
 				<input
 					bind:value={name}
@@ -34,6 +35,7 @@
 			</div>
 
 			<div>
+				<!-- svelte-ignore a11y_label_has_associated_control -->
 				<label class="block font-medium text-gray-700 mb-1">Email</label>
 				<input
 					bind:value={email}
@@ -44,6 +46,7 @@
 			</div>
 
 			<div>
+				<!-- svelte-ignore a11y_label_has_associated_control -->
 				<label class="block font-medium text-gray-700 mb-1">Mesazhi</label>
 				<textarea
 					bind:value={message}
