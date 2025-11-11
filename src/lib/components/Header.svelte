@@ -1,69 +1,32 @@
 <script>
+	import { resolve } from '$app/paths';
 	import logo from '$lib/assets/logo.jpg';
 </script>
 
-<header class="w-full bg-white border-b border-gray-200/70 shadow-sm">
-	<div class="max-w-[1400px] h-[90px] mx-auto px-8 flex items-center justify-between">
-
-		<!-- Logo -->
-		<a href="/" class="flex items-center group">
-			<img 
-				src={logo} 
-				alt="Blueprint Real Estate" 
-				class="h-[65px] object-contain transition-all duration-300 group-hover:scale-[1.03]"
-			/>
-		</a>
-
-		<!-- Navigation links -->
-		<nav class="hidden md:flex gap-6">
-
-			<!-- Navigation Item -->
-			<a href="/" 
-				class="px-4 py-2 text-[1.18rem] font-medium text-[#14223B] tracking-wide rounded-xl 
-					   transition-all duration-300
-					   hover:bg-[#1B3F75] hover:text-white hover:shadow-md"
-			>
-				Kryesore
+<nav class="bg-white shadow">
+	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+		<div class="flex h-20 items-center justify-between">
+			
+			<!-- Logo -->
+			<a href="/" class="flex items-center gap-3">
+				<img src={logo} alt="Logo" class="h-12 w-auto rounded-md" />
+				<span class="font-semibold text-xl">Blueprint Real Estate</span>
 			</a>
 
-			<a href="/galeria" 
-				class="px-4 py-2 text-[1.18rem] font-medium text-[#14223B] tracking-wide rounded-xl 
-					   transition-all duration-300
-					   hover:bg-[#1B3F75] hover:text-white hover:shadow-md"
-			>
-				Galeria
+			<!-- Navigation -->
+			<div class="hidden md:flex gap-10 text-gray-700 font-medium">
+				<a href="/" class="hover:text-blue-600 hover:bg-blue-100 px-4 py-2 rounded-xl transition">Kryesore</a>
+				<a href="/properties" class="hover:text-blue-600 hover:bg-blue-100 px-4 py-2 rounded-xl transition">Prona</a>
+				<a href="/about" class="hover:text-blue-600 hover:bg-blue-100 px-4 py-2 rounded-xl transition">Rreth Nesh</a>
+				<a href="/contact" class="hover:text-blue-600 hover:bg-blue-100 px-4 py-2 rounded-xl transition">Kontakt</a>
+			</div>
+
+			<!-- Admin -->
+			<a
+				href="/admin"
+				class="hidden md:block rounded-xl bg-blue-600 px-5 py-2.5 text-white font-semibold hover:bg-blue-700 transition">
+				Admin
 			</a>
-
-			<a href="/kontakt" 
-				class="px-4 py-2 text-[1.18rem] font-medium text-[#14223B] tracking-wide rounded-xl 
-					   transition-all duration-300
-					   hover:bg-[#1B3F75] hover:text-white hover:shadow-md"
-			>
-				Kontakti
-			</a>
-
-		</nav>
-
-		<!-- Language Switch -->
-		<div class="flex items-center gap-4 text-[1.1rem]">
-
-			<button 
-				class="px-4 py-1.5 rounded-xl font-semibold bg-[#14223B] text-white shadow-sm 
-					   hover:bg-[#1B3F75] transition-all duration-300 hover:shadow-md"
-			>
-				SQ
-			</button>
-
-			<div class="w-px h-6 bg-gray-300"></div>
-
-			<button 
-				class="px-4 py-1.5 rounded-xl font-medium text-[#14223B] border border-[#14223B]/40 
-					   hover:bg-[#14223B] hover:text-white transition-all duration-300 hover:shadow-md"
-			>
-				EN
-			</button>
-
 		</div>
-
 	</div>
-</header>
+</nav>
