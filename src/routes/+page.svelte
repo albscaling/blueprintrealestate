@@ -13,7 +13,7 @@
 <Header />
 
 <!-- HERO SECTION -->
-<section class="relative isolate overflow-hidden bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-900 text-white">
+<section class="relative isolate overflow-hidden bg-linear-to-br from-blue-700 via-indigo-700 to-slate-900 text-white">
 	<div class="absolute inset-0 pointer-events-none">
 		<div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-blue-400/20 blur-3xl"></div>
 		<div class="absolute top-1/2 -right-32 h-96 w-96 rounded-full bg-indigo-400/20 blur-3xl"></div>
@@ -49,6 +49,7 @@
 			</div>
 
 			<!-- CONTACT BUTTON -->
+			<!-- svelte-ignore attribute_illegal_colon -->
 			<a
 				sveltekit:prefetch
 				href="/contact"
@@ -129,6 +130,7 @@
 			Na kontaktoni dhe filloni rrugëtimin tuaj në botën e pasurive të paluajtshme.
 		</p>
 
+		<!-- svelte-ignore attribute_illegal_colon -->
 		<a
 			sveltekit:prefetch
 			href="/contact"
