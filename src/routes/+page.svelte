@@ -6,19 +6,13 @@
 
 	function search(e) {
 		e.preventDefault();
-		if (!query.trim()) {
-			alert("Ju lutem shkruani diçka.");
-			return;
-		}
 		alert(`(Demo) Kërkim: ${query}`);
-		// Or real redirect:
-		// goto(`/search?q=${encodeURIComponent(query)}`);
 	}
 </script>
 
 <Header />
 
-<!-- HERO -->
+<!-- HERO SECTION -->
 <section class="relative isolate overflow-hidden bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-900 text-white">
 	<div class="absolute inset-0 pointer-events-none">
 		<div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-blue-400/20 blur-3xl"></div>
