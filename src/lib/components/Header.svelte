@@ -10,7 +10,6 @@
 			<!-- Logo -->
 			<a href="/" class="flex items-center gap-3">
 				<img src={logo} alt="Logo" class="h-12 w-auto rounded-md" />
-				<span class="font-semibold text-xl">Blueprint Real Estate</span>
 			</a>
 
 			<!-- Navigation -->
