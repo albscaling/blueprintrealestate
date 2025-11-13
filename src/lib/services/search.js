@@ -1,0 +1,155 @@
+// Property search and filtering helpers
+import { supabase } from '$lib/supabaseClient';
+
+/**
+ * Search properties with filters
+ */
+export async function searchProperties({
+	query = '',
+	propertyTypeId = null,
+	rooms = null,
+	priceMin = null,
+	priceMax = null,
+	sortBy = 'created_at',
+	sortOrder = 'desc',
+	limit = 50,
+	offset = 0
+} = {}) {
+	let queryBuilder = supabase
+		.from('properties')
+		.select('*, property_type:property_type_id(id, name, slug, icon)', { count: 'exact' });
+
+	// Text search on location
+	if (query) {
+		queryBuilder = queryBuilder.or(`location.ilike.%${query}%,title.ilike.%${query}%`);
+	}
+
+	// Property type filter
+	if (propertyTypeId) {
+		queryBuilder = queryBuilder.eq('property_type_id', propertyTypeId);
+	}
+
+	// Rooms filter (minimum rooms)
+	if (rooms) {
+		queryBuilder = queryBuilder.gte('rooms', parseInt(rooms));
+	}
+
+	// Price range filter
+	if (priceMin) {
+		queryBuilder = queryBuilder.gte('price', parseFloat(priceMin));
+	}
+	if (priceMax) {
+		queryBuilder = queryBuilder.lte('price', parseFloat(priceMax));
+	}
+
+	// Sorting
+	queryBuilder = queryBuilder.order(sortBy, { ascending: sortOrder === 'asc' });
+
+	// Pagination
+	queryBuilder = queryBuilder.range(offset, offset + limit - 1);
+
+	const { data, error, count } = await queryBuilder;
+
+	return { data: data || [], error, count: count ?? 0 };
+}
+
+/**
+ * Get properties by category/type
+ */
+export async function getPropertiesByType(propertyTypeSlug, limit = 12) {
+	// First resolve the type id by slug to avoid nested filter issues
+	const { data: types } = await supabase
+		.from('property_types')
+		.select('id, slug')
+		.eq('slug', propertyTypeSlug)
+		.limit(1);
+
+	const typeId = types?.[0]?.id;
+	if (!typeId) return { data: [], error: null };
+
+	const { data, error } = await supabase
+		.from('properties')
+		.select('*, property_type:property_type_id(id, name, slug, icon)')
+		.eq('property_type_id', typeId)
+		.limit(limit)
+		.order('created_at', { ascending: false });
+
+	return { data: data || [], error };
+}
+
+/**
+ * Get featured/selected properties
+ */
+export async function getFeaturedProperties(limit = 8) {
+	// For now, get recent high-value properties
+	const { data, error } = await supabase
+		.from('properties')
+		.select('*, property_type:property_type_id(id, name, slug, icon)')
+		.order('price', { ascending: false })
+		.limit(limit);
+
+	return { data: data || [], error };
+}
+
+/**
+ * Get recently listed properties
+ */
+export async function getRecentProperties(limit = 12) {
+	const { data, error } = await supabase
+		.from('properties')
+		.select('*, property_type:property_type_id(id, name, slug, icon)')
+		.order('created_at', { ascending: false })
+		.limit(limit);
+
+	return { data: data || [], error };
+}
+
+/**
+ * Get property by ID
+ */
+export async function getPropertyById(id) {
+	const { data, error } = await supabase
+		.from('properties')
+		.select('*, property_type:property_type_id(id, name, slug, icon)')
+		.eq('id', id)
+		.single();
+
+	return { data, error };
+}
+
+/**
+ * Get properties by agent
+ */
+export async function getPropertiesByAgent(agentId, limit = 50) {
+	const { data, error } = await supabase
+		.from('properties')
+		.select('*, property_type:property_type_id(id, name, slug, icon)')
+		.eq('created_by', agentId)
+		.order('created_at', { ascending: false })
+		.limit(limit);
+
+	return { data: data || [], error };
+}
+
+/**
+ * Get all property types
+ */
+export async function getPropertyTypes() {
+	const { data, error } = await supabase
+		.from('property_types')
+		.select('*')
+		.order('name', { ascending: true });
+
+	return { data: data || [], error };
+}
+
+/**
+ * Sort options for listings
+ */
+export const SORT_OPTIONS = [
+	{ value: 'created_at_desc', label: 'Latest', field: 'created_at', order: 'desc' },
+	{ value: 'price_asc', label: 'Price: Low to High', field: 'price', order: 'asc' },
+	{ value: 'price_desc', label: 'Price: High to Low', field: 'price', order: 'desc' },
+	{ value: 'm2_living_asc', label: 'Living Space: Small to Large', field: 'm2_living', order: 'asc' },
+	{ value: 'm2_living_desc', label: 'Living Space: Large to Small', field: 'm2_living', order: 'desc' }
+];

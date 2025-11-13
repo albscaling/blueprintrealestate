@@ -5,17 +5,49 @@
 	import { resolve } from '$app/paths';
 	import { enhance } from '$app/forms';
 	import { extractRole } from '$lib/services/auth';
+	import Map from '$lib/components/Map.svelte';
+	import { getPropertyTypes } from '$lib/services/search';
+	import { getCurrentUserContact } from '$lib/services/agents';
 
 	export let form;
 
 	let user = null;
 	let accessToken = '';
 	let selectedFiles = [];
+	let imagePreviews = [];
 	let uploading = false;
+	let propertyTypes = [];
+	let selectedLocation = null;
+	let userContact = null;
 
 	function handleFileSelect(event) {
 		const files = Array.from(event.target.files || []);
 		selectedFiles = files;
+		
+		// Generate previews
+		imagePreviews = [];
+		files.forEach((file) => {
+			const reader = new FileReader();
+			reader.onload = (e) => {
+				imagePreviews = [...imagePreviews, { url: e.target.result, name: file.name }];
+			};
+			reader.readAsDataURL(file);
+		});
+	}
+
+	function removePreview(index) {
+		imagePreviews = imagePreviews.filter((_, i) => i !== index);
+		selectedFiles = selectedFiles.filter((_, i) => i !== index);
+		
+		// Update the file input (though it won't visually reflect, the form data will be correct)
+		const dt = new DataTransfer();
+		selectedFiles.forEach(file => dt.items.add(file));
+		const fileInput = document.getElementById('images');
+		if (fileInput) fileInput.files = dt.files;
+	}
+
+	function handleLocationSelect(coords) {
+		selectedLocation = coords;
 	}
 
 	async function checkAuth() {
@@ -28,9 +60,23 @@
 		}
 		const sess = await supabase.auth.getSession();
 		accessToken = sess.data.session?.access_token || '';
+
+		// Load user contact info
+		const { data: contact } = await getCurrentUserContact();
+		userContact = contact;
 	}
 
-	onMount(checkAuth);
+	async function loadPropertyTypes() {
+		const { data } = await getPropertyTypes();
+		if (data) {
+			propertyTypes = data;
+		}
+	}
+
+	onMount(() => {
+		checkAuth();
+		loadPropertyTypes();
+	});
 </script>
 
 <section class="mx-auto max-w-2xl space-y-6 px-4 py-12 sm:px-6 lg:px-8">
@@ -67,52 +113,193 @@
 		{#if accessToken}
 			<input type="hidden" name="access_token" value={accessToken} />
 		{/if}
+		{#if selectedLocation}
+			<input type="hidden" name="latitude" value={selectedLocation.lat} />
+			<input type="hidden" name="longitude" value={selectedLocation.lng} />
+		{/if}
+		{#if userContact}
+			<input type="hidden" name="agent_phone" value={userContact.phone || ''} />
+			<input type="hidden" name="agent_email" value={userContact.email || ''} />
+		{/if}
 
-		<div>
-			<label class="block text-sm font-medium text-slate-700" for="title">Title</label>
-			<input
-				id="title"
-				name="title"
-				required
-				class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
-			/>
-		</div>
-
-		<div>
-			<label class="block text-sm font-medium text-slate-700" for="description">Description</label>
-			<textarea
-				id="description"
-				name="description"
-				rows="4"
-				class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
-			></textarea>
-		</div>
-
-		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+		<!-- Basic Info -->
+		<div class="space-y-4">
+			<h2 class="text-lg font-semibold text-slate-900">Basic Information</h2>
+			
 			<div>
-				<label class="block text-sm font-medium text-slate-700" for="price">Price</label>
+				<label class="block text-sm font-medium text-slate-700" for="title">Property Title *</label>
 				<input
-					id="price"
-					name="price"
-					type="number"
-					min="0"
-					step="0.01"
+					id="title"
+					name="title"
 					required
+					placeholder="e.g., Beautiful 3-bedroom apartment in city center"
 					class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
 				/>
 			</div>
+
 			<div>
-				<label class="block text-sm font-medium text-slate-700" for="location">Location</label>
+				<label class="block text-sm font-medium text-slate-700" for="property_type_id">Property Type *</label>
+				<select
+					id="property_type_id"
+					name="property_type_id"
+					required
+					class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
+				>
+					<option value="">Select a type</option>
+					{#each propertyTypes as type}
+						<option value={type.id}>{type.name}</option>
+					{/each}
+				</select>
+			</div>
+
+			<div>
+				<label class="block text-sm font-medium text-slate-700" for="description">Description</label>
+				<textarea
+					id="description"
+					name="description"
+					rows="4"
+					placeholder="Describe the property features, amenities, condition..."
+					class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
+				></textarea>
+			</div>
+		</div>
+
+		<!-- Property Details -->
+		<div class="space-y-4">
+			<h2 class="text-lg font-semibold text-slate-900">Property Details</h2>
+			
+			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+				<div>
+					<label class="block text-sm font-medium text-slate-700" for="price">Price (€) *</label>
+					<input
+						id="price"
+						name="price"
+						type="number"
+						min="0"
+						step="0.01"
+						required
+						placeholder="250000"
+						class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
+					/>
+				</div>
+				<div>
+					<label class="block text-sm font-medium text-slate-700" for="rooms">Rooms</label>
+					<input
+						id="rooms"
+						name="rooms"
+						type="number"
+						min="0"
+						placeholder="3"
+						class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
+					/>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+				<div>
+					<label class="block text-sm font-medium text-slate-700" for="m2_living">Living Area (m²)</label>
+					<input
+						id="m2_living"
+						name="m2_living"
+						type="number"
+						min="0"
+						step="0.01"
+						placeholder="120.50"
+						class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
+					/>
+				</div>
+				<div>
+					<label class="block text-sm font-medium text-slate-700" for="m2_neto">Net Area (m²)</label>
+					<input
+						id="m2_neto"
+						name="m2_neto"
+						type="number"
+						min="0"
+						step="0.01"
+						placeholder="100.00"
+						class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
+					/>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+				<div>
+					<label class="block text-sm font-medium text-slate-700" for="year_built">Year Built</label>
+					<input
+						id="year_built"
+						name="year_built"
+						type="number"
+						min="1800"
+						max={new Date().getFullYear() + 5}
+						placeholder="2020"
+						class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
+					/>
+				</div>
+				<div>
+					<label class="block text-sm font-medium text-slate-700" for="month_built">Month Built</label>
+					<select
+						id="month_built"
+						name="month_built"
+						class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
+					>
+						<option value="">Select month</option>
+						<option value="1">January</option>
+						<option value="2">February</option>
+						<option value="3">March</option>
+						<option value="4">April</option>
+						<option value="5">May</option>
+						<option value="6">June</option>
+						<option value="7">July</option>
+						<option value="8">August</option>
+						<option value="9">September</option>
+						<option value="10">October</option>
+						<option value="11">November</option>
+						<option value="12">December</option>
+					</select>
+				</div>
+			</div>
+		</div>
+
+		<!-- Location -->
+		<div class="space-y-4">
+			<h2 class="text-lg font-semibold text-slate-900">Location</h2>
+			
+			<div>
+				<label class="block text-sm font-medium text-slate-700" for="location">Address/Location *</label>
 				<input
 					id="location"
 					name="location"
+					required
+					placeholder="Street, City"
 					class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
 				/>
 			</div>
+
+			<div>
+				<div class="block text-sm font-medium text-slate-700 mb-2">
+					Pick Location on Map
+					{#if selectedLocation}
+						<span class="text-green-600 text-xs ml-2">
+							✓ Location selected
+						</span>
+					{/if}
+				</div>
+				<div class="h-96 rounded-lg overflow-hidden border border-slate-300">
+					<Map 
+						interactive={true}
+						latitude={42.0687}
+						longitude={19.5126}
+						zoom={12}
+						onLocationSelect={handleLocationSelect}
+					/>
+				</div>
+				<p class="mt-1 text-xs text-slate-500">Click on the map to set the property location</p>
+			</div>
 		</div>
 
+		<!-- Property Images -->
 		<div>
-			<label class="block text-sm font-medium text-slate-700" for="images">
+			<label class="block text-sm font-medium text-slate-700 mb-2" for="images">
 				Property Images (Multiple)
 			</label>
 			<input
@@ -122,16 +309,41 @@
 				accept="image/*"
 				multiple
 				onchange={handleFileSelect}
-				class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
+				class="mt-1 w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
 			/>
-			{#if selectedFiles.length > 0}
+			
+			{#if imagePreviews.length > 0}
+				<div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-4">
+					{#each imagePreviews as preview, index}
+						<div class="relative group">
+							<img
+								src={preview.url}
+								alt={preview.name}
+								class="w-full h-32 object-cover rounded-lg border-2 border-slate-200"
+							/>
+							<button
+								type="button"
+								onclick={() => removePreview(index)}
+								class="absolute top-2 right-2 bg-red-600 text-white rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-700"
+								title="Remove image"
+							>
+								<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+								</svg>
+							</button>
+							<p class="mt-1 text-xs text-slate-600 truncate">{preview.name}</p>
+						</div>
+					{/each}
+				</div>
 				<p class="mt-2 text-sm text-slate-600">
-					{selectedFiles.length} file{selectedFiles.length > 1 ? 's' : ''} selected
+					{imagePreviews.length} image{imagePreviews.length > 1 ? 's' : ''} selected
 				</p>
+			{:else}
+				<p class="mt-2 text-sm text-slate-500">No images selected</p>
 			{/if}
 		</div>
 
-		<div class="flex justify-end gap-3">
+		<div class="flex justify-end gap-3 pt-4 border-t border-slate-200">
 			<a
 				href={resolve('/admin')}
 				class="rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"

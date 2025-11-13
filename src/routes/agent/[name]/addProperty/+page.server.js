@@ -19,9 +19,19 @@ export const actions = {
 		const description = form.get('description')?.toString().trim();
 		const priceRaw = form.get('price')?.toString().trim();
 		const location = form.get('location')?.toString().trim();
+		const property_type_id = form.get('property_type_id')?.toString();
+		const rooms = form.get('rooms')?.toString();
+		const m2_living = form.get('m2_living')?.toString();
+		const m2_neto = form.get('m2_neto')?.toString();
+		const year_built = form.get('year_built')?.toString();
+		const month_built = form.get('month_built')?.toString();
+		const latitude = form.get('latitude')?.toString();
+		const longitude = form.get('longitude')?.toString();
+		const agent_phone = form.get('agent_phone')?.toString().trim();
+		const agent_email = form.get('agent_email')?.toString().trim();
 
-		if (!title || !priceRaw) {
-			return fail(400, { message: 'Title and price are required' });
+		if (!title || !priceRaw || !property_type_id || !location) {
+			return fail(400, { message: 'Title, price, property type, and location are required' });
 		}
 
 		const price = Number(priceRaw);
@@ -64,17 +74,32 @@ export const actions = {
 			}
 		});
 
-		// Create a property request with image_urls array
-		const { error } = await supabaseWithAuth.from('property_requests').insert({
+		// Build property request object
+		const propertyData = {
 			title,
 			description,
 			price,
 			location,
 			image_urls: imageUrls,
+			property_type_id,
 			agent_id: user.id,
 			status: 'pending',
 			created_at: new Date().toISOString()
-		});
+		};
+
+		// Add optional fields if provided
+		if (rooms) propertyData.rooms = parseInt(rooms);
+		if (m2_living) propertyData.m2_living = parseFloat(m2_living);
+		if (m2_neto) propertyData.m2_neto = parseFloat(m2_neto);
+		if (year_built) propertyData.year_built = parseInt(year_built);
+		if (month_built) propertyData.month_built = parseInt(month_built);
+		if (latitude) propertyData.latitude = parseFloat(latitude);
+		if (longitude) propertyData.longitude = parseFloat(longitude);
+		if (agent_phone) propertyData.agent_phone = agent_phone;
+		if (agent_email) propertyData.agent_email = agent_email;
+
+		// Create a property request
+		const { error } = await supabaseWithAuth.from('property_requests').insert(propertyData);
 
 		if (error) {
 			return fail(500, { message: error.message });

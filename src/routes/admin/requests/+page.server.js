@@ -42,15 +42,29 @@ export const actions = {
 			.update({ status: 'approved', reviewed_at: new Date().toISOString() })
 			.eq('id', requestId);
 
-		// Insert into properties with image_urls array
-		await supabaseWithAuth.from('properties').insert({
+		// Insert into properties with all fields from the request
+		const propertyData = {
 			title: req.title,
 			description: req.description,
 			price: req.price,
 			location: req.location,
 			image_urls: req.image_urls || [],
-			created_by: req.agent_id
-		});
+			created_by: req.agent_id,
+			property_type_id: req.property_type_id
+		};
+
+		// Add optional fields if they exist
+		if (req.rooms) propertyData.rooms = req.rooms;
+		if (req.m2_living) propertyData.m2_living = req.m2_living;
+		if (req.m2_neto) propertyData.m2_neto = req.m2_neto;
+		if (req.year_built) propertyData.year_built = req.year_built;
+		if (req.month_built) propertyData.month_built = req.month_built;
+		if (req.latitude) propertyData.latitude = req.latitude;
+		if (req.longitude) propertyData.longitude = req.longitude;
+		if (req.agent_phone) propertyData.agent_phone = req.agent_phone;
+		if (req.agent_email) propertyData.agent_email = req.agent_email;
+
+		await supabaseWithAuth.from('properties').insert(propertyData);
 
 		return { success: true };
 	},

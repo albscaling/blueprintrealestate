@@ -56,38 +56,41 @@
 				{/if}
 
 				<div>
-					<label class="block font-medium text-gray-700 mb-1">Emri</label>
+					<label for="contact-name" class="block font-medium text-gray-700 mb-1">Emri</label>
 					<input
+						id="contact-name"
 						bind:value={name}
 						type="text"
-						class="w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none"
+						class="w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-slate-600 outline-none"
 						required
 					/>
 				</div>
 
 				<div>
-					<label class="block font-medium text-gray-700 mb-1">Email</label>
+					<label for="contact-email" class="block font-medium text-gray-700 mb-1">Email</label>
 					<input
+						id="contact-email"
 						bind:value={email}
 						type="email"
-						class="w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none"
+						class="w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-slate-600 outline-none"
 						required
 					/>
 				</div>
 
 				<div>
-					<label class="block font-medium text-gray-700 mb-1">Mesazhi</label>
+					<label for="contact-message" class="block font-medium text-gray-700 mb-1">Mesazhi</label>
 					<textarea
+						id="contact-message"
 						bind:value={message}
 						rows="6"
-						class="w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none"
+						class="w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-slate-600 outline-none"
 						required
 					></textarea>
 				</div>
 
 				<button
 					type="submit"
-					class="rounded-xl bg-blue-600 text-white font-semibold px-6 py-3 hover:bg-blue-700 transition disabled:opacity-60"
+					class="rounded-xl bg-slate-800 text-white font-semibold px-6 py-3 hover:bg-slate-700 transition disabled:opacity-60"
 					disabled={sending}
 				>
 					{sending ? 'Dërgo...' : 'Dërgo mesazhin →'}

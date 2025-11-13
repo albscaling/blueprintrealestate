@@ -1,141 +1,233 @@
 <script>
-	import Header from '$lib/components/Header.svelte';
-	import { goto } from '$app/navigation';
+	import { onMount } from 'svelte';
+	import Navigation from '$lib/components/Navigation.svelte';
+	import Footer from '$lib/components/Footer.svelte';
+	import SearchBar from '$lib/components/SearchBar.svelte';
+	import PropertyCard from '$lib/components/PropertyCard.svelte';
+	import { getPropertyTypes, getFeaturedProperties, getRecentProperties, getPropertiesByType } from '$lib/services/search';
 
-	let query = '';
+	let propertyTypes = [];
+	let featuredProperties = [];
+	let recentProperties = [];
+	let propertiesByType = {};
+	let loading = true;
 
-	function search(e) {
-		e.preventDefault();
-		alert(`(Demo) Kërkim: ${query}`);
+	async function loadData() {
+		// Load property types
+		const typesResult = await getPropertyTypes();
+		if (typesResult.data) {
+			propertyTypes = typesResult.data;
+		}
+
+		// Load featured properties
+		const featuredResult = await getFeaturedProperties(6);
+		if (featuredResult.data) {
+			featuredProperties = featuredResult.data;
+		}
+
+		// Load recent properties
+		const recentResult = await getRecentProperties(6);
+		if (recentResult.data) {
+			recentProperties = recentResult.data;
+		}
+
+		// Load properties by type (first 4 properties for each type)
+		for (const type of propertyTypes.slice(0, 4)) {
+			const result = await getPropertiesByType(type.slug, 4);
+			if (result.data && result.data.length > 0) {
+				propertiesByType[type.slug] = {
+					type,
+					properties: result.data
+				};
+			}
+		}
+
+		loading = false;
 	}
+
+	onMount(loadData);
 </script>
 
-<Header />
+<svelte:head>
+	<title>Blueprint Real Estate | Find Your Dream Property</title>
+	<meta name="description" content="Search and discover the perfect property in Albania. Browse apartments, houses, villas, and commercial real estate." />
+</svelte:head>
 
-<!-- HERO SECTION -->
-<section class="relative isolate overflow-hidden bg-linear-to-br from-blue-700 via-indigo-700 to-slate-900 text-white">
-	<div class="absolute inset-0 pointer-events-none">
-		<div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-blue-400/20 blur-3xl"></div>
-		<div class="absolute top-1/2 -right-32 h-96 w-96 rounded-full bg-indigo-400/20 blur-3xl"></div>
-	</div>
+<div class="min-h-screen bg-slate-50">
+	<Navigation variant="public" />
 
-	<div class="relative mx-auto max-w-7xl px-4 py-40 sm:px-6 lg:px-8">
-		<div class="max-w-2xl">
-			<h1 class="text-5xl font-extrabold tracking-tight sm:text-6xl">
-				Zgjidhje të zgjuara për blerje, shitje dhe investime
-			</h1>
-
-			<p class="mt-6 text-lg text-blue-100">
-				Ne i japim formë të ardhmes së pronës suaj me analiza të sakta, listime të përzgjedhura dhe
-				mjete moderne për tregun shqiptar.
-			</p>
-
-			<div class="mt-10 flex flex-col sm:flex-row gap-4">
-				<!-- SEARCH -->
-				<form on:submit={search} class="flex-1 flex gap-4">
-					<input
-						bind:value={query}
-						type="text"
-						placeholder="Kërko sipas qytetit, llojit të pronës..."
-						class="flex-1 rounded-xl bg-white/10 border border-white/30 px-4 py-3 text-white backdrop-blur focus:ring-2 focus:ring-blue-300 placeholder-white/60"
-					/>
-
-					<button
-						type="submit"
-						class="rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50 transition">
-						Kërko
-					</button>
-				</form>
-			</div>
-
-			<!-- CONTACT BUTTON -->
-			<!-- svelte-ignore attribute_illegal_colon -->
-			<a
-				sveltekit:prefetch
-				href="/contact"
-				class="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-500 px-7 py-3 font-semibold text-white shadow hover:bg-blue-600 transition">
-				Na kontaktoni
-				<span class="text-xl">→</span>
-			</a>
+	<!-- HERO SECTION with subtle gradient, accents, and details -->
+	<section class="relative isolate overflow-hidden bg-linear-to-b from-slate-50 via-slate-100 to-slate-50 text-slate-800">
+		<!-- Decorative blurred accents -->
+		<div class="pointer-events-none absolute inset-x-0 -top-20 flex justify-center" aria-hidden="true">
+			<div class="h-48 w-48 rounded-full bg-emerald-200/40 blur-3xl"></div>
 		</div>
-	</div>
-</section>
-
-<!-- WHY BLUEPRINT -->
-<section class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-	<h2 class="text-3xl font-bold mb-6">Pse Blueprint Real Estate?</h2>
-
-	<p class="text-gray-600 max-w-3xl">
-		Blueprint Real Estate ndihmon blerësit, shitësit dhe investitorët të marrin vendime të sigurta falë
-		analizave të sakta dhe sinjaleve të tregut në kohë reale.
-	</p>
-
-	<div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-		<div class="rounded-2xl border p-6 bg-white shadow hover:shadow-md transition">
-			<h3 class="text-xl font-semibold mb-2">Analiza Inteligjente</h3>
-			<p class="text-gray-600">Zbuloni zona me potencial të lartë dhe tendenca të çmimeve.</p>
+		<div class="pointer-events-none absolute -right-10 top-1/3" aria-hidden="true">
+			<div class="h-40 w-40 rounded-full bg-indigo-200/40 blur-3xl"></div>
 		</div>
+		<div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+			<div class="mx-auto max-w-4xl text-center">
+				<span class="inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 backdrop-blur">
+					<span>✨</span> Trusted local marketplace
+				</span>
+				<h1 class="mt-4 text-5xl font-extrabold tracking-tight sm:text-6xl">
+					Find Your Dream Property
+				</h1>
 
-		<div class="rounded-2xl border p-6 bg-white shadow hover:shadow-md transition">
-			<h3 class="text-xl font-semibold mb-2">Eksperiencë Moderne</h3>
-			<p class="text-gray-600">Platformë intuitive dhe funksionale për të gjithë përdoruesit.</p>
-		</div>
+				<p class="mt-5 text-lg text-slate-600">
+					Discover homes, apartments, and commercial spaces across Albania—with clear details and modern search.
+				</p>
 
-		<div class="rounded-2xl border p-6 bg-white shadow hover:shadow-md transition">
-			<h3 class="text-xl font-semibold mb-2">Siguri & Privatësi</h3>
-			<p class="text-gray-600">Të dhënat ruhen dhe trajtohen me standarde të larta sigurie.</p>
-		</div>
-	</div>
-</section>
-
-<!-- FEATURED -->
-<section class="bg-gray-50 py-24">
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<h2 class="text-3xl font-bold mb-6">Pronat e Spikatura</h2>
-		<p class="text-gray-600 mb-10">Pronat më të mira të momentit — të përzgjedhura me kujdes.</p>
-
-		<div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-			<div class="rounded-2xl overflow-hidden border bg-white shadow hover:shadow-lg transition">
-				<div class="h-48 bg-gray-200"></div>
-				<div class="p-5">
-					<h3 class="font-semibold text-xl">Apartament Modern</h3>
-					<p class="text-gray-600">Tiranë • 95 m²</p>
+				<!-- Search Bar Component -->
+				<div class="mt-10">
+					<SearchBar propertyTypes={propertyTypes} />
 				</div>
-			</div>
 
-			<div class="rounded-2xl overflow-hidden border bg-white shadow hover:shadow-lg transition">
-				<div class="h-48 bg-gray-200"></div>
-				<div class="p-5">
-					<h3 class="font-semibold text-xl">Vilë Familjare</h3>
-					<p class="text-gray-600">Durrës • 230 m²</p>
+				<!-- Quick Stats -->
+				<div class="mt-10 grid grid-cols-3 gap-6 max-w-2xl mx-auto">
+					<div class="rounded-xl bg-white/70 p-4 ring-1 ring-slate-200 backdrop-blur">
+						<div class="text-3xl font-bold text-slate-800">{featuredProperties.length + recentProperties.length}+</div>
+						<div class="text-sm text-slate-500 mt-1">Properties</div>
+					</div>
+					<div class="rounded-xl bg-white/70 p-4 ring-1 ring-slate-200 backdrop-blur">
+						<div class="text-3xl font-bold text-slate-800">{propertyTypes.length}</div>
+						<div class="text-sm text-slate-500 mt-1">Categories</div>
+					</div>
+					<div class="rounded-xl bg-white/70 p-4 ring-1 ring-slate-200 backdrop-blur">
+						<div class="text-3xl font-bold text-slate-800">100+</div>
+						<div class="text-sm text-slate-500 mt-1">Happy Clients</div>
+					</div>
 				</div>
-			</div>
 
-			<div class="rounded-2xl overflow-hidden border bg-white shadow hover:shadow-lg transition">
-				<div class="h-48 bg-gray-200"></div>
-				<div class="p-5">
-					<h3 class="font-semibold text-xl">Garsonierë Komode</h3>
-					<p class="text-gray-600">Vlorë • 42 m²</p>
+				<!-- Popular areas chips -->
+				<div class="mt-8 flex flex-wrap justify-center gap-2 text-sm">
+					{#each ['Tirana', 'Shkodër', 'Durrës', 'Vlorë', 'Sarandë'] as city}
+						<span class="rounded-full bg-white/70 px-3 py-1 text-slate-700 ring-1 ring-slate-200 backdrop-blur">{city}</span>
+					{/each}
 				</div>
 			</div>
 		</div>
-	</div>
-</section>
+	</section>
 
-<!-- CTA -->
-<section class="py-24">
-	<div class="mx-auto max-w-4xl px-4 text-center">
-		<h2 class="text-4xl font-bold">Gati të filloni?</h2>
-		<p class="text-gray-600 mt-3">
-			Na kontaktoni dhe filloni rrugëtimin tuaj në botën e pasurive të paluajtshme.
-		</p>
+	{#if loading}
+		<div class="flex items-center justify-center py-24">
+			<div class="text-center">
+				<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-slate-800 mx-auto"></div>
+				<p class="mt-4 text-slate-600">Loading properties...</p>
+			</div>
+		</div>
+	{:else}
+		<!-- Browse by Category (first) -->
+		<section class="py-16 bg-white">
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="text-center mb-12">
+					<h2 class="text-3xl font-bold text-slate-900">Browse by Category</h2>
+					<p class="mt-2 text-slate-600">Explore properties that match your needs</p>
+				</div>
 
-		<!-- svelte-ignore attribute_illegal_colon -->
-		<a
-			sveltekit:prefetch
-			href="/contact"
-			class="mt-8 inline-block rounded-xl bg-blue-600 px-8 py-3 text-white font-semibold hover:bg-blue-700 transition">
-			Na kontaktoni →
-		</a>
-	</div>
-</section>
+				<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+					{#each propertyTypes as type}
+						<a
+							href="/listings?type={type.id}"
+							class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow border border-slate-200 hover:border-slate-300"
+						>
+							<div class="text-4xl mb-3">{type.icon || '🏠'}</div>
+							<div class="font-semibold text-slate-900">{type.name}</div>
+						</a>
+					{/each}
+				</div>
+			</div>
+		</section>
+
+		<!-- Featured Properties Section -->
+		{#if featuredProperties.length > 0}
+			<section class="py-16 bg-white">
+				<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+					<div class="flex items-center justify-between mb-8">
+						<div>
+							<h2 class="text-3xl font-bold text-slate-900">Featured Properties</h2>
+							<p class="mt-2 text-slate-600">Handpicked premium properties for you</p>
+						</div>
+						<a
+							href="/listings?sort=price&order=desc"
+							class="text-slate-700 hover:text-slate-900 font-semibold flex items-center gap-2"
+						>
+							View all
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+							</svg>
+						</a>
+					</div>
+
+					<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+						{#each featuredProperties as property}
+							<PropertyCard {property} />
+						{/each}
+					</div>
+				</div>
+			</section>
+		{/if}
+
+		<!-- Removed individual category sections per request -->
+
+		<!-- Recently Listed Properties -->
+		{#if recentProperties.length > 0}
+			<section class="py-16 bg-white">
+				<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+					<div class="flex items-center justify-between mb-8">
+						<div>
+							<h2 class="text-3xl font-bold text-slate-900">Recently Listed</h2>
+							<p class="mt-2 text-slate-600">Fresh properties just added to our platform</p>
+						</div>
+						<a
+							href="/listings"
+							class="text-slate-700 hover:text-slate-900 font-semibold flex items-center gap-2"
+						>
+							View all
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+							</svg>
+						</a>
+					</div>
+
+					<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+						{#each recentProperties as property}
+							<PropertyCard {property} />
+						{/each}
+					</div>
+				</div>
+			</section>
+		{/if}
+
+		<!-- Browse by Category CTA -->
+		<!-- Removed duplicate Browse by Category section (moved to top) -->
+
+		<!-- Call to Action -->
+		<section class="py-16 bg-slate-100 text-slate-800">
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="text-center max-w-3xl mx-auto">
+					<h2 class="text-4xl font-bold">Ready to Find Your Dream Property?</h2>
+					<p class="mt-4 text-lg text-slate-600">
+						Start your search today and discover the perfect home or investment opportunity
+					</p>
+					<div class="mt-8 flex justify-center gap-4">
+						<a
+							href="/listings"
+							class="bg-slate-800 text-white px-8 py-3 rounded-lg font-semibold hover:bg-slate-700 transition"
+						>
+							Browse All Properties
+						</a>
+						<a
+							href="/login"
+							class="border-2 border-slate-800 text-slate-800 px-8 py-3 rounded-lg font-semibold hover:bg-slate-200 transition"
+						>
+							List Your Property
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+	{/if}
+
+	<Footer />
+</div>

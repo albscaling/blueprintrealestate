@@ -123,43 +123,78 @@
 								? 'opacity-60'
 								: ''}"
 						>
-							<div class="flex items-start justify-between">
+							<div class="flex items-start justify-between gap-4">
 								<div class="flex-1">
 									<h3 class="font-semibold text-slate-900">{req.title}</h3>
 									<p class="mt-1 text-sm text-slate-600">{req.description || 'No description'}</p>
-									<div class="mt-2 flex gap-4 text-sm text-slate-700">
-										<span><strong>Price:</strong> ${req.price?.toLocaleString()}</span>
-										<span><strong>Location:</strong> {req.location || 'N/A'}</span>
+									
+									<div class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-slate-700">
+										<div><strong>Price:</strong> ${req.price?.toLocaleString()}</div>
+										<div><strong>Location:</strong> {req.location || 'N/A'}</div>
+										{#if req.rooms}
+											<div><strong>Rooms:</strong> {req.rooms}</div>
+										{/if}
+										{#if req.m2_living}
+											<div><strong>Living Area:</strong> {req.m2_living} m²</div>
+										{/if}
+										{#if req.m2_neto}
+											<div><strong>Net Area:</strong> {req.m2_neto} m²</div>
+										{/if}
+										{#if req.year_built}
+											<div><strong>Year Built:</strong> {req.year_built}</div>
+										{/if}
+										{#if req.month_built}
+											<div><strong>Month Built:</strong> {req.month_built}</div>
+										{/if}
+										{#if req.latitude && req.longitude}
+											<div class="col-span-2"><strong>Coordinates:</strong> {req.latitude.toFixed(4)}, {req.longitude.toFixed(4)}</div>
+										{/if}
+										{#if req.agent_phone}
+											<div><strong>Agent Phone:</strong> {req.agent_phone}</div>
+										{/if}
+										{#if req.agent_email}
+											<div><strong>Agent Email:</strong> {req.agent_email}</div>
+										{/if}
 									</div>
+
 									{#if req.image_urls && req.image_urls.length > 0}
-										<div class="mt-2">
-											<p class="text-sm font-medium text-slate-700">
+										<div class="mt-3">
+											<p class="text-sm font-medium text-slate-700 mb-2">
 												Images ({req.image_urls.length}):
 											</p>
-											<div class="mt-1 flex flex-wrap gap-2">
+											<div class="grid grid-cols-3 gap-2">
 												{#each req.image_urls as imageUrl, idx (imageUrl)}
 													<a
 														href={imageUrl}
 														target="_blank"
-														class="text-sm text-blue-600 hover:underline"
+														class="group relative aspect-video overflow-hidden rounded-lg border border-slate-300 hover:border-blue-500"
 													>
-														Image {idx + 1} →
+														<img
+															src={imageUrl}
+															alt="Property {idx + 1}"
+															class="h-full w-full object-cover transition group-hover:scale-105"
+														/>
+														<div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition"></div>
 													</a>
 												{/each}
 											</div>
 										</div>
 									{:else if req.image_url}
-										<div class="mt-2">
+										<div class="mt-3">
 											<a
 												href={req.image_url}
 												target="_blank"
-												class="text-sm text-blue-600 hover:underline"
+												class="group relative block aspect-video w-48 overflow-hidden rounded-lg border border-slate-300 hover:border-blue-500"
 											>
-												View Image →
+												<img
+													src={req.image_url}
+													alt="Property"
+													class="h-full w-full object-cover transition group-hover:scale-105"
+												/>
 											</a>
 										</div>
 									{/if}
-									<div class="mt-2">
+									<div class="mt-3">
 										<span
 											class="inline-block rounded-full px-2 py-1 text-xs font-medium {req.status ===
 											'approved'
@@ -174,7 +209,7 @@
 								</div>
 
 								{#if req.status === 'pending'}
-									<div class="flex gap-2">
+									<div class="flex flex-col gap-2">
 										<form
 											method="post"
 											action="?/approve"
