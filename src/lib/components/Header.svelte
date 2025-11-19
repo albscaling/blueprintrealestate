@@ -1,15 +1,20 @@
 <script>
-	import { resolve } from '$app/paths';
 	import logo from '$lib/assets/logo.jpg';
 </script>
 
 <nav class="bg-white shadow">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<div class="flex h-20 items-center justify-between">
-			
+
 			<!-- Logo -->
 			<a href="/" class="flex items-center gap-3">
-				<img src={logo} alt="Logo" class="h-12 w-auto rounded-md" />
+				<div class="p-1 rounded-3xl bg-white shadow-md border border-gray-300 hover:shadow-lg transition-all duration-300">
+					<img 
+						src={logo} 
+						alt="Logo" 
+						class="h-12 w-auto rounded-2xl"
+					/>
+				</div>
 			</a>
 
 			<!-- Navigation -->
@@ -26,6 +31,7 @@
 				class="hidden md:block rounded-xl bg-blue-600 px-5 py-2.5 text-white font-semibold hover:bg-blue-700 transition">
 				Admin
 			</a>
+
 		</div>
 	</div>
 </nav>
