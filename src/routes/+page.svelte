@@ -238,24 +238,55 @@
 			<div class="gallery">
 				<div class="grid-areas" role="list">
 					<!-- map each image to a named tile a..j (ensures no gaps) -->
-					<div class="tile a" role="listitem" on:click={() => openLightbox(showcaseImages[0], 'Image 1')}><img src={showcaseImages[0]} alt="Property 1" loading="lazy" /></div>
-					<div class="tile b" role="listitem" on:click={() => openLightbox(showcaseImages[1], 'Image 2')}><img src={showcaseImages[1]} alt="Property 2" loading="lazy" /></div>
-					<div class="tile c" role="listitem" on:click={() => openLightbox(showcaseImages[2], 'Image 3')}><img src={showcaseImages[2]} alt="Property 3" loading="lazy" /></div>
-					<div class="tile d" role="listitem" on:click={() => openLightbox(showcaseImages[3], 'Image 4')}><img src={showcaseImages[3]} alt="Property 4" loading="lazy" /></div>
-					<div class="tile e" role="listitem" on:click={() => openLightbox(showcaseImages[4], 'Image 5')}><img src={showcaseImages[4]} alt="Property 5" loading="lazy" /></div>
-					<div class="tile f" role="listitem" on:click={() => openLightbox(showcaseImages[5], 'Image 6')}><img src={showcaseImages[5]} alt="Property 6" loading="lazy" /></div>
-					<div class="tile g" role="listitem" on:click={() => openLightbox(showcaseImages[6], 'Image 7')}><img src={showcaseImages[6]} alt="Property 7" loading="lazy" /></div>
-					<div class="tile h" role="listitem" on:click={() => openLightbox(showcaseImages[7], 'Image 8')}><img src={showcaseImages[7]} alt="Property 8" loading="lazy" /></div>
-					<div class="tile i" role="listitem" on:click={() => openLightbox(showcaseImages[8], 'Image 9')}><img src={showcaseImages[8]} alt="Property 9" loading="lazy" /></div>
-					<div class="tile j" role="listitem" on:click={() => openLightbox(showcaseImages[9], 'Image 10')}><img src={showcaseImages[9]} alt="Property 10" loading="lazy" /></div>
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<div class="tile a" role="listitem" onclick={() => openLightbox(showcaseImages[0], 'Image 1')}><img src={showcaseImages[0]} alt="Property 1" loading="lazy" /></div>
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+					<div class="tile b" role="listitem" onclick={() => openLightbox(showcaseImages[1], 'Image 2')}><img src={showcaseImages[1]} alt="Property 2" loading="lazy" /></div>
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+					<div class="tile c" role="listitem" onclick={() => openLightbox(showcaseImages[2], 'Image 3')}><img src={showcaseImages[2]} alt="Property 3" loading="lazy" /></div>
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<div class="tile d" role="listitem" onclick={() => openLightbox(showcaseImages[3], 'Image 4')}><img src={showcaseImages[3]} alt="Property 4" loading="lazy" /></div>
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<div class="tile e" role="listitem" onclick={() => openLightbox(showcaseImages[4], 'Image 5')}><img src={showcaseImages[4]} alt="Property 5" loading="lazy" /></div>
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+					<div class="tile f" role="listitem" onclick={() => openLightbox(showcaseImages[5], 'Image 6')}><img src={showcaseImages[5]} alt="Property 6" loading="lazy" /></div>
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+					<div class="tile g" role="listitem" onclick={() => openLightbox(showcaseImages[6], 'Image 7')}><img src={showcaseImages[6]} alt="Property 7" loading="lazy" /></div>
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<div class="tile h" role="listitem" onclick={() => openLightbox(showcaseImages[7], 'Image 8')}><img src={showcaseImages[7]} alt="Property 8" loading="lazy" /></div>
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+					<div class="tile i" role="listitem" onclick={() => openLightbox(showcaseImages[8], 'Image 9')}><img src={showcaseImages[8]} alt="Property 9" loading="lazy" /></div>
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+					<div class="tile j" role="listitem" onclick={() => openLightbox(showcaseImages[9], 'Image 10')}><img src={showcaseImages[9]} alt="Property 10" loading="lazy" /></div>
 				</div>
 			</div>
 
 			{#if lightboxOpen}
-				<div class="lightbox" on:click|self={closeLightbox}>
+				<!-- svelte-ignore a11y_click_events_have_key_events -->
+				<!-- svelte-ignore a11y_no_static_element_interactions -->
+				<div class="lightbox" onclick={closeLightbox}>
 					<div class="panel relative">
 						<img src={lightboxSrc} alt={lightboxAlt} />
-						<button class="close" on:click={closeLightbox} aria-label="Close">
+						<button class="close" onclick={closeLightbox} aria-label="Close">
 							<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
 								<path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 011.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
 							</svg>
