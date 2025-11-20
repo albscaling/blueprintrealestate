@@ -9,8 +9,8 @@
 		<div class="grid grid-cols-1 gap-8 md:grid-cols-4">
 			<!-- Brand -->
 			<div class="col-span-1 md:col-span-2">
-				<div class="flex items-center gap-2">
-					<span class="text-2xl">🏢</span>
+				<div class="flex items-center gap-3">
+					<img src="/src/lib/assets/logo.jpg" alt="Blueprint Real Estate Logo" class="h-10 w-10 rounded-lg object-cover" />
 					<span class="text-xl font-bold text-slate-900">Blueprint Real Estate</span>
 				</div>
 				<p class="mt-4 text-sm text-slate-600">

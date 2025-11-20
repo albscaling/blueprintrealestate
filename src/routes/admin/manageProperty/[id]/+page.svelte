@@ -3,6 +3,7 @@
 	import { enhance } from '$app/forms';
 	import { goto } from '$app/navigation';
 	import Navigation from '$lib/components/Navigation.svelte';
+	import Footer from '$lib/components/Footer.svelte';
 	import Map from '$lib/components/Map.svelte';
 
 	let { property, propertyTypes } = data;
@@ -16,6 +17,10 @@
 		selectedLocation = coords;
 	}
 </script>
+
+<svelte:head>
+	<title>Edit Property | Blueprint Real Estate</title>
+</svelte:head>
 
 <div class="min-h-screen bg-slate-50">
 	<Navigation variant="admin" />
@@ -278,4 +283,6 @@
 			</div>
 		</form>
 	</div>
+
+	<Footer />
 </div>

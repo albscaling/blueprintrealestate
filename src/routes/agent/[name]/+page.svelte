@@ -9,6 +9,7 @@
 	import { getAgentStats } from '$lib/services/agents';
 	import Navigation from '$lib/components/Navigation.svelte';
 	import PropertyCard from '$lib/components/PropertyCard.svelte';
+	import Footer from '$lib/components/Footer.svelte';
 
 	let user = null;
 	let agentName = '';
@@ -181,4 +182,6 @@
 			{/if}
 		{/if}
 	</div>
+	
+	<Footer />
 </div>

@@ -4,6 +4,8 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { extractRole } from '$lib/services/auth';
+	import Navigation from '$lib/components/Navigation.svelte';
+	import Footer from '$lib/components/Footer.svelte';
 
 	let user = null;
 	let properties = [];
@@ -64,15 +66,22 @@
 	onMount(checkAuth);
 </script>
 
-<section class="mx-auto max-w-7xl space-y-6 px-4 py-12 sm:px-6 lg:px-8">
-	<div>
-		<a
-			href={resolve('/admin')}
-			class="text-sm text-blue-600 hover:text-blue-700">← Back to Dashboard</a
-		>
-		<h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">Manage My Properties</h1>
-		<p class="mt-2 text-slate-600">Edit or delete your properties</p>
-	</div>
+<svelte:head>
+	<title>Manage Properties | Blueprint Real Estate</title>
+</svelte:head>
+
+<div class="min-h-screen bg-slate-50">
+	<Navigation variant="admin" />
+
+	<section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+		<div class="mb-8">
+			<a
+				href={resolve('/admin')}
+				class="text-sm text-slate-700 hover:text-slate-900 font-medium">← Back to Dashboard</a
+			>
+			<h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">Manage My Properties</h1>
+			<p class="mt-2 text-slate-600">Edit or delete your properties</p>
+		</div>
 
 	{#if loading}
 		<div class="rounded-xl border border-slate-200 bg-white p-8 text-center">
@@ -83,7 +92,7 @@
 			<p class="text-slate-600">You don't have any properties yet.</p>
 			<a
 				href={resolve('/admin/addProperty')}
-				class="mt-4 inline-block rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+				class="mt-4 inline-block rounded-lg bg-slate-800 px-4 py-2 text-white hover:bg-slate-700"
 			>
 				Add Your First Property
 			</a>
@@ -106,13 +115,13 @@
 					<div class="mt-4">
 						<h3 class="font-semibold text-slate-900">{property.title}</h3>
 						<p class="mt-1 text-sm text-slate-600">{property.location || 'N/A'}</p>
-						<p class="mt-2 text-lg font-bold text-blue-600">
+						<p class="mt-2 text-lg font-bold text-slate-900">
 							${property.price?.toLocaleString()}
 						</p>
 						<div class="mt-4 flex gap-2">
 							<a
 								href={resolve(`/admin/manageProperty/${property.id}`)}
-								class="flex-1 rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-blue-700"
+								class="flex-1 rounded-lg bg-slate-800 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-slate-700"
 							>
 								Edit
 							</a>
@@ -125,8 +134,11 @@
 							</button>
 						</div>
 					</div>
-				</div>
-			{/each}
-		</div>
-	{/if}
-</section>
+			</div>
+		{/each}
+	</div>
+{/if}
+	</section>
+
+	<Footer />
+</div>

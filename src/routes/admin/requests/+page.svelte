@@ -5,6 +5,8 @@
 	import { resolve } from '$app/paths';
 	import { extractRole } from '$lib/services/auth';
 	import { enhance } from '$app/forms';
+	import Navigation from '$lib/components/Navigation.svelte';
+	import Footer from '$lib/components/Footer.svelte';
 
 	let user = null;
 	let accessToken = '';
@@ -82,33 +84,40 @@
 	onMount(checkAuth);
 </script>
 
-<section class="mx-auto max-w-6xl space-y-6 px-4 py-12 sm:px-6 lg:px-8">
-	<div>
-		<a href={resolve('/admin')} class="text-sm text-blue-600 hover:text-blue-700"
-			>← Back to Dashboard</a
-		>
-		<h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">Review Requests</h1>
-		<p class="mt-2 text-slate-600">Approve or decline agent property submissions</p>
-	</div>
+<svelte:head>
+	<title>Review Requests | Blueprint Real Estate</title>
+</svelte:head>
 
-	{#if loading}
-		<div class="rounded-xl border border-slate-200 bg-white p-8 text-center">
-			<p class="text-slate-600">Loading requests...</p>
-		</div>
-	{:else if errorMessage}
-		<div class="rounded-xl border border-red-200 bg-red-50 p-8 text-center">
-			<p class="text-red-700">{errorMessage}</p>
-			<button
-				onclick={() => loadRequests()}
-				class="mt-4 rounded-lg bg-red-600 px-4 py-2 text-white hover:bg-red-700"
+<div class="min-h-screen bg-slate-50">
+	<Navigation variant="admin" />
+
+	<section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+		<div class="mb-8">
+			<a href={resolve('/admin')} class="text-sm text-slate-700 hover:text-slate-900 font-medium"
+				>← Back to Dashboard</a
 			>
-				Retry
-			</button>
+			<h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">Review Requests</h1>
+			<p class="mt-2 text-slate-600">Approve or decline agent property submissions</p>
 		</div>
-	{:else if agentGroups.length === 0}
-		<div class="rounded-xl border border-slate-200 bg-white p-8 text-center">
-			<p class="text-slate-600">No pending requests at the moment.</p>
-		</div>
+
+		{#if loading}
+			<div class="rounded-xl border border-slate-200 bg-white p-8 text-center">
+				<p class="text-slate-600">Loading requests...</p>
+			</div>
+		{:else if errorMessage}
+			<div class="rounded-xl border border-red-200 bg-red-50 p-8 text-center">
+				<p class="text-red-700">{errorMessage}</p>
+				<button
+					onclick={() => loadRequests()}
+					class="mt-4 rounded-lg bg-red-600 px-4 py-2 text-white hover:bg-red-700"
+				>
+					Retry
+				</button>
+			</div>
+		{:else if agentGroups.length === 0}
+			<div class="rounded-xl border border-slate-200 bg-white p-8 text-center">
+				<p class="text-slate-600">No pending requests at the moment.</p>
+			</div>
 	{:else}
 		{#each agentGroups as [, group] (group.agentId)}
 			<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -164,11 +173,11 @@
 											</p>
 											<div class="grid grid-cols-3 gap-2">
 												{#each req.image_urls as imageUrl, idx (imageUrl)}
-													<a
-														href={imageUrl}
-														target="_blank"
-														class="group relative aspect-video overflow-hidden rounded-lg border border-slate-300 hover:border-blue-500"
-													>
+												<a
+													href={imageUrl}
+													target="_blank"
+													class="group relative aspect-video overflow-hidden rounded-lg border border-slate-300 hover:border-slate-700"
+												>
 														<img
 															src={imageUrl}
 															alt="Property {idx + 1}"
@@ -184,7 +193,7 @@
 											<a
 												href={req.image_url}
 												target="_blank"
-												class="group relative block aspect-video w-48 overflow-hidden rounded-lg border border-slate-300 hover:border-blue-500"
+												class="group relative block aspect-video w-48 overflow-hidden rounded-lg border border-slate-300 hover:border-slate-700"
 											>
 												<img
 													src={req.image_url}
@@ -245,23 +254,23 @@
 										</button>
 									</div>
 								{/if}
-							</div>
+					</div>
 
-							{#if req.status === 'declined' && req.admin_comment}
-								<div class="mt-3 rounded bg-red-50 p-3 text-sm text-red-700">
-									<strong>Decline Reason:</strong>
-									{req.admin_comment}
-								</div>
-							{/if}
+					{#if req.status === 'declined' && req.admin_comment}
+						<div class="mt-3 rounded bg-red-50 p-3 text-sm text-red-700">
+							<strong>Decline Reason:</strong>
+							{req.admin_comment}
 						</div>
-					{/each}
+					{/if}
 				</div>
-			</div>
-		{/each}
-	{/if}
-</section>
+			{/each}
+		</div>
+	</div>
+{/each}
+{/if}
+	</section>
 
-{#if declineModal}
+	{#if declineModal}
 	<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
 		<div class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
 			<h3 class="mb-4 text-lg font-semibold text-slate-900">Decline Request</h3>
@@ -308,13 +317,16 @@
 					</button>
 					<button
 						type="submit"
-						disabled={processingRequestId !== null}
-						class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-red-400"
-					>
-						{processingRequestId !== null ? 'Processing...' : 'Decline'}
-					</button>
-				</div>
-			</form>
+					disabled={processingRequestId !== null}
+					class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-red-400"
+				>
+					{processingRequestId !== null ? 'Processing...' : 'Decline'}
+				</button>
 		</div>
-	</div>
+	</form>
+</div>
+</div>
 {/if}
+
+<Footer />
+</div>

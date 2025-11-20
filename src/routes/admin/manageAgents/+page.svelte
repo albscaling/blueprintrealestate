@@ -7,6 +7,7 @@
 	import { deleteAgent } from '$lib/services/admin';
 	import { getAgentStats } from '$lib/services/agents';
 	import Navigation from '$lib/components/Navigation.svelte';
+	import Footer from '$lib/components/Footer.svelte';
 
 	export let data;
 
@@ -65,7 +66,13 @@
 		}
 		deleting = false;
 	}
+
+	onMount(checkAuth);
 </script>
+
+<svelte:head>
+	<title>Manage Agents | Blueprint Real Estate</title>
+</svelte:head>
 
 <div class="min-h-screen bg-slate-50">
 	<Navigation variant="admin" />
@@ -178,18 +185,17 @@
 			</div>
 		{/if}
 	</div>
-</div>
 
-<!-- Delete Confirmation Modal -->
-{#if deleteModal}
-	<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-		<div class="max-w-md rounded-xl bg-white p-6 shadow-xl">
-			<h3 class="text-lg font-semibold text-slate-800">Delete Agent?</h3>
-			<p class="mt-2 text-sm text-slate-600">
-				Are you sure you want to delete {deleteModal.full_name || deleteModal.email}? 
-				This action cannot be undone.
-			</p>
-			<div class="mt-6 flex justify-end gap-3">
+	<!-- Delete Confirmation Modal -->
+	{#if deleteModal}
+		<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+			<div class="max-w-md rounded-xl bg-white p-6 shadow-xl">
+				<h3 class="text-lg font-semibold text-slate-800">Delete Agent?</h3>
+				<p class="mt-2 text-sm text-slate-600">
+					Are you sure you want to delete {deleteModal.full_name || deleteModal.email}? 
+					This action cannot be undone.
+				</p>
+				<div class="mt-6 flex justify-end gap-3">
 				<button
 					type="button"
 					on:click={cancelDelete}
@@ -210,3 +216,6 @@
 		</div>
 	</div>
 {/if}
+
+<Footer />
+</div>

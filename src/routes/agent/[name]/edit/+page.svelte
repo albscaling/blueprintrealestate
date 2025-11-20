@@ -7,6 +7,8 @@
 	import { extractRole } from '$lib/services/auth';
 	import { getAgentProfile } from '$lib/services/agents';
 	import { page } from '$app/stores';
+	import Navigation from '$lib/components/Navigation.svelte';
+	import Footer from '$lib/components/Footer.svelte';
 	import AgentProfileForm from '$lib/components/agent/AgentProfileForm.svelte';
 
 	export let form;
@@ -35,24 +37,34 @@
 	onMount(checkAuth);
 </script>
 
-<section class="mx-auto max-w-2xl space-y-6 px-4 py-12 sm:px-6 lg:px-8">
-	<div>
-		<a href={resolve(`/agent/${$page.params.name}`)} class="text-sm text-slate-700 hover:text-slate-900">← Back to Dashboard</a>
-		<h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">Edit Profile</h1>
-		<p class="mt-2 text-slate-600">Update your agent profile information</p>
-	</div>
+<svelte:head>
+	<title>Edit Profile | Blueprint Real Estate</title>
+</svelte:head>
 
-	{#if form?.success}
-		<div class="rounded-md border border-green-200 bg-green-50 p-4 text-sm text-green-700">Profile updated successfully!</div>
-	{:else if form?.message}
-		<div class="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-700">{form.message}</div>
-	{/if}
+<div class="min-h-screen bg-slate-50">
+	<Navigation variant="admin" />
 
-	{#if loading}
-		<div class="flex items-center justify-center py-12">
-			<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-slate-800"></div>
+	<section class="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
+		<div class="mb-8">
+			<a href={resolve(`/agent/${$page.params.name}`)} class="text-sm text-slate-700 hover:text-slate-900 font-medium">← Back to Dashboard</a>
+			<h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">Edit Profile</h1>
+			<p class="mt-2 text-slate-600">Update your agent profile information</p>
 		</div>
-	{:else}
-		<AgentProfileForm {accessToken} {profile} />
-	{/if}
-</section>
+
+		{#if form?.success}
+			<div class="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-700 mb-6">Profile updated successfully!</div>
+		{:else if form?.message}
+			<div class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700 mb-6">{form.message}</div>
+		{/if}
+
+		{#if loading}
+			<div class="flex items-center justify-center py-12">
+				<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-slate-800"></div>
+			</div>
+		{:else}
+			<AgentProfileForm {accessToken} {profile} />
+		{/if}
+	</section>
+
+	<Footer />
+</div>

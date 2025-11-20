@@ -65,6 +65,15 @@
 		<div class="pointer-events-none absolute -right-10 top-1/3" aria-hidden="true">
 			<div class="h-40 w-40 rounded-full bg-indigo-200/40 blur-3xl"></div>
 		</div>
+		
+		<!-- Background Video -->
+		<div class="absolute inset-0 overflow-hidden">
+			<video autoplay muted loop playsinline class="h-full w-full object-cover opacity-30">
+				<source src="/src/lib/assets/content/videos/video1.mp4" type="video/mp4" />
+			</video>
+			<div class="absolute inset-0 bg-slate-50/40"></div>
+		</div>
+
 		<div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
 			<div class="mx-auto max-w-4xl text-center">
 				<span class="inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 backdrop-blur">
@@ -117,6 +126,43 @@
 			</div>
 		</div>
 	{:else}
+		<!-- Property Image Gallery Showcase -->
+		<section class="py-16 bg-slate-100">
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="text-center mb-12">
+					<h2 class="text-3xl font-bold text-slate-900">Explore Our Properties</h2>
+					<p class="mt-2 text-slate-600">Browse through our curated collection of premium real estate</p>
+				</div>
+
+				<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+					<div class="col-span-2 row-span-2">
+						<img src="/src/lib/assets/content/images/img1.jpeg" alt="Property showcase" class="w-full h-full object-cover rounded-xl shadow-lg hover:shadow-xl transition-shadow" />
+					</div>
+					<div>
+						<img src="/src/lib/assets/content/images/img2.jpeg" alt="Property showcase" class="w-full h-48 object-cover rounded-xl shadow-lg hover:shadow-xl transition-shadow" />
+					</div>
+					<div>
+						<img src="/src/lib/assets/content/images/img3.jpeg" alt="Property showcase" class="w-full h-48 object-cover rounded-xl shadow-lg hover:shadow-xl transition-shadow" />
+					</div>
+					<div>
+						<img src="/src/lib/assets/content/images/img4.jpeg" alt="Property showcase" class="w-full h-48 object-cover rounded-xl shadow-lg hover:shadow-xl transition-shadow" />
+					</div>
+					<div>
+						<img src="/src/lib/assets/content/images/img5.jpeg" alt="Property showcase" class="w-full h-48 object-cover rounded-xl shadow-lg hover:shadow-xl transition-shadow" />
+					</div>
+					<div class="col-span-2">
+						<img src="/src/lib/assets/content/images/img6.jpeg" alt="Property showcase" class="w-full h-48 object-cover rounded-xl shadow-lg hover:shadow-xl transition-shadow" />
+					</div>
+					<div>
+						<img src="/src/lib/assets/content/images/img7.jpeg" alt="Property showcase" class="w-full h-48 object-cover rounded-xl shadow-lg hover:shadow-xl transition-shadow" />
+					</div>
+					<div>
+						<img src="/src/lib/assets/content/images/img8.jpeg" alt="Property showcase" class="w-full h-48 object-cover rounded-xl shadow-lg hover:shadow-xl transition-shadow" />
+					</div>
+				</div>
+			</div>
+		</section>
+
 		<!-- Browse by Category (first) -->
 		<section class="py-16 bg-white">
 			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

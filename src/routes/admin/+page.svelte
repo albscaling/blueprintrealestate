@@ -168,12 +168,12 @@
 
 				<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
 					<div class="flex items-center justify-between">
-						<div>
-							<p class="text-sm font-medium text-slate-500">New (30 days)</p>
-							<p class="mt-2 text-3xl font-bold text-slate-800">{stats.recentProperties}</p>
-						</div>
-						<div class="rounded-full bg-blue-100 p-3">
-							<svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<div>
+						<p class="text-sm font-medium text-slate-500">New (30 days)</p>
+						<p class="mt-2 text-3xl font-bold text-slate-800">{stats.recentProperties}</p>
+					</div>
+					<div class="rounded-full bg-slate-100 p-3">
+						<svg class="h-6 w-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
 							</svg>
 						</div>
@@ -200,10 +200,10 @@
 
 			{#if properties && properties.length}
 				<!-- Admin's own properties -->
-				<div class="mt-8">
-					<div class="flex items-center justify-between mb-4">
-						<h2 class="text-lg font-semibold text-slate-800">My Properties</h2>
-						<a href={resolve('/admin/manageProperty')} class="text-sm font-medium text-blue-600 hover:text-blue-700">Manage all →</a>
+			<div class="mt-8">
+				<div class="flex items-center justify-between mb-4">
+					<h2 class="text-lg font-semibold text-slate-800">My Properties</h2>
+					<a href={resolve('/admin/manageProperty')} class="text-sm font-medium text-slate-700 hover:text-slate-900">Manage all →</a>
 					</div>
 					<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 						{#each properties as property}

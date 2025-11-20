@@ -34,8 +34,8 @@
 		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 			<div class="flex h-16 items-center justify-between">
 				<!-- Logo -->
-				<a href={resolve(role === 'admin' ? '/admin' : `/agent/${user?.user_metadata?.slug || 'dashboard'}`)} class="flex items-center gap-2">
-					<span class="text-2xl">🏢</span>
+				<a href={resolve(role === 'admin' ? '/admin' : `/agent/${user?.user_metadata?.slug || 'dashboard'}`)} class="flex items-center gap-3">
+					<img src="/src/lib/assets/logo.jpg" alt="Blueprint Real Estate Logo" class="h-10 w-10 rounded-lg object-cover" />
 					<span class="text-xl font-bold text-slate-900">Blueprint RE</span>
 					<span class="rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700">
 						{role === 'admin' ? 'Admin' : 'Agent'}
@@ -266,8 +266,8 @@
 		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 			<div class="flex h-16 items-center justify-between">
 				<!-- Logo -->
-				<a href={resolve('/')} class="flex items-center gap-2">
-					<span class="text-2xl">🏢</span>
+				<a href={resolve('/')} class="flex items-center gap-3">
+					<img src="/src/lib/assets/logo.jpg" alt="Blueprint Real Estate Logo" class="h-10 w-10 rounded-lg object-cover" />
 					<span class="text-xl font-bold text-slate-900">Blueprint Real Estate</span>
 				</a>
 

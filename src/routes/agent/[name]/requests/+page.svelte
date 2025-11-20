@@ -5,6 +5,8 @@
 	import { resolve } from '$app/paths';
 	import { extractRole } from '$lib/services/auth';
 	import { page } from '$app/stores';
+	import Navigation from '$lib/components/Navigation.svelte';
+	import Footer from '$lib/components/Footer.svelte';
 
 	let user = null;
 	let activeTab = 'pending';
@@ -52,13 +54,20 @@
 		activeTab === 'pending' ? pending : activeTab === 'approved' ? approved : declined;
 </script>
 
-<section class="mx-auto max-w-4xl space-y-6 px-4 py-12 sm:px-6 lg:px-8">
-	<div>
-		<a
-			href={resolve(`/agent/${$page.params.name}`)}
-			class="text-sm text-blue-600 hover:text-blue-700">← Back to Dashboard</a
-		>
-		<h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">My Requests</h1>
+<svelte:head>
+	<title>My Requests - Blueprint Real Estate</title>
+</svelte:head>
+
+<div class="min-h-screen bg-slate-50">
+	<Navigation variant="admin" />
+	
+	<section class="mx-auto max-w-4xl space-y-6 px-4 py-12 sm:px-6 lg:px-8">
+		<div>
+			<a
+				href={resolve(`/agent/${$page.params.name}`)}
+				class="text-sm text-slate-700 hover:text-slate-900">← Back to Dashboard</a
+			>
+			<h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">My Requests</h1>
 		<p class="mt-2 text-slate-600">Track the status of your property submissions</p>
 	</div>
 
@@ -74,13 +83,13 @@
 						type="button"
 						onclick={() => (activeTab = tab.id)}
 						class="border-b-2 px-1 py-4 text-sm font-medium transition {activeTab === tab.id
-							? 'border-blue-600 text-blue-600'
+							? 'border-slate-800 text-slate-800'
 							: 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900'}"
 					>
 						{tab.label}
 						<span
 							class="ml-2 rounded-full px-2 py-0.5 text-xs {activeTab === tab.id
-								? 'bg-blue-100 text-blue-600'
+								? 'bg-slate-100 text-slate-800'
 								: 'bg-slate-100 text-slate-600'}"
 						>
 							{tab.count}
@@ -136,7 +145,7 @@
 												<a
 													href={imageUrl}
 													target="_blank"
-													class="group relative aspect-video overflow-hidden rounded-lg border border-slate-300 hover:border-blue-500"
+													class="group relative aspect-video overflow-hidden rounded-lg border border-slate-300 hover:border-slate-700"
 												>
 													<img
 														src={imageUrl}
@@ -153,7 +162,7 @@
 										<a
 											href={req.image_url}
 											target="_blank"
-											class="group relative block aspect-video w-48 overflow-hidden rounded-lg border border-slate-300 hover:border-blue-500"
+											class="group relative block aspect-video w-48 overflow-hidden rounded-lg border border-slate-300 hover:border-slate-700"
 										>
 											<img
 												src={req.image_url}
@@ -195,4 +204,7 @@
 			</div>
 		{/if}
 	{/if}
-</section>
+	</section>
+	
+	<Footer />
+</div>

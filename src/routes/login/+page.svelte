@@ -3,6 +3,8 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import Navigation from '$lib/components/Navigation.svelte';
+	import Footer from '$lib/components/Footer.svelte';
 
 	let email = '';
 	let password = '';
@@ -63,64 +65,74 @@
 	}
 </script>
 
-<section class="mx-auto max-w-md px-4 py-16 sm:px-6 lg:px-8">
-	{#if user}
-		<div class="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-			<h1 class="text-xl font-semibold text-slate-900">Welcome, {user.email}</h1>
-			<p class="text-sm text-slate-600">You are logged in.</p>
-			<div class="flex gap-3">
-				<a
-					href={resolve('/admin')}
-					class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
-					>Go to admin</a
-				>
-				<button
-					onclick={handleLogout}
-					class="rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-900"
-					>Log out</button
-				>
+<svelte:head>
+	<title>Login | Blueprint Real Estate</title>
+</svelte:head>
+
+<div class="min-h-screen bg-slate-50">
+	<Navigation variant="public" />
+
+	<section class="mx-auto max-w-md px-4 py-16 sm:px-6 lg:px-8">
+		{#if user}
+			<div class="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+				<h1 class="text-xl font-semibold text-slate-900">Welcome, {user.email}</h1>
+				<p class="text-sm text-slate-600">You are logged in.</p>
+				<div class="flex gap-3">
+					<a
+						href={resolve('/admin')}
+						class="rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
+						>Go to Dashboard</a
+					>
+					<button
+						onclick={handleLogout}
+						class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+						>Log out</button
+					>
+				</div>
 			</div>
-		</div>
-	{:else}
-		<h1 class="mb-2 text-2xl font-semibold text-slate-900">Log in</h1>
-		<p class="mb-6 text-sm text-slate-600">Admins can sign in with their email and password.</p>
-		{#if errorMsg}
-			<div class="mb-4 rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700">{errorMsg}</div>
-		{/if}
-		<form
-			class="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
-			onsubmit={handleLogin}
-			autocomplete="off"
-		>
-			<div>
-				<label class="block text-sm font-medium text-slate-700" for="email">Email</label>
-				<input
-					id="email"
-					name="email"
-					type="email"
-					bind:value={email}
-					required
-					class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
-				/>
-			</div>
-			<div>
-				<label class="block text-sm font-medium text-slate-700" for="password">Password</label>
-				<input
-					id="password"
-					name="password"
-					type="password"
-					bind:value={password}
-					required
-					class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
-				/>
-			</div>
-			<button
-				type="submit"
-				class="inline-flex w-full items-center justify-center rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
-				disabled={pending}
+		{:else}
+			<h1 class="mb-2 text-2xl font-semibold text-slate-900">Log in</h1>
+			<p class="mb-6 text-sm text-slate-600">Sign in to access your dashboard.</p>
+			{#if errorMsg}
+				<div class="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700 border border-red-200">{errorMsg}</div>
+			{/if}
+			<form
+				class="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+				onsubmit={handleLogin}
+				autocomplete="off"
 			>
-				{pending ? 'Signing in…' : 'Sign in'}
-			</button>
-		</form>
-	{/if}
-</section>
+				<div>
+					<label class="block text-sm font-medium text-slate-700" for="email">Email</label>
+					<input
+						id="email"
+						name="email"
+						type="email"
+						bind:value={email}
+						required
+						class="mt-1 w-full rounded-lg border-slate-300 focus:border-slate-600 focus:ring-slate-600"
+					/>
+				</div>
+				<div>
+					<label class="block text-sm font-medium text-slate-700" for="password">Password</label>
+					<input
+						id="password"
+						name="password"
+						type="password"
+						bind:value={password}
+						required
+						class="mt-1 w-full rounded-lg border-slate-300 focus:border-slate-600 focus:ring-slate-600"
+					/>
+				</div>
+				<button
+					type="submit"
+					class="inline-flex w-full items-center justify-center rounded-lg bg-slate-800 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-700 disabled:opacity-60"
+					disabled={pending}
+				>
+					{pending ? 'Signing in…' : 'Sign in'}
+				</button>
+			</form>
+		{/if}
+	</section>
+
+	<Footer />
+</div>

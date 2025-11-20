@@ -5,6 +5,8 @@
 	import { resolve } from '$app/paths';
 	import { enhance } from '$app/forms';
 	import { extractRole } from '$lib/services/auth';
+	import Navigation from '$lib/components/Navigation.svelte';
+	import Footer from '$lib/components/Footer.svelte';
 	import Map from '$lib/components/Map.svelte';
 	import { getPropertyTypes } from '$lib/services/search';
 	import { getCurrentUserContact } from '$lib/services/agents';
@@ -79,24 +81,31 @@
 	});
 </script>
 
-<section class="mx-auto max-w-2xl space-y-6 px-4 py-12 sm:px-6 lg:px-8">
-	<div>
-		<a href={resolve('/admin')} class="text-sm text-blue-600 hover:text-blue-700"
-			>← Back to Dashboard</a
-		>
-		<h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">Add Property</h1>
-		<p class="mt-2 text-slate-600">Directly add a property to the live listings</p>
-	</div>
+<svelte:head>
+	<title>Add Property | Blueprint Real Estate</title>
+</svelte:head>
 
-	{#if form?.success}
-		<div class="rounded-md border border-green-200 bg-green-50 p-4 text-sm text-green-700">
-			Property added successfully!
+<div class="min-h-screen bg-slate-50">
+	<Navigation variant="admin" />
+
+	<section class="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
+		<div class="mb-8">
+			<a href={resolve('/admin')} class="text-sm text-slate-700 hover:text-slate-900 font-medium"
+				>← Back to Dashboard</a
+			>
+			<h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">Add Property</h1>
+			<p class="mt-2 text-slate-600">Directly add a property to the live listings</p>
 		</div>
-	{:else if form?.message}
-		<div class="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-			{form.message}
-		</div>
-	{/if}
+
+		{#if form?.success}
+			<div class="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-700 mb-6">
+				Property added successfully!
+			</div>
+		{:else if form?.message}
+			<div class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700 mb-6">
+				{form.message}
+			</div>
+		{/if}
 
 	<form
 		method="post"
@@ -353,10 +362,13 @@
 			<button
 				type="submit"
 				disabled={uploading}
-				class="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-400"
+				class="rounded-lg bg-slate-800 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-700 disabled:cursor-not-allowed disabled:bg-slate-600"
 			>
 				{uploading ? 'Uploading...' : 'Add Property'}
 			</button>
 		</div>
 	</form>
 </section>
+
+<Footer />
+</div>
