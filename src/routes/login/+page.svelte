@@ -72,7 +72,7 @@
 <div class="min-h-screen bg-slate-50">
 	<Navigation variant="public" />
 
-	<section class="mx-auto max-w-md px-4 py-16 sm:px-6 lg:px-8">
+	<section class="mx-auto max-w-md px-4 pt-28 pb-16 sm:px-6 lg:px-8">
 		{#if user}
 			<div class="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
 				<h1 class="text-xl font-semibold text-slate-900">Welcome, {user.email}</h1>
@@ -86,13 +86,13 @@
 					<button
 						onclick={handleLogout}
 						class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-						>Log out</button
+						>Logout</button
 					>
 				</div>
 			</div>
 		{:else}
-			<h1 class="mb-2 text-2xl font-semibold text-slate-900">Log in</h1>
-			<p class="mb-6 text-sm text-slate-600">Sign in to access your dashboard.</p>
+			<h1 class="mb-2 text-2xl font-semibold text-slate-900">Login</h1>
+			<p class="mb-6 text-sm text-slate-600">Login to access your dashboard.</p>
 			{#if errorMsg}
 				<div class="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700 border border-red-200">{errorMsg}</div>
 			{/if}
@@ -128,7 +128,7 @@
 					class="inline-flex w-full items-center justify-center rounded-lg bg-slate-800 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-700 disabled:opacity-60"
 					disabled={pending}
 				>
-					{pending ? 'Signing in…' : 'Sign in'}
+					{pending ? 'Logging in…' : 'Login'}
 				</button>
 			</form>
 		{/if}

@@ -11,7 +11,7 @@
 	<Navigation variant="public" />
 
 	<!-- Page Header -->
-	<div class="bg-white border-b border-slate-200">
+	<div class="bg-white border-b border-slate-200 pt-20">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 			<h1 class="text-4xl font-bold text-slate-900">About Blueprint Real Estate</h1>
 			<p class="mt-2 text-slate-600">
@@ -25,21 +25,17 @@
 		<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
 			<!-- Text Content -->
 			<div class="space-y-6">
-				<div class="bg-white rounded-xl shadow-sm p-8">
-					<h2 class="text-2xl font-bold text-slate-900 mb-4">Who We Are</h2>
-					<p class="text-slate-600 leading-relaxed">
-						Blueprint Real Estate is a leading real estate platform dedicated to connecting people with their dream properties. With years of experience in the Albanian real estate market, we provide comprehensive services for buyers, sellers, and renters.
-					</p>
-				</div>
-
-				<div class="bg-white rounded-xl shadow-sm p-8">
-					<h2 class="text-2xl font-bold text-slate-900 mb-4">Our Mission</h2>
-					<p class="text-slate-600 leading-relaxed">
-						We strive to make real estate transactions simple, transparent, and accessible for everyone. Our platform combines modern technology with professional expertise to deliver exceptional results.
-					</p>
-				</div>
-
-				<div class="bg-white rounded-xl shadow-sm p-8">
+			<div class="bg-white rounded-xl shadow-sm p-8">
+				<h2 class="text-2xl font-bold text-slate-900 mb-4">Who We Are</h2>
+				<p class="text-slate-600 leading-relaxed">
+					Blueprint Real Estate is a leading real estate platform dedicated to connecting people with their ideal properties. With years of experience in the Albanian real estate market, we provide comprehensive services for buyers, sellers, and renters.
+				</p>
+			</div>			<div class="bg-white rounded-xl shadow-sm p-8">
+				<h2 class="text-2xl font-bold text-slate-900 mb-4">Our Mission</h2>
+				<p class="text-slate-600 leading-relaxed">
+					We strive to make real estate transactions simple, transparent, and accessible to everyone. Our platform combines modern technology with professional expertise to deliver exceptional results.
+				</p>
+			</div>				<div class="bg-white rounded-xl shadow-sm p-8">
 					<h2 class="text-2xl font-bold text-slate-900 mb-4">Why Choose Us</h2>
 					<ul class="space-y-3 text-slate-600">
 						<li class="flex items-start gap-3">
@@ -91,11 +87,11 @@
 			<div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
 				<div>
 					<div class="text-4xl font-bold text-slate-900">500+</div>
-					<div class="mt-2 text-slate-600">Properties Listed</div>
+					<div class="mt-2 text-slate-600">Listed Properties</div>
 				</div>
 				<div>
 					<div class="text-4xl font-bold text-slate-900">100+</div>
-					<div class="mt-2 text-slate-600">Happy Clients</div>
+					<div class="mt-2 text-slate-600">Satisfied Clients</div>
 				</div>
 				<div>
 					<div class="text-4xl font-bold text-slate-900">15+</div>

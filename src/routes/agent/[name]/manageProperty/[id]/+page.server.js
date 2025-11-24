@@ -1,4 +1,4 @@
-import { error, redirect } from '@sveltejs/kit';
+import { error, redirect, fail } from '@sveltejs/kit';
 import { supabase } from '$lib/supabaseClient';
 import { getPropertyById, updateProperty, deleteProperty } from '$lib/server/propertyManagement';
 
@@ -34,13 +34,13 @@ export const actions = {
 		const userRole = 'agent';
 
 		if (!userId) {
-			return { success: false, error: 'Unauthorized' };
+			return fail(400, { error: 'Unauthorized' });
 		}
 
 		const result = await updateProperty(id, formData, userId, userRole);
 
 		if (!result.success) {
-			return { success: false, error: result.error };
+			return fail(400, { error: result.error });
 		}
 
 		return { success: true, message: 'Property updated successfully' };
@@ -54,13 +54,13 @@ export const actions = {
 		const userRole = 'agent';
 
 		if (!userId) {
-			return { success: false, error: 'Unauthorized' };
+			return fail(400, { error: 'Unauthorized' });
 		}
 
 		const result = await deleteProperty(id, userId, userRole);
 
 		if (!result.success) {
-			return { success: false, error: result.error };
+			return fail(400, { error: result.error });
 		}
 
 		// Redirect to agent dashboard

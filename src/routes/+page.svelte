@@ -6,6 +6,23 @@
 	import PropertyCard from '$lib/components/PropertyCard.svelte';
 	import { getPropertyTypes, getFeaturedProperties, getRecentProperties, getPropertiesByType } from '$lib/services/search';
 
+	// Import gallery images and hero video so the bundler includes them
+	import heroVideo from '$lib/assets/content/videos/video1.mp4';
+	import img1 from '$lib/assets/content/images/img1.jpeg';
+	import img2 from '$lib/assets/content/images/img2.jpeg';
+	import img3 from '$lib/assets/content/images/img3.jpeg';
+	import img4 from '$lib/assets/content/images/img4.jpeg';
+	import img5 from '$lib/assets/content/images/img5.jpeg';
+	import img6 from '$lib/assets/content/images/img6.jpeg';
+	import img7 from '$lib/assets/content/images/img7.jpeg';
+	import img8 from '$lib/assets/content/images/img8.jpeg';
+	import img9 from '$lib/assets/content/images/img9.jpeg';
+	import img10 from '$lib/assets/content/images/img10.jpeg';
+	import img11 from '$lib/assets/content/images/img11.jpeg';
+	import img12 from '$lib/assets/content/images/img12.jpeg';
+	import img13 from '$lib/assets/content/images/img13.jpeg';
+	import img14 from '$lib/assets/content/images/img14.jpeg';
+
 	let propertyTypes = [];
 	let featuredProperties = [];
 	let recentProperties = [];
@@ -34,17 +51,31 @@
 	onMount(loadData);
 
 	const showcaseImages = [
-		'/src/lib/assets/content/images/img1.jpeg',
-		'/src/lib/assets/content/images/img2.jpeg',
-		'/src/lib/assets/content/images/img3.jpeg',
-		'/src/lib/assets/content/images/img4.jpeg',
-		'/src/lib/assets/content/images/img5.jpeg',
-		'/src/lib/assets/content/images/img6.jpeg',
-		'/src/lib/assets/content/images/img7.jpeg',
-		'/src/lib/assets/content/images/img8.jpeg',
-		'/src/lib/assets/content/images/img12.jpeg',
-		'/src/lib/assets/content/images/img13.jpeg'
+		img1,
+		img2,
+		img3,
+		img4,
+		img5,
+		img6,
+		img7,
+		img8,
+		img9,
+		img10,
+		img11,
+		img12,
+		img13,
+		img14
 	];
+
+	// Simple 5-column layout with strategic larger tiles (15 items = 3 rows x 5 cols)
+	const patternClasses = [
+		'wide','small','big','small','small',
+		'small','tall','small','tall','small',
+		'small','small','big','small','wide'
+	];
+	
+	// Use exactly 15 images for clean 5x3 grid
+	const galleryImages = [...showcaseImages, showcaseImages[0]];
 
 	// lightbox
 	let lightboxOpen = false;
@@ -63,77 +94,25 @@
 </script>
 
 <svelte:head>
-	<title>Blueprint Real Estate | Find Your Dream Property</title>
+	<title>Blueprint Real Estate | Find Your Ideal Property</title>
 	<meta name="description" content="Search and discover the perfect property in Albania. Browse apartments, houses, villas, and commercial real estate." />
-	<style>
-		/* ===== Dense, symmetric grid using named areas =====
-		   - No gaps: every grid cell is assigned by template-areas
-		   - Desktop: 6 columns, tidy balanced composition
-		   - Tablet/mobile: simplified area templates
-		*/
-		.gallery {
-			max-width: 1200px;
-			margin: 0 auto;
-			padding: 0 1rem;
-		}
-
-		.grid-areas {
-			display: grid;
-			grid-template-columns: repeat(6, 1fr);
-			grid-template-rows: repeat(4, 1fr);
-			gap: 1rem;
-			/* define areas (6 columns x 4 rows) */
-			grid-template-areas:
-				"a a a b b c"
-				"a a a d e c"
-				"f f g h i c"
-				"j j g h i c";
-		}
-
-		/* Map each tile to an area name */
-		.tile { overflow: hidden; border-radius: 0.9rem; background: #fff; box-shadow: 0 8px 30px rgba(2,6,23,0.06); cursor: pointer; position: relative; }
-		.tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s cubic-bezier(.2,.9,.2,1); }
-		.tile:hover img { transform: scale(1.04); }
-		.tile:hover { transform: translateY(-6px); box-shadow: 0 22px 60px rgba(2,6,23,0.12); }
-
-		.tile.a { grid-area: a; }
-		.tile.b { grid-area: b; }
-		.tile.c { grid-area: c; }
-		.tile.d { grid-area: d; }
-		.tile.e { grid-area: e; }
-		.tile.f { grid-area: f; }
-		.tile.g { grid-area: g; }
-		.tile.h { grid-area: h; }
-		.tile.i { grid-area: i; }
-		.tile.j { grid-area: j; }
-
-		/* Make rows taller on wide screens for a bolder look */
-		@media (min-width: 1100px) {
-			.grid-areas { grid-auto-rows: 140px; }
-		}
-		@media (min-width: 1400px) {
-			.grid-areas { grid-auto-rows: 160px; }
-		}
-
-		/* Tablet: simpler 4-column symmetric layout */
-		@media (max-width: 1100px) {
-			.grid-areas { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(6, 1fr); gap: 0.9rem; grid-template-areas:
-				"a a b b"
-				"a a c c"
-				"d e f f"
-				"g h i i"
-				"j j j j"
-				". . . ."; /* last row placeholder */
-			}
-			.grid-areas { grid-auto-rows: 140px; }
-		}
-
-		/* Mobile: single column stacked, uniform comfortable heights */
-		@media (max-width: 640px) {
-			.grid-areas { display: block; }
-			.grid-areas .tile { margin-bottom: 0.75rem; border-radius: 0.75rem; overflow: hidden; }
-			.grid-areas .tile img { height: 260px; width: 100%; object-fit: cover; }
-		}
+		<style>
+		/* ===== Symmetrical varied gallery (rectangle, mirrored sizes) ===== */
+		.gallery { max-width:1200px; margin:0 auto; padding:0 1rem; }
+		.gallery-grid { display:grid; grid-template-columns:repeat(5,1fr); grid-auto-rows:200px; gap:1rem; }
+		.item { position:relative; width:100%; height:100%; overflow:hidden; border-radius:1rem; background:linear-gradient(150deg,#ffffff,#f1f5f9); box-shadow:0 10px 32px rgba(2,6,23,0.06); cursor:pointer; animation:fadeIn .6s both; }
+		.item img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .65s cubic-bezier(.2,.8,.2,1), filter .65s; filter:saturate(1.06) contrast(1.05); }
+		.item:hover img { transform:scale(1.08); }
+		.item::after { content:"View"; position:absolute; inset:0; background:linear-gradient(to top,rgba(15,23,42,0.55),rgba(15,23,42,0)); display:flex; align-items:flex-end; justify-content:flex-start; padding:.75rem 1rem; font-size:.7rem; font-weight:600; letter-spacing:.05em; color:#fff; opacity:0; transition:opacity .35s ease; }
+		.item:hover::after { opacity:1; }
+		.item.wide { grid-column:span 2; }
+		.item.tall { grid-row:span 2; }
+		.item.big { grid-column:span 2; grid-row:span 2; }
+		@keyframes fadeIn { from { opacity:0; transform:scale(.96); } to { opacity:1; transform:scale(1); } }
+		.gallery-grid .item { will-change:transform; }
+		@media (max-width:1000px){ .gallery-grid { grid-template-columns:repeat(4,1fr); } }
+		@media (max-width:800px){ .gallery-grid { grid-template-columns:repeat(3,1fr); } }
+		@media (max-width:640px){ .gallery-grid { grid-template-columns:repeat(2,1fr); grid-auto-rows:180px; } .item { border-radius:.75rem; } .item.wide,.item.tall,.item.big{ grid-column:span 1; grid-row:span 1; } }
 
 		/* Lightbox */
 		.lightbox {
@@ -171,7 +150,7 @@
 	<Navigation variant="public" />
 
 	<!-- HERO SECTION (same as before) -->
-	<section class="relative isolate overflow-hidden bg-linear-to-b from-slate-50 via-slate-100 to-slate-50 text-slate-800">
+	<section class="relative isolate overflow-hidden text-slate-800 pt-20">
 		<div class="pointer-events-none absolute inset-x-0 -top-20 flex justify-center" aria-hidden="true">
 			<div class="h-48 w-48 rounded-full bg-emerald-200/40 blur-3xl"></div>
 		</div>
@@ -181,42 +160,33 @@
 
 		<div class="absolute inset-0 overflow-hidden">
 			<video autoplay muted loop playsinline class="h-full w-full object-cover opacity-30">
-				<source src="/src/lib/assets/content/videos/video1.mp4" type="video/mp4" />
+				<source src={heroVideo} type="video/mp4" />
 			</video>
-			<div class="absolute inset-0 bg-slate-50/40"></div>
 		</div>
 
 		<div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
 			<div class="mx-auto max-w-4xl text-center">
-				<span class="inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 backdrop-blur">
-					<span>✨</span> Trusted local marketplace
-				</span>
-				<h1 class="mt-4 text-5xl font-extrabold tracking-tight sm:text-6xl">Find Your Dream Property</h1>
-				<p class="mt-5 text-lg text-slate-600">Discover homes, apartments, and commercial spaces across Albania—with clear details and modern search.</p>
+			<span class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-slate-700 ring-1 ring-slate-200">
+				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/></svg>
+				Trusted Local Market
+			</span>
+			<h1 class="mt-4 text-5xl font-extrabold tracking-tight sm:text-6xl">Find Your Ideal Property</h1>
+			<p class="mt-5 text-lg text-slate-600">Discover homes, apartments, and commercial spaces across Albania—with clear details and modern search.</p>				<div class="mt-10"><SearchBar propertyTypes={propertyTypes} /></div>
 
-				<div class="mt-10"><SearchBar propertyTypes={propertyTypes} /></div>
-
-				<div class="mt-10 grid grid-cols-3 gap-6 max-w-2xl mx-auto">
-					<div class="rounded-xl bg-white/70 p-4 ring-1 ring-slate-200 backdrop-blur">
-						<div class="text-3xl font-bold text-slate-800">{(featuredProperties.length + recentProperties.length) || 0}+</div>
-						<div class="text-sm text-slate-500 mt-1">Properties</div>
-					</div>
-					<div class="rounded-xl bg-white/70 p-4 ring-1 ring-slate-200 backdrop-blur">
-						<div class="text-3xl font-bold text-slate-800">{propertyTypes.length}</div>
-						<div class="text-sm text-slate-500 mt-1">Categories</div>
-					</div>
-					<div class="rounded-xl bg-white/70 p-4 ring-1 ring-slate-200 backdrop-blur">
-						<div class="text-3xl font-bold text-slate-800">100+</div>
-						<div class="text-sm text-slate-500 mt-1">Happy Clients</div>
-					</div>
+			<div class="mt-10 grid grid-cols-3 gap-6 max-w-2xl mx-auto">
+				<div class="rounded-xl p-4 ring-1 ring-slate-200">
+					<div class="text-3xl font-bold text-slate-800">{(featuredProperties.length + recentProperties.length) || 0}+</div>
+					<div class="text-sm text-slate-500 mt-1">Properties</div>
 				</div>
-
-				<div class="mt-8 flex flex-wrap justify-center gap-2 text-sm">
-					{#each ['Tirana', 'Shkodër', 'Durrës', 'Vlorë', 'Sarandë'] as city}
-						<span class="rounded-full bg-white/70 px-3 py-1 text-slate-700 ring-1 ring-slate-200 backdrop-blur">{city}</span>
-					{/each}
+				<div class="rounded-xl p-4 ring-1 ring-slate-200">
+					<div class="text-3xl font-bold text-slate-800">{propertyTypes.length}</div>
+					<div class="text-sm text-slate-500 mt-1">Categories</div>
 				</div>
-			</div>
+				<div class="rounded-xl p-4 ring-1 ring-slate-200">
+					<div class="text-3xl font-bold text-slate-800">100+</div>
+					<div class="text-sm text-slate-500 mt-1">Happy Clients</div>
+				</div>
+			</div>			</div>
 		</div>
 	</section>
 
@@ -228,55 +198,24 @@
 			</div>
 		</div>
 	{:else}
-		<!-- ======= Symmetric gallery (named grid areas) ======= -->
+		<!-- ======= Modern Gallery ======= -->
 		<section class="py-20 bg-slate-100">
 			<div class="text-center mb-12">
 				<h2 class="text-3xl font-bold text-slate-900">Explore Our Properties</h2>
-				<p class="mt-2 text-slate-600">A polished, symmetric gallery — click any image to view larger</p>
+				<p class="mt-2 text-slate-600">Click any image to view larger</p>
 			</div>
-
 			<div class="gallery">
-				<div class="grid-areas" role="list">
-					<!-- map each image to a named tile a..j (ensures no gaps) -->
-					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<div class="tile a" role="listitem" onclick={() => openLightbox(showcaseImages[0], 'Image 1')}><img src={showcaseImages[0]} alt="Property 1" loading="lazy" /></div>
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-					<div class="tile b" role="listitem" onclick={() => openLightbox(showcaseImages[1], 'Image 2')}><img src={showcaseImages[1]} alt="Property 2" loading="lazy" /></div>
-					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-					<div class="tile c" role="listitem" onclick={() => openLightbox(showcaseImages[2], 'Image 3')}><img src={showcaseImages[2]} alt="Property 3" loading="lazy" /></div>
-					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<div class="tile d" role="listitem" onclick={() => openLightbox(showcaseImages[3], 'Image 4')}><img src={showcaseImages[3]} alt="Property 4" loading="lazy" /></div>
-					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<div class="tile e" role="listitem" onclick={() => openLightbox(showcaseImages[4], 'Image 5')}><img src={showcaseImages[4]} alt="Property 5" loading="lazy" /></div>
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-					<div class="tile f" role="listitem" onclick={() => openLightbox(showcaseImages[5], 'Image 6')}><img src={showcaseImages[5]} alt="Property 6" loading="lazy" /></div>
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-					<div class="tile g" role="listitem" onclick={() => openLightbox(showcaseImages[6], 'Image 7')}><img src={showcaseImages[6]} alt="Property 7" loading="lazy" /></div>
-					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<div class="tile h" role="listitem" onclick={() => openLightbox(showcaseImages[7], 'Image 8')}><img src={showcaseImages[7]} alt="Property 8" loading="lazy" /></div>
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-					<div class="tile i" role="listitem" onclick={() => openLightbox(showcaseImages[8], 'Image 9')}><img src={showcaseImages[8]} alt="Property 9" loading="lazy" /></div>
-					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-					<div class="tile j" role="listitem" onclick={() => openLightbox(showcaseImages[9], 'Image 10')}><img src={showcaseImages[9]} alt="Property 10" loading="lazy" /></div>
+				<div class="gallery-grid" role="list">
+					{#each galleryImages as img, i}
+						<!-- svelte-ignore a11y_click_events_have_key_events -->
+						<button
+							type="button"
+							class="item {patternClasses[i] || 'small'}"
+							aria-label={`View property image ${i+1}`}
+							onclick={() => openLightbox(img, `Property image ${i+1}`)}>
+							<img src={img} alt={`Property image ${i+1}`} loading="lazy" />
+						</button>
+					{/each}
 				</div>
 			</div>
 
@@ -307,7 +246,13 @@
 				<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
 					{#each propertyTypes as type}
 						<a href="/listings?type={type.id}" class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow border border-slate-200 hover:border-slate-300">
-							<div class="text-4xl mb-3">{type.icon || '🏠'}</div>
+							<div class="mb-3 flex justify-center">
+								{#if type.icon}
+									<span class="text-3xl">{type.icon}</span>
+								{:else}
+									<svg class="w-9 h-9 text-slate-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5L12 4l9 7.5" /><path d="M5 10v10h14V10" /><path d="M9 21v-6h6v6" /></svg>
+								{/if}
+							</div>
 							<div class="font-semibold text-slate-900">{type.name}</div>
 						</a>
 					{/each}
@@ -322,7 +267,7 @@
 					<div class="flex items-center justify-between mb-8">
 						<div>
 							<h2 class="text-3xl font-bold text-slate-900">Featured Properties</h2>
-							<p class="mt-2 text-slate-600">Handpicked premium properties for you</p>
+							<p class="mt-2 text-slate-600">Premium properties carefully selected for you</p>
 						</div>
 						<a href="/listings?sort=price&order=desc" class="text-slate-700 hover:text-slate-900 font-semibold flex items-center gap-2">
 							View all
@@ -346,8 +291,8 @@
 				<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 					<div class="flex items-center justify-between mb-8">
 						<div>
-							<h2 class="text-3xl font-bold text-slate-900">Recently Listed</h2>
-							<p class="mt-2 text-slate-600">Fresh properties just added to our platform</p>
+							<h2 class="text-3xl font-bold text-slate-900">Recently Added</h2>
+							<p class="mt-2 text-slate-600">New properties added to our platform</p>
 						</div>
 						<a href="/listings" class="text-slate-700 hover:text-slate-900 font-semibold flex items-center gap-2">
 							View all
@@ -369,11 +314,44 @@
 		<section class="py-16 bg-slate-100 text-slate-800">
 			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 				<div class="text-center max-w-3xl mx-auto">
-					<h2 class="text-4xl font-bold">Ready to Find Your Dream Property?</h2>
+					<h2 class="text-4xl font-bold">Ready to Find Your Ideal Property?</h2>
 					<p class="mt-4 text-lg text-slate-600">Start your search today and discover the perfect home or investment opportunity</p>
 					<div class="mt-8 flex justify-center gap-4">
 						<a href="/listings" class="bg-slate-800 text-white px-8 py-3 rounded-lg font-semibold hover:bg-slate-700 transition">Browse All Properties</a>
 						<a href="/login" class="border-2 border-slate-800 text-slate-800 px-8 py-3 rounded-lg font-semibold hover:bg-slate-200 transition">List Your Property</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Contact CTA: Buy, Rent, or Sell -->
+		<section class="py-20 bg-white">
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="text-center mb-12">
+					<h2 class="text-3xl font-bold text-slate-900">Want to Buy, Rent, or Sell?</h2>
+					<p class="mt-2 text-slate-600">Tell us what you need — we'll respond quickly.</p>
+				</div>
+
+				<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+					<div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm hover:shadow-md transition">
+						<div class="mb-4"><svg class="w-10 h-10 text-slate-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5L12 4l9 7.5" /><path d="M5 10v10h14V10" /><path d="M9 21v-6h6v6" /></svg></div>
+						<h3 class="text-xl font-semibold text-slate-900">Buy a Property</h3>
+						<p class="mt-2 text-slate-600">Get curated listings and expert guidance tailored to your needs.</p>
+						<a href="/contact?intent=buy" class="mt-4 inline-block rounded-lg bg-slate-800 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-700">Contact Us</a>
+					</div>
+
+					<div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm hover:shadow-md transition">
+						<div class="mb-4"><svg class="w-10 h-10 text-slate-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4" /><path d="M12 13l6-6 3 3-6 6" /><path d="M14 11l2 2" /></svg></div>
+						<h3 class="text-xl font-semibold text-slate-900">Rent a Place</h3>
+						<p class="mt-2 text-slate-600">Short-term or long-term rentals in prime locations across Albania.</p>
+						<a href="/contact?intent=rent" class="mt-4 inline-block rounded-lg bg-slate-800 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-700">Contact Us</a>
+					</div>
+
+					<div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm hover:shadow-md transition">
+						<div class="mb-4"><svg class="w-10 h-10 text-slate-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 001 1h2l4 5v-5h4l6 3V6l-6 3H7V7a1 1 0 00-1-1H4a1 1 0 00-1 1v4z" /></svg></div>
+						<h3 class="text-xl font-semibold text-slate-900">Sell Your Property</h3>
+						<p class="mt-2 text-slate-600">Professional valuation, marketing, and negotiation to maximize value.</p>
+						<a href="/contact?intent=sell" class="mt-4 inline-block rounded-lg bg-slate-800 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-700">Contact Us</a>
 					</div>
 				</div>
 			</div>

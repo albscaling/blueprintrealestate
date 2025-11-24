@@ -1,4 +1,5 @@
 <script>
+	import { enhance } from '$app/forms';
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 
@@ -9,30 +10,24 @@
 	let success = "";
 	let error = "";
 
-	async function submit() {
+	function handleSubmit() {
+		sending = true;
 		error = "";
 		success = "";
-
-		if (!name || !email || !message) {
-			error = "Please fill in all fields.";
-			return;
-		}
-
-		sending = true;
-		try {
-			// Demo submission (replace with actual API logic)
-			await new Promise((r) => setTimeout(r, 700));
-
-			success = "Message sent successfully! Thank you for contacting us.";
-			name = "";
-			email = "";
-			message = "";
-		} catch (err) {
-			console.error("Contact submit error:", err);
-			error = "An error occurred while sending. Please try again later.";
-		} finally {
+		return async ({ result, update }) => {
 			sending = false;
-		}
+			if (result.type === 'success') {
+				success = 'Message sent successfully! Thank you for contacting us.';
+				error = '';
+				name = '';
+				email = '';
+				message = '';
+			} else if (result.type === 'failure') {
+				error = result.data?.error || 'Failed to send message.';
+				success = '';
+			}
+			await update();
+		};
 	}
 </script>
 
@@ -48,7 +43,7 @@
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 			<h1 class="text-4xl font-bold text-slate-900">Contact Us</h1>
 			<p class="mt-2 text-slate-600">
-				Get in touch with us for any questions or inquiries
+				Contact us for any questions or requests
 			</p>
 		</div>
 	</div>
@@ -58,11 +53,9 @@
 		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 			<div class="bg-white rounded-xl shadow-sm p-8">
 				<div class="grid gap-12 lg:grid-cols-2">
-					<!-- CONTACT FORM -->
-					<div>
-						<h2 class="text-2xl font-bold text-slate-900 mb-6">Send us a Message</h2>
-						
-						<form on:submit|preventDefault={submit} class="space-y-6">
+				<!-- CONTACT FORM -->
+				<div>
+					<h2 class="text-2xl font-bold text-slate-900 mb-6">Send a Message</h2>						<form method="post" action="?/send" use:enhance={handleSubmit} class="space-y-6">
 							{#if error}
 								<div class="p-3 rounded-lg bg-red-50 text-red-700 border border-red-200">{error}</div>
 							{/if}
@@ -70,10 +63,11 @@
 								<div class="p-3 rounded-lg bg-green-50 text-green-700 border border-green-200">{success}</div>
 							{/if}
 
-							<div>
-								<label for="contact-name" class="block font-medium text-slate-700 mb-2">Name</label>
+						<div>
+							<label for="contact-name" class="block font-medium text-slate-700 mb-2">Name</label>
 								<input
 									id="contact-name"
+									name="name"
 									bind:value={name}
 									type="text"
 									class="w-full rounded-lg border-slate-300 focus:border-slate-600 focus:ring-slate-600"
@@ -85,6 +79,7 @@
 								<label for="contact-email" class="block font-medium text-slate-700 mb-2">Email</label>
 								<input
 									id="contact-email"
+									name="email"
 									bind:value={email}
 									type="email"
 									class="w-full rounded-lg border-slate-300 focus:border-slate-600 focus:ring-slate-600"
@@ -92,10 +87,11 @@
 								/>
 							</div>
 
-							<div>
-								<label for="contact-message" class="block font-medium text-slate-700 mb-2">Message</label>
+						<div>
+							<label for="contact-message" class="block font-medium text-slate-700 mb-2">Message</label>
 								<textarea
 									id="contact-message"
+									name="message"
 									bind:value={message}
 									rows="6"
 									class="w-full rounded-lg border-slate-300 focus:border-slate-600 focus:ring-slate-600"
@@ -127,10 +123,10 @@
 									<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h2l3 7-1.5 1.5a16 16 0 006.5 6.5L14 16l7 3v2a2 2 0 01-2 2h-1C8.477 22 2 15.523 2 8V7a2 2 0 012-2z"/>
 									</svg>
-								</div>
-								<div>
-									<div class="font-semibold text-slate-900">Phone / WhatsApp</div>
-									<div class="text-slate-600">+355 69 453 2020</div>
+							</div>
+							<div>
+								<div class="font-semibold text-slate-900">Telefon / WhatsApp</div>
+								<div class="text-slate-600">+355 69 453 2020</div>
 								</div>
 							</a>
 
@@ -174,10 +170,10 @@
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
 									</svg>
-								</div>
-								<div>
-									<div class="font-semibold text-slate-900">Address</div>
-									<div class="text-slate-600">Rruga Besnik Sykja, pranë rruges pedonale, përballe Eko Mendje, Shkodër</div>
+							</div>
+							<div>
+								<div class="font-semibold text-slate-900">Adresa</div>
+								<div class="text-slate-600">Rruga Besnik Sykja, pranë rruges pedonale, përballe Eko Mendje, Shkodër</div>
 								</div>
 							</div>
 						</div>

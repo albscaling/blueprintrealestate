@@ -32,11 +32,11 @@
 	<Navigation variant="public" />
 
 	<!-- Page Header -->
-	<div class="bg-white border-b border-slate-200">
+	<div class="bg-white border-b border-slate-200 pt-20">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 			<h1 class="text-4xl font-bold text-slate-900">Our Agents</h1>
 			<p class="mt-2 text-slate-600">
-				Professional real estate agents ready to help you find your dream property
+				Professional real estate agents ready to help you find your ideal property
 			</p>
 		</div>
 	</div>
@@ -106,16 +106,14 @@
 								{/if}
 							</div>
 
-							{#if agentStats[agent.id]}
-								<div class="flex gap-4 mb-4 py-3 border-t border-slate-200">
-									<div class="text-center flex-1">
-										<div class="text-2xl font-bold text-slate-800">{agentStats[agent.id].propertyCount}</div>
-										<div class="text-xs text-slate-600">Properties</div>
-									</div>
-								</div>
-							{/if}
-
-							<button
+				{#if agentStats[agent.id]}
+					<div class="flex gap-4 mb-4 py-3 border-t border-slate-200">
+						<div class="text-center flex-1">
+							<div class="text-2xl font-bold text-slate-800">{agentStats[agent.id].propertyCount}</div>
+							<div class="text-xs text-slate-600">Properties</div>
+						</div>
+					</div>
+				{/if}							<button
 								onclick={() => goto(`/listings/agent/${agent.id}`)}
 								class="w-full bg-slate-800 text-white py-2 rounded-lg hover:bg-slate-700 font-semibold"
 							>

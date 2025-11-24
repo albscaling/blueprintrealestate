@@ -23,7 +23,7 @@
 	<Navigation variant="public" />
 
 	<!-- Property Header -->
-	<div class="bg-white border-b border-slate-200">
+	<div class="bg-white border-b border-slate-200 pt-20">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
 			<div class="flex items-start justify-between">
 				<div>
@@ -72,18 +72,18 @@
 				<!-- Key Features & Additional Details -->
 				<PropertyFeatures {property} />
 
-				<!-- Description -->
-				{#if property.description}
-					<div class="bg-white rounded-xl shadow-sm p-6">
-						<h2 class="text-xl font-bold text-slate-900 mb-4">Description</h2>
-						<p class="text-slate-700 leading-relaxed whitespace-pre-line">{property.description}</p>
-					</div>
-				{/if}
+			<!-- Description -->
+			{#if property.description}
+				<div class="bg-white rounded-xl shadow-sm p-6">
+					<h2 class="text-xl font-bold text-slate-900 mb-4">Description</h2>
+					<p class="text-slate-700 leading-relaxed whitespace-pre-line">{property.description}</p>
+				</div>
+			{/if}
 
-				<!-- Map -->
-				{#if property.latitude && property.longitude}
-					<div class="bg-white rounded-xl shadow-sm p-6">
-						<h2 class="text-xl font-bold text-slate-900 mb-4">Location</h2>
+			<!-- Map -->
+			{#if property.latitude && property.longitude}
+				<div class="bg-white rounded-xl shadow-sm p-6">
+					<h2 class="text-xl font-bold text-slate-900 mb-4">Location</h2>
 						<div class="h-96 rounded-lg overflow-hidden border border-slate-200">
 							<Map
 								interactive={false}
@@ -104,28 +104,28 @@
 					<AgentContactCard {agent} showMap={false} />
 				</div>
 
-				<!-- Property Info -->
-				<div class="bg-white rounded-xl shadow-sm p-6">
-					<h3 class="text-lg font-bold text-slate-900 mb-4">Property Details</h3>
-					<div class="text-sm text-slate-600 space-y-2">
+			<!-- Property Info -->
+			<div class="bg-white rounded-xl shadow-sm p-6">
+				<h3 class="text-lg font-bold text-slate-900 mb-4">Property Details</h3>
+				<div class="text-sm text-slate-600 space-y-2">
+					<div class="flex justify-between py-2 border-b border-slate-200">
+						<span>Property ID:</span>
+						<span class="font-medium text-slate-900">{property.id.substring(0, 8)}</span>
+					</div>
+					{#if property.created_at}
 						<div class="flex justify-between py-2 border-b border-slate-200">
-							<span>Property ID:</span>
-							<span class="font-medium text-slate-900">{property.id.substring(0, 8)}</span>
-						</div>
-						{#if property.created_at}
-							<div class="flex justify-between py-2 border-b border-slate-200">
-								<span>Listed:</span>
+							<span>Listed:</span>
 								<span class="font-medium text-slate-900">
 									{new Date(property.created_at).toLocaleDateString()}
 								</span>
 							</div>
 						{/if}
-						{#if property.status}
-							<div class="flex justify-between py-2">
-								<span>Status:</span>
-								<span class="font-medium text-slate-900 capitalize">{property.status}</span>
-							</div>
-						{/if}
+					{#if property.status}
+						<div class="flex justify-between py-2">
+							<span>Status:</span>
+							<span class="font-medium text-slate-900 capitalize">{property.status}</span>
+						</div>
+					{/if}
 					</div>
 				</div>
 			</div>
@@ -138,7 +138,7 @@
 			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 				<div class="mb-8">
 					<h2 class="text-2xl font-bold text-slate-900">Similar Properties</h2>
-					<p class="mt-2 text-slate-600">Other properties you might be interested in</p>
+					<p class="mt-2 text-slate-600">Other properties that might interest you</p>
 				</div>
 				
 				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -88,7 +88,7 @@
 <div class="min-h-screen bg-slate-50">
 	<Navigation variant="admin" />
 
-	<section class="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
+	<div class="mx-auto max-w-7xl px-4 pt-28 pb-8 sm:px-6 lg:px-8">
 		<div class="mb-8">
 			<a href={resolve('/admin')} class="text-sm text-slate-700 hover:text-slate-900 font-medium"
 				>← Back to Dashboard</a
@@ -158,6 +158,19 @@
 					{#each propertyTypes as type}
 						<option value={type.id}>{type.name}</option>
 					{/each}
+				</select>
+			</div>
+
+			<div>
+				<label class="block text-sm font-medium text-slate-700" for="listing_type">Listing Type *</label>
+				<select
+					id="listing_type"
+					name="listing_type"
+					required
+					class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
+				>
+					<option value="sale">For Sale</option>
+					<option value="rent">For Rent</option>
 				</select>
 			</div>
 
@@ -359,16 +372,16 @@
 			>
 				Cancel
 			</a>
-			<button
-				type="submit"
-				disabled={uploading}
-				class="rounded-lg bg-slate-800 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-700 disabled:cursor-not-allowed disabled:bg-slate-600"
-			>
-				{uploading ? 'Uploading...' : 'Add Property'}
-			</button>
-		</div>
-	</form>
-</section>
+		<button
+			type="submit"
+			disabled={uploading}
+			class="rounded-lg bg-slate-800 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-700 disabled:cursor-not-allowed disabled:bg-slate-600"
+		>
+			{uploading ? 'Uploading...' : 'Add Property'}
+		</button>
+	</div>
+</form>
+</div>
 
 <Footer />
 </div>

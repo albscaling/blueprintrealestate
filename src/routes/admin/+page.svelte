@@ -68,7 +68,7 @@
 	const quickActions = [
 		{
 			title: 'Manage Agents',
-			description: 'View, edit, and manage all agents',
+			description: 'View, edit and manage all agents',
 			href: '/admin/manageAgents',
 			icon: '👥',
 			color: 'emerald'
@@ -82,14 +82,14 @@
 		},
 		{
 			title: 'Add Property',
-			description: 'Directly add a property',
+			description: 'Add a property directly',
 			href: '/admin/addProperty',
 			icon: '🏠',
 			color: 'violet'
 		},
 		{
 			title: 'Review Requests',
-			description: 'Approve or decline submissions',
+			description: 'Approve or reject submissions',
 			href: '/admin/requests',
 			icon: '📋',
 			color: 'amber'
@@ -107,7 +107,7 @@
 <div class="min-h-screen bg-slate-50">
 	<Navigation variant="admin" />
 
-	<div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+	<div class="mx-auto max-w-7xl px-4 pt-28 pb-8 sm:px-6 lg:px-8">
 		<!-- Header -->
 		<div class="mb-8">
 			<h1 class="text-3xl font-bold text-slate-800">Admin Dashboard</h1>
@@ -124,10 +124,10 @@
 		{:else}
 			<!-- Stats Grid -->
 			<div class="mb-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-				<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-					<div class="flex items-center justify-between">
-						<div>
-							<p class="text-sm font-medium text-slate-500">Total Properties</p>
+			<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+				<div class="flex items-center justify-between">
+					<div>
+						<p class="text-sm font-medium text-slate-500">Total Properties</p>
 							<p class="mt-2 text-3xl font-bold text-slate-800">{stats.totalProperties}</p>
 						</div>
 						<div class="rounded-full bg-violet-100 p-3">
@@ -138,10 +138,10 @@
 					</div>
 				</div>
 
-				<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-					<div class="flex items-center justify-between">
-						<div>
-							<p class="text-sm font-medium text-slate-500">Pending Requests</p>
+			<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+				<div class="flex items-center justify-between">
+					<div>
+						<p class="text-sm font-medium text-slate-500">Pending Requests</p>
 							<p class="mt-2 text-3xl font-bold text-slate-800">{stats.pendingRequests}</p>
 						</div>
 						<div class="rounded-full bg-amber-100 p-3">
@@ -152,10 +152,10 @@
 					</div>
 				</div>
 
-				<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-					<div class="flex items-center justify-between">
-						<div>
-							<p class="text-sm font-medium text-slate-500">Total Agents</p>
+			<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+				<div class="flex items-center justify-between">
+					<div>
+						<p class="text-sm font-medium text-slate-500">Total Agents</p>
 							<p class="mt-2 text-3xl font-bold text-slate-800">{stats.totalAgents}</p>
 						</div>
 						<div class="rounded-full bg-emerald-100 p-3">
@@ -166,10 +166,10 @@
 					</div>
 				</div>
 
-				<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-					<div class="flex items-center justify-between">
-					<div>
-						<p class="text-sm font-medium text-slate-500">New (30 days)</p>
+			<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+				<div class="flex items-center justify-between">
+				<div>
+					<p class="text-sm font-medium text-slate-500">New (30 days)</p>
 						<p class="mt-2 text-3xl font-bold text-slate-800">{stats.recentProperties}</p>
 					</div>
 					<div class="rounded-full bg-slate-100 p-3">

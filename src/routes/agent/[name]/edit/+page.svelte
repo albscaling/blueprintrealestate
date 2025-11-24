@@ -44,7 +44,7 @@
 <div class="min-h-screen bg-slate-50">
 	<Navigation variant="admin" />
 
-	<section class="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
+	<div class="mx-auto max-w-7xl px-4 pt-28 pb-8 sm:px-6 lg:px-8">
 		<div class="mb-8">
 			<a href={resolve(`/agent/${$page.params.name}`)} class="text-sm text-slate-700 hover:text-slate-900 font-medium">← Back to Dashboard</a>
 			<h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">Edit Profile</h1>
@@ -62,9 +62,9 @@
 				<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-slate-800"></div>
 			</div>
 		{:else}
-			<AgentProfileForm {accessToken} {profile} />
-		{/if}
-	</section>
+		<AgentProfileForm {accessToken} {profile} />
+	{/if}
+	</div>
 
 	<Footer />
 </div>

@@ -1,4 +1,4 @@
-import { error, redirect } from '@sveltejs/kit';
+import { error, redirect, fail } from '@sveltejs/kit';
 import { supabase } from '$lib/supabaseClient';
 import { getPropertyById, updateProperty, deleteProperty } from '$lib/server/propertyManagement';
 
@@ -32,7 +32,7 @@ export const actions = {
 		const result = await updateProperty(id, formData, userId, userRole);
 
 		if (!result.success) {
-			return { success: false, error: result.error };
+			return fail(400, { success: false, error: result.error || 'Update failed' });
 		}
 
 		return { success: true, message: 'Property updated successfully' };

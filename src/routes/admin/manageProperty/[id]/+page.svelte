@@ -9,6 +9,8 @@
 	let { property, propertyTypes } = data;
 	let submitting = false;
 	let deleteConfirm = false;
+	let formError = '';
+	let formOk = '';
 	let selectedLocation = property.latitude && property.longitude 
 		? { lat: property.latitude, lng: property.longitude }
 		: null;
@@ -25,7 +27,7 @@
 <div class="min-h-screen bg-slate-50">
 	<Navigation variant="admin" />
 
-	<div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+	<div class="mx-auto max-w-7xl px-4 pt-28 pb-8 sm:px-6 lg:px-8">
 		<!-- Header -->
 		<div class="mb-8">
 			<h1 class="text-3xl font-bold text-slate-800">Edit Property</h1>
@@ -39,15 +41,27 @@
 			use:enhance={() => {
 				submitting = true;
 				return async ({ result, update }) => {
-					await update();
-					submitting = false;
-					if (result.type === 'success') {
-						goto('/admin');
+					if (result.type === 'failure') {
+						formError = result.data?.error || 'Update failed';
+						formOk = '';
+						submitting = false;
+						return;
 					}
+					await update();
+					formError = '';
+					formOk = 'Saved successfully';
+					submitting = false;
+					location.reload();
 				};
 			}}
 			class="space-y-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
 		>
+			{#if formError}
+				<div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{formError}</div>
+			{/if}
+			{#if formOk}
+				<div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{formOk}</div>
+			{/if}
 			{#if selectedLocation}
 				<input type="hidden" name="latitude" value={selectedLocation.lat} />
 				<input type="hidden" name="longitude" value={selectedLocation.lng} />
@@ -75,7 +89,7 @@
 						name="description"
 						rows="4"
 						required
-						value={property.description}
+						bind:value={property.description}
 						class="mt-1 w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
 					></textarea>
 				</div>
@@ -93,22 +107,35 @@
 						/>
 					</div>
 
-					<div>
-						<label for="property_type_id" class="block text-sm font-medium text-slate-700">Property Type</label>
-						<select
-							id="property_type_id"
-							name="property_type_id"
-							required
-							value={property.property_type_id}
-							class="mt-1 w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
-						>
-							{#each propertyTypes as type}
-								<option value={type.id}>{type.name}</option>
-							{/each}
-						</select>
-					</div>
+
+				<div>
+					<label for="property_type_id" class="block text-sm font-medium text-slate-700">Property Type</label>
+					<select
+						id="property_type_id"
+						name="property_type_id"
+						required
+						bind:value={property.property_type_id}
+						class="mt-1 w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
+					>
+						{#each propertyTypes as type}
+							<option value={type.id}>{type.name}</option>
+						{/each}
+					</select>
 				</div>
 
+				<div>
+					<label for="listing_type" class="block text-sm font-medium text-slate-700">Listing Type</label>
+					<select
+						id="listing_type"
+						name="listing_type"
+						bind:value={property.listing_type}
+						class="mt-1 w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
+					>
+						<option value="sale">For Sale</option>
+						<option value="rent">For Rent</option>
+					</select>
+				</div>
+			</div>
 				<div>
 					<label for="location" class="block text-sm font-medium text-slate-700">Location</label>
 					<input
@@ -143,7 +170,7 @@
 							id="bedrooms"
 							name="bedrooms"
 							type="number"
-							value={property.bedrooms || ''}
+							bind:value={property.bedrooms}
 							class="mt-1 w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
 						/>
 					</div>
@@ -153,7 +180,7 @@
 							id="bathrooms"
 							name="bathrooms"
 							type="number"
-							value={property.bathrooms || ''}
+							bind:value={property.bathrooms}
 							class="mt-1 w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
 						/>
 					</div>

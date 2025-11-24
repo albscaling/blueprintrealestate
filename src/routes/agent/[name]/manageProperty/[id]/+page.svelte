@@ -1,7 +1,6 @@
 <script>
 	export let data;
 	import { enhance } from '$app/forms';
-	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Footer from '$lib/components/Footer.svelte';
@@ -10,6 +9,8 @@
 	let { property, propertyTypes } = data;
 	let submitting = false;
 	let deleteConfirm = false;
+	let formError = '';
+	let formOk = '';
 	let selectedLocation = property.latitude && property.longitude 
 		? { lat: property.latitude, lng: property.longitude }
 		: null;
@@ -26,35 +27,49 @@
 <div class="min-h-screen bg-slate-50">
 	<Navigation variant="admin" />
 
-	<div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+	<div class="mx-auto max-w-7xl px-4 pt-28 pb-8 sm:px-6 lg:px-8">
 		<!-- Header -->
 		<div class="mb-8">
 			<h1 class="text-3xl font-bold text-slate-800">Edit Property</h1>
 			<p class="mt-1 text-slate-500">Update your property details</p>
 		</div>
 
+		{#if formError}
+			<div class="bg-red-50 border border-red-200 text-red-800 rounded-lg p-4 mb-6">
+				{formError}
+			</div>
+		{/if}
+		{#if formOk}
+			<div class="bg-green-50 border border-green-200 text-green-800 rounded-lg p-4 mb-6">
+				{formOk}
+			</div>
+		{/if}
+
 		<!-- Edit Form -->
 		<form
 			method="post"
 			action="?/update"
-			use:enhance={() => {
-				submitting = true;
-				return async ({ result, update }) => {
-					await update();
-					submitting = false;
-					if (result.type === 'success') {
-						goto(`/agent/${$page.params.name}`);
-					}
-				};
-			}}
-			class="space-y-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
-		>
-			{#if selectedLocation}
-				<input type="hidden" name="latitude" value={selectedLocation.lat} />
-				<input type="hidden" name="longitude" value={selectedLocation.lng} />
-			{/if}
-
-			<!-- Basic Info -->
+		use:enhance={() => {
+			submitting = true;
+			return async ({ result, update }) => {
+				submitting = false;
+				if (result.type === 'success') {
+					formOk = 'Property updated successfully!';
+					formError = '';
+					setTimeout(() => location.reload(), 800);
+				} else if (result.type === 'failure') {
+					formError = result.data?.error || 'Failed to update property';
+					formOk = '';
+				}
+				await update();
+			};
+		}}
+		class="space-y-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+	>
+		{#if selectedLocation}
+			<input type="hidden" name="latitude" value={selectedLocation.lat} />
+			<input type="hidden" name="longitude" value={selectedLocation.lng} />
+		{/if}			<!-- Basic Info -->
 			<div class="space-y-4">
 				<h3 class="text-lg font-semibold text-slate-900">Basic Information</h3>
 				
@@ -69,19 +84,17 @@
 					/>
 				</div>
 
-				<div>
-					<label for="description" class="block text-sm font-medium text-slate-700">Description</label>
-					<textarea
-						id="description"
-						name="description"
-						rows="4"
-						required
-						value={property.description}
-						class="mt-1 w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
-					></textarea>
-				</div>
-
-				<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+			<div>
+				<label for="description" class="block text-sm font-medium text-slate-700">Description</label>
+				<textarea
+					id="description"
+					name="description"
+					rows="4"
+					required
+					bind:value={property.description}
+					class="mt-1 w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
+				></textarea>
+			</div>				<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 					<div>
 						<label for="price" class="block text-sm font-medium text-slate-700">Price ($)</label>
 						<input
@@ -100,7 +113,7 @@
 							id="property_type_id"
 							name="property_type_id"
 							required
-							value={property.property_type_id}
+							bind:value={property.property_type_id}
 							class="mt-1 w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
 						>
 							{#each propertyTypes as type}
@@ -144,7 +157,7 @@
 							id="bedrooms"
 							name="bedrooms"
 							type="number"
-							value={property.bedrooms || ''}
+							bind:value={property.bedrooms}
 							class="mt-1 w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
 						/>
 					</div>
@@ -154,7 +167,7 @@
 							id="bathrooms"
 							name="bathrooms"
 							type="number"
-							value={property.bathrooms || ''}
+							bind:value={property.bathrooms}
 							class="mt-1 w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
 						/>
 					</div>

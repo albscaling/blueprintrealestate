@@ -7,6 +7,7 @@ import { supabase } from '$lib/supabaseClient';
 export async function searchProperties({
 	query = '',
 	propertyTypeId = null,
+	listingType = null,
 	rooms = null,
 	priceMin = null,
 	priceMax = null,
@@ -27,6 +28,11 @@ export async function searchProperties({
 	// Property type filter
 	if (propertyTypeId) {
 		queryBuilder = queryBuilder.eq('property_type_id', propertyTypeId);
+	}
+
+	// Listing type filter (sale/rent)
+	if (listingType) {
+		queryBuilder = queryBuilder.eq('listing_type', listingType);
 	}
 
 	// Rooms filter (minimum rooms)

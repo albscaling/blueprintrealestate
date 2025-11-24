@@ -61,7 +61,7 @@
 <div class="min-h-screen bg-slate-50">
 	<Navigation variant="admin" />
 	
-	<section class="mx-auto max-w-4xl space-y-6 px-4 py-12 sm:px-6 lg:px-8">
+	<section class="mx-auto max-w-4xl space-y-6 px-4 pt-28 pb-12 sm:px-6 lg:px-8">
 		<div>
 			<a
 				href={resolve(`/agent/${$page.params.name}`)}

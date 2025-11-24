@@ -89,7 +89,7 @@
 <div class="min-h-screen bg-slate-50">
 	<Navigation variant="admin" />
 
-	<section class="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
+	<div class="mx-auto max-w-7xl px-4 pt-28 pb-8 sm:px-6 lg:px-8">
 		<div class="mb-8">
 			<a
 				href={resolve(`/agent/${$page.params.name}`)}
@@ -362,15 +362,15 @@
 				Cancel
 			</a>
 			<button
-				type="submit"
-				disabled={uploading}
-				class="rounded-lg bg-slate-800 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-700 disabled:cursor-not-allowed disabled:bg-slate-600"
-			>
-				{uploading ? 'Uploading...' : 'Submit for Review'}
-			</button>
-		</div>
-	</form>
-	</section>
+			type="submit"
+			disabled={uploading}
+			class="rounded-lg bg-slate-800 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-700 disabled:cursor-not-allowed disabled:bg-slate-600"
+		>
+			{uploading ? 'Uploading...' : 'Submit for Review'}
+		</button>
+	</div>
+</form>
+	</div>
 
 	<Footer />
 </div>

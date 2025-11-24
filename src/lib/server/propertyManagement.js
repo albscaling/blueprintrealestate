@@ -42,7 +42,13 @@ export function extractPropertyData(formData) {
 		description: formData.get('description')?.toString().trim() || '',
 		price: parseFloat(formData.get('price')?.toString() || '0'),
 		location: formData.get('location')?.toString().trim() || '',
-		property_type_id: parseInt(formData.get('property_type_id')?.toString() || '0'),
+		// property_type_id is UUID in DB
+		property_type_id: formData.get('property_type_id')?.toString().trim() || null,
+		// optional: sale vs rent
+		listing_type: (() => {
+			const lt = formData.get('listing_type')?.toString().trim().toLowerCase();
+			return lt === 'rent' ? 'rent' : lt === 'sale' ? 'sale' : null;
+		})(),
 		rooms: parseInt(formData.get('rooms')?.toString() || '0') || null,
 		bedrooms: parseInt(formData.get('bedrooms')?.toString() || '0') || null,
 		bathrooms: parseInt(formData.get('bathrooms')?.toString() || '0') || null,
@@ -95,8 +101,58 @@ export async function updateProperty(propertyId, formData, userId, userRole) {
 			return { success: false, error: 'Unauthorized: You can only edit your own properties' };
 		}
 
-		// 4. Extract property data
-		const propertyData = extractPropertyData(formData);
+
+		// 4. Build update object carefully to avoid nulling absent optional fields
+		//    and avoid updating columns that don't exist in schema
+		const propertyData = {};
+		const hasCol = (key) => Object.prototype.hasOwnProperty.call(existingProperty, key);
+
+		// Required/basic fields (always update)
+		propertyData.title = formData.get('title')?.toString().trim() || '';
+		propertyData.description = formData.get('description')?.toString().trim() || '';
+		propertyData.price = parseFloat(formData.get('price')?.toString() || '0');
+		propertyData.location = formData.get('location')?.toString().trim() || '';
+		if (hasCol('property_type_id')) {
+			// property_type_id is a UUID, not an integer
+			propertyData.property_type_id = formData.get('property_type_id')?.toString().trim() || null;
+		}
+
+		// Listing type (sale/rent)
+		if (hasCol('listing_type') && formData.has('listing_type')) {
+			const lt = formData.get('listing_type')?.toString().trim().toLowerCase();
+			if (lt === 'sale' || lt === 'rent') {
+				propertyData.listing_type = lt;
+			}
+		}
+
+		// Optional numeric fields: only update if present in formData to avoid wiping existing values
+		if (formData.has('rooms') && hasCol('rooms')) propertyData.rooms = parseInt(formData.get('rooms')?.toString() || '0') || null;
+		if (formData.has('bedrooms') && hasCol('bedrooms')) propertyData.bedrooms = parseInt(formData.get('bedrooms')?.toString() || '0') || null;
+		if (formData.has('bathrooms') && hasCol('bathrooms')) propertyData.bathrooms = parseInt(formData.get('bathrooms')?.toString() || '0') || null;
+		if (formData.has('m2_living') && hasCol('m2_living')) propertyData.m2_living = parseFloat(formData.get('m2_living')?.toString() || '0') || null;
+		if (formData.has('m2_neto') && hasCol('m2_neto')) propertyData.m2_neto = parseFloat(formData.get('m2_neto')?.toString() || '0') || null;
+		if (formData.has('m2_bruto') && hasCol('m2_bruto')) propertyData.m2_bruto = parseFloat(formData.get('m2_bruto')?.toString() || '0') || null;
+		if (formData.has('year_built') && hasCol('year_built')) propertyData.year_built = parseInt(formData.get('year_built')?.toString() || '0') || null;
+		if (formData.has('floors') && hasCol('floors')) propertyData.floors = parseInt(formData.get('floors')?.toString() || '0') || null;
+
+		// Geo: only update if provided, otherwise keep existing
+		if (formData.has('latitude') && hasCol('latitude')) {
+			const lat = parseFloat(formData.get('latitude')?.toString() || '');
+			propertyData.latitude = Number.isFinite(lat) ? lat : null;
+		}
+		if (formData.has('longitude') && hasCol('longitude')) {
+			const lng = parseFloat(formData.get('longitude')?.toString() || '');
+			propertyData.longitude = Number.isFinite(lng) ? lng : null;
+		}
+
+		// Amenities: only include if column exists in schema (existingProperty),
+		// include boolean to persist unchecking
+		if (hasCol('parking')) propertyData.parking = formData.get('parking') === 'on' || formData.get('parking') === 'true';
+		if (hasCol('garden')) propertyData.garden = formData.get('garden') === 'on' || formData.get('garden') === 'true';
+		if (hasCol('pool')) propertyData.pool = formData.get('pool') === 'on' || formData.get('pool') === 'true';
+		if (hasCol('balcony')) propertyData.balcony = formData.get('balcony') === 'on' || formData.get('balcony') === 'true';
+		if (hasCol('elevator')) propertyData.elevator = formData.get('elevator') === 'on' || formData.get('elevator') === 'true';
+		if (hasCol('furnished')) propertyData.furnished = formData.get('furnished') === 'on' || formData.get('furnished') === 'true';
 
 		// 5. Update property (admin uses supabaseAdmin, agent uses supabase)
 		const client = userRole === 'admin' ? supabaseAdmin : supabase;

@@ -57,6 +57,14 @@
 							About Us
 						</a>
 					</li>
+					<li>
+						<a
+							href={resolve('/contact')}
+							class="text-sm text-slate-600 transition hover:text-blue-600"
+						>
+							Contact
+						</a>
+					</li>
 				</ul>
 			</div>
 
@@ -65,7 +73,7 @@
 				<h3 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-900">Contact</h3>
 				<ul class="space-y-2 text-sm text-slate-600">
 					<li>📧 info@blueprint-re.com</li>
-					<li>📞 +355 XX XXX XXXX</li>
+					<li>📞 +355 69 453 2020</li>
 					<li>📍 Tirana, Albania</li>
 				</ul>
 			</div>

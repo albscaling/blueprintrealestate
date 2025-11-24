@@ -35,7 +35,7 @@
 <div class="min-h-screen bg-slate-50">
 	<Navigation variant="admin" />
 
-	<section class="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
+	<div class="mx-auto max-w-7xl px-4 pt-28 pb-8 sm:px-6 lg:px-8">
 		<div class="mb-8">
 			<a href={resolve('/admin')} class="text-sm text-slate-700 hover:text-slate-900 font-medium"
 				>← Back to Dashboard</a
@@ -45,7 +45,7 @@
 		</div>
 
 		<CreateAgentForm {accessToken} {form} />
-	</section>
+	</div>
 
 	<Footer />
 </div>

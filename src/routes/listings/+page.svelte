@@ -18,6 +18,7 @@
 	// Filter state from URL
 	let query = '';
 	let selectedTypeId = '';
+	let listingType = '';
 	let minRooms = '';
 	let minPrice = '';
 	let maxPrice = '';
@@ -40,6 +41,7 @@
 		const { data, count } = await searchProperties({
 			query: query || undefined,
 			propertyTypeId: selectedTypeId || undefined,
+			listingType: listingType || undefined,
 			rooms: minRooms ? parseInt(minRooms) : undefined,
 			priceMin: minPrice ? parseFloat(minPrice) : undefined,
 			priceMax: maxPrice ? parseFloat(maxPrice) : undefined,
@@ -58,6 +60,7 @@
 		const params = $page.url.searchParams;
 		query = params.get('q') || '';
 		selectedTypeId = params.get('type') || '';
+		listingType = params.get('listing') || '';
 		minRooms = params.get('rooms') || '';
 	minPrice = params.get('priceMin') || params.get('min') || '';
 	maxPrice = params.get('priceMax') || params.get('max') || '';
@@ -69,6 +72,7 @@
 		const params = new URLSearchParams();
 		if (query) params.set('q', query);
 		if (selectedTypeId) params.set('type', selectedTypeId);
+		if (listingType) params.set('listing', listingType);
 		if (minRooms) params.set('rooms', minRooms);
 		if (minPrice) params.set('priceMin', minPrice);
 		if (maxPrice) params.set('priceMax', maxPrice);
@@ -117,7 +121,7 @@
 
 	// Calculate pagination
 	$: totalPages = Math.ceil(totalCount / propertiesPerPage);
-	$: hasFilters = query || selectedTypeId || minRooms || minPrice || maxPrice;
+	$: hasFilters = query || selectedTypeId || listingType || minRooms || minPrice || maxPrice;
 </script>
 
 <svelte:head>
@@ -129,7 +133,7 @@
 	<Navigation variant="public" />
 
 	<!-- Page Header -->
-	<div class="bg-white border-b border-slate-200">
+	<div class="bg-white border-b border-slate-200 pt-20">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 			<h1 class="text-4xl font-bold text-slate-900">Property Listings</h1>
 			<p class="mt-2 text-slate-600">
@@ -190,6 +194,22 @@
 						</select>
 					</div>
 
+					<!-- Listing Type -->
+					<div>
+						<label for="listing-type" class="block text-sm font-medium text-slate-700 mb-2">
+							Listing Type
+						</label>
+						<select
+							id="listing-type"
+							bind:value={listingType}
+							class="w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
+						>
+							<option value="">Sale or Rent</option>
+							<option value="sale">For Sale</option>
+							<option value="rent">For Rent</option>
+						</select>
+					</div>
+
 					<!-- Rooms -->
 					<div>
 						<label for="min-rooms" class="block text-sm font-medium text-slate-700 mb-2">
@@ -215,14 +235,14 @@
 								type="number"
 								min="0"
 								bind:value={minPrice}
-								placeholder="Min price"
+								placeholder="Minimum price"
 								class="w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
 							/>
 							<input
 								type="number"
 								min="0"
 								bind:value={maxPrice}
-								placeholder="Max price"
+								placeholder="Maximum price"
 								class="w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
 							/>
 						</div>

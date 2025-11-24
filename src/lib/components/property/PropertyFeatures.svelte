@@ -17,14 +17,16 @@
 	].filter(f => f.value);
 
 	$: amenities = [
-		{ key: 'parking_spaces', label: 'Parking Spaces', value: property.parking_spaces },
-		{ key: 'balconies', label: 'Balconies', value: property.balconies },
-		{ key: 'heating_type', label: 'Heating', value: property.heating_type, capitalize: true },
-		{ key: 'energy_class', label: 'Energy Class', value: property.energy_class, uppercase: true },
+		{ key: 'listing_type', label: 'Listing', value: property.listing_type === 'rent' ? 'For Rent' : property.listing_type === 'sale' ? 'For Sale' : null },
+		{ key: 'parking', label: 'Parking', value: property.parking, boolean: true },
+		{ key: 'garden', label: 'Garden', value: property.garden, boolean: true },
+		{ key: 'pool', label: 'Pool', value: property.pool, boolean: true },
+		{ key: 'balcony', label: 'Balcony', value: property.balcony, boolean: true },
+		{ key: 'elevator', label: 'Elevator', value: property.elevator, boolean: true },
 		{ key: 'furnished', label: 'Furnished', value: property.furnished, boolean: true },
-		{ key: 'has_garden', label: 'Garden', value: property.has_garden, boolean: true },
-		{ key: 'has_pool', label: 'Pool', value: property.has_pool, boolean: true },
-		{ key: 'has_elevator', label: 'Elevator', value: property.has_elevator, boolean: true }
+		{ key: 'parking_spaces', label: 'Parking Spaces', value: property.parking_spaces },
+		{ key: 'heating_type', label: 'Heating', value: property.heating_type, capitalize: true },
+		{ key: 'energy_class', label: 'Energy Class', value: property.energy_class, uppercase: true }
 	].filter(a => a.value !== null && a.value !== undefined);
 
 	function formatValue(amenity) {

@@ -20,6 +20,7 @@ export const actions = {
 		const priceRaw = form.get('price')?.toString().trim();
 		const location = form.get('location')?.toString().trim();
 		const property_type_id = form.get('property_type_id')?.toString();
+		const listing_type_raw = form.get('listing_type')?.toString().toLowerCase();
 		const rooms = form.get('rooms')?.toString();
 		const m2_living = form.get('m2_living')?.toString();
 		const m2_neto = form.get('m2_neto')?.toString();
@@ -33,6 +34,8 @@ export const actions = {
 		if (!title || !priceRaw || !property_type_id || !location) {
 			return fail(400, { message: 'Title, price, property type, and location are required' });
 		}
+
+		const listing_type = listing_type_raw === 'rent' ? 'rent' : 'sale';
 
 		const price = Number(priceRaw);
 		if (Number.isNaN(price) || price < 0) {
@@ -82,6 +85,7 @@ export const actions = {
 			location,
 			image_urls: imageUrls,
 			property_type_id,
+			listing_type,
 			created_by: user.id
 		};
 

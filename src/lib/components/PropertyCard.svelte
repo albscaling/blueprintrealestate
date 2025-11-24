@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import Map from './Map.svelte';
+	import BedIcon from '$lib/components/icons/BedIcon.svelte';
 
 	export let property;
 	export let showAgent = false;
@@ -13,6 +14,7 @@
 		: ['/placeholder.jpg'];
 	
 	const propertyType = property.property_type?.name || 'Property';
+	const listingLabel = property.listing_type === 'rent' ? 'For Rent' : 'For Sale';
 	
 	let currentImageIndex = 0;
 	let showMap = false;
@@ -103,11 +105,19 @@
 				{propertyType}
 			</span>
 		{/if}
+		{#if property.listing_type}
+			<span
+				class="absolute left-3 top-10 rounded-full bg-emerald-600/90 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm"
+			>
+				{listingLabel}
+			</span>
+		{/if}
 		{#if property.rooms}
 			<span
-				class="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-slate-700 backdrop-blur-sm"
+				class="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-slate-700 backdrop-blur-sm"
 			>
-				{property.rooms} 🛏️
+				{property.rooms}
+				<BedIcon size={16} />
 			</span>
 		{/if}
 		
@@ -189,7 +199,7 @@
 		<!-- Price -->
 		<div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
 			<span class="text-2xl font-bold text-slate-800">
-				${property.price?.toLocaleString()}
+				${property.price?.toLocaleString()}{property.listing_type === 'rent' ? '/mo' : ''}
 			</span>
 			{#if showAgent && property.agent}
 				<span class="text-sm text-slate-400">by {property.agent.email}</span>
