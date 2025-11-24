@@ -8,12 +8,12 @@
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 
-	let user = null;
-	let activeTab = 'pending';
-	let pending = [];
-	let approved = [];
-	let declined = [];
-	let loading = true;
+	let user = $state(null);
+	let activeTab = $state('pending');
+	let pending = $state([]);
+	let approved = $state([]);
+	let declined = $state([]);
+	let loading = $state(true);
 
 	async function checkAuth() {
 		const { data: authData } = await supabase.auth.getUser();
@@ -44,14 +44,15 @@
 
 	onMount(checkAuth);
 
-	$: tabs = [
+	const tabs = $derived([
 		{ id: 'pending', label: 'Pending', count: pending.length },
 		{ id: 'approved', label: 'Approved', count: approved.length },
 		{ id: 'declined', label: 'Declined', count: declined.length }
-	];
+	]);
 
-	$: currentRequests =
-		activeTab === 'pending' ? pending : activeTab === 'approved' ? approved : declined;
+	const currentRequests = $derived(
+		activeTab === 'pending' ? pending : activeTab === 'approved' ? approved : declined
+	);
 </script>
 
 <svelte:head>

@@ -8,22 +8,22 @@
 	import PropertyCard from '$lib/components/PropertyCard.svelte';
 	import { searchProperties, getPropertyTypes, SORT_OPTIONS } from '$lib/services/search';
 
-	let properties = [];
-	let propertyTypes = [];
-	let loading = true;
-	let totalCount = 0;
-	let currentPage = 1;
+	let properties = $state([]);
+	let propertyTypes = $state([]);
+	let loading = $state(true);
+	let totalCount = $state(0);
+	let currentPage = $state(1);
 	const propertiesPerPage = 12;
 
 	// Filter state from URL
-	let query = '';
-	let selectedTypeId = '';
-	let listingType = '';
-	let minRooms = '';
-	let minPrice = '';
-	let maxPrice = '';
-	let sortBy = 'latest';
-	let sortOrder = 'desc';
+	let query = $state('');
+	let selectedTypeId = $state('');
+	let listingType = $state('');
+	let minRooms = $state('');
+	let minPrice = $state('');
+	let maxPrice = $state('');
+	let sortBy = $state('created_at_desc');
+	let sortOrder = $state('desc');
 
 	async function loadPropertyTypes() {
 		const { data } = await getPropertyTypes();
@@ -64,7 +64,7 @@
 		minRooms = params.get('rooms') || '';
 	minPrice = params.get('priceMin') || params.get('min') || '';
 	maxPrice = params.get('priceMax') || params.get('max') || '';
-		sortBy = params.get('sort') || 'latest';
+		sortBy = params.get('sort') || 'created_at_desc';
 		currentPage = parseInt(params.get('page') || '1');
 	}
 
@@ -76,7 +76,7 @@
 		if (minRooms) params.set('rooms', minRooms);
 		if (minPrice) params.set('priceMin', minPrice);
 		if (maxPrice) params.set('priceMax', maxPrice);
-		if (sortBy !== 'latest') params.set('sort', sortBy);
+		if (sortBy !== 'created_at_desc') params.set('sort', sortBy);
 		params.set('page', '1'); // Reset to first page
 		
 		goto(`/listings?${params.toString()}`, { replaceState: false });
@@ -88,7 +88,7 @@
 		minRooms = '';
 		minPrice = '';
 		maxPrice = '';
-		sortBy = 'latest';
+		sortBy = 'created_at_desc';
 		currentPage = 1;
 		goto('/listings', { replaceState: false });
 	}
@@ -100,18 +100,23 @@
 	}
 
 	function changeSorting(newSort) {
-		sortBy = newSort;
 		const params = new URLSearchParams($page.url.searchParams);
-		params.set('sort', newSort);
+		if (newSort !== 'created_at_desc') {
+			params.set('sort', newSort);
+		} else {
+			params.delete('sort');
+		}
 		params.set('page', '1');
 		goto(`/listings?${params.toString()}`, { replaceState: false });
 	}
 
 	// Reactive: reload when URL changes
-	$: if ($page.url.searchParams) {
-		updateFiltersFromURL();
-		loadProperties();
-	}
+	$effect(() => {
+		if ($page.url.searchParams) {
+			updateFiltersFromURL();
+			loadProperties();
+		}
+	});
 
 	onMount(() => {
 		loadPropertyTypes();
@@ -120,8 +125,8 @@
 	});
 
 	// Calculate pagination
-	$: totalPages = Math.ceil(totalCount / propertiesPerPage);
-	$: hasFilters = query || selectedTypeId || listingType || minRooms || minPrice || maxPrice;
+	const totalPages = $derived(Math.ceil(totalCount / propertiesPerPage));
+	const hasFilters = $derived(query || selectedTypeId || listingType || minRooms || minPrice || maxPrice);
 </script>
 
 <svelte:head>
@@ -194,19 +199,19 @@
 						</select>
 					</div>
 
-					<!-- Listing Type -->
-					<div>
-						<label for="listing-type" class="block text-sm font-medium text-slate-700 mb-2">
-							Listing Type
-						</label>
-						<select
-							id="listing-type"
-							bind:value={listingType}
-							class="w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
-						>
-							<option value="">Sale or Rent</option>
-							<option value="sale">For Sale</option>
-							<option value="rent">For Rent</option>
+				<!-- Listing Type -->
+				<div>
+					<label for="listing-type" class="block text-sm font-medium text-slate-700 mb-2">
+						Listing Type
+					</label>
+					<select
+						id="listing-type"
+						bind:value={listingType}
+						class="w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
+					>
+						<option value="">Sale or Rent</option>
+						<option value="sale">For Sale</option>
+						<option value="rent">For Rent</option>
 						</select>
 					</div>
 
@@ -260,50 +265,50 @@
 
 			<!-- Properties Grid -->
 			<div class="lg:col-span-3 space-y-6">
-				<!-- Sort & View Options -->
-				<div class="flex items-center justify-between bg-white rounded-xl shadow-sm p-4">
-					<div class="text-sm text-slate-600">
-						{#if !loading}
-							Showing {Math.min((currentPage - 1) * propertiesPerPage + 1, totalCount)}-{Math.min(currentPage * propertiesPerPage, totalCount)} of {totalCount}
-						{/if}
-					</div>
-					<div class="flex items-center gap-2">
-						<label for="sort-select" class="text-sm text-slate-700">Sort by:</label>
-						<select
-							id="sort-select"
-							bind:value={sortBy}
-							onchange={() => changeSorting(sortBy)}
-							class="rounded-md border-slate-300 text-sm focus:border-slate-600 focus:ring-slate-600"
-						>
-							{#each SORT_OPTIONS as option}
+			<!-- Sort & View Options -->
+			<div class="flex items-center justify-between bg-white rounded-xl shadow-sm p-4">
+				<div class="text-sm text-slate-600">
+					{#if !loading}
+						Showing {Math.min((currentPage - 1) * propertiesPerPage + 1, totalCount)}-{Math.min(currentPage * propertiesPerPage, totalCount)} of {totalCount}
+					{/if}
+				</div>
+				<div class="flex items-center gap-2">
+					<label for="sort-select" class="text-sm text-slate-700">Sort by:</label>
+					<select
+						id="sort-select"
+						value={sortBy}
+						onchange={(e) => changeSorting(e.target.value)}
+						class="rounded-md border-slate-300 text-sm focus:border-slate-600 focus:ring-slate-600"
+					>
+						{#each SORT_OPTIONS as option}
 								<option value={option.value}>{option.label}</option>
 							{/each}
 						</select>
 					</div>
 				</div>
 
-				<!-- Loading State -->
-				{#if loading}
-					<div class="flex items-center justify-center py-24">
-						<div class="text-center">
-							<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-slate-800 mx-auto"></div>
-							<p class="mt-4 text-slate-600">Loading properties...</p>
+			<!-- Loading State -->
+			{#if loading}
+				<div class="flex items-center justify-center py-24">
+					<div class="text-center">
+						<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-slate-800 mx-auto"></div>
+						<p class="mt-4 text-slate-600">Loading properties...</p>
 						</div>
 					</div>
 				{:else if properties.length === 0}
-					<!-- No Results -->
-					<div class="bg-white rounded-xl shadow-sm p-12 text-center">
-						<svg class="w-16 h-16 text-slate-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
-						</svg>
-						<h3 class="text-xl font-semibold text-slate-900 mb-2">No Properties Found</h3>
-						<p class="text-slate-600 mb-4">Try adjusting your filters or search criteria</p>
-						{#if hasFilters}
-							<button
-								onclick={clearFilters}
-								class="inline-block bg-slate-800 text-white px-6 py-2 rounded-lg hover:bg-slate-700"
-							>
-								Clear Filters
+				<!-- No Results -->
+				<div class="bg-white rounded-xl shadow-sm p-12 text-center">
+					<svg class="w-16 h-16 text-slate-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+					</svg>
+					<h3 class="text-xl font-semibold text-slate-900 mb-2">No Properties Found</h3>
+					<p class="text-slate-600 mb-4">Try adjusting your filters or search criteria</p>
+					{#if hasFilters}
+						<button
+							onclick={clearFilters}
+							class="inline-block bg-slate-800 text-white px-6 py-2 rounded-lg hover:bg-slate-700"
+						>
+							Clear Filters
 							</button>
 						{/if}
 					</div>
@@ -315,18 +320,16 @@
 						{/each}
 					</div>
 
-					<!-- Pagination -->
-					{#if totalPages > 1}
-						<div class="flex items-center justify-center gap-2 mt-8">
-							<button
-								onclick={() => changePage(currentPage - 1)}
-								disabled={currentPage === 1}
-								class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed"
-							>
-								Previous
-							</button>
-
-							<div class="flex gap-1">
+				<!-- Pagination -->
+				{#if totalPages > 1}
+					<div class="flex items-center justify-center gap-2 mt-8">
+						<button
+							onclick={() => changePage(currentPage - 1)}
+							disabled={currentPage === 1}
+							class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed"
+						>
+							Previous
+						</button>							<div class="flex gap-1">
 								{#each Array(totalPages) as _, i}
 									{#if i + 1 === 1 || i + 1 === totalPages || (i + 1 >= currentPage - 1 && i + 1 <= currentPage + 1)}
 										<button

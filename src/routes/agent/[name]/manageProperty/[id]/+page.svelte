@@ -1,5 +1,5 @@
 <script>
-	export let data;
+	let { data } = $props();
 	import { enhance } from '$app/forms';
 	import { page } from '$app/stores';
 	import Navigation from '$lib/components/Navigation.svelte';
@@ -7,13 +7,13 @@
 	import Map from '$lib/components/Map.svelte';
 
 	let { property, propertyTypes } = data;
-	let submitting = false;
-	let deleteConfirm = false;
-	let formError = '';
-	let formOk = '';
-	let selectedLocation = property.latitude && property.longitude 
+	let submitting = $state(false);
+	let deleteConfirm = $state(false);
+	let formError = $state('');
+	let formOk = $state('');
+	let selectedLocation = $state(property.latitude && property.longitude 
 		? { lat: property.latitude, lng: property.longitude }
-		: null;
+		: null);
 
 	function handleLocationSelect(coords) {
 		selectedLocation = coords;
@@ -252,43 +252,41 @@
 
 			<!-- Actions -->
 			<div class="flex justify-between items-center gap-3 pt-4 border-t border-slate-200">
-				<div>
-					{#if !deleteConfirm}
+			<div>
+				{#if !deleteConfirm}
+					<button
+						type="button"
+						onclick={() => deleteConfirm = true}
+						class="rounded-lg border border-red-300 bg-white px-6 py-3 text-sm font-semibold text-red-600 hover:bg-red-50"
+					>
+						Delete Property
+					</button>
+				{:else}
+					<div class="flex gap-2">
 						<button
 							type="button"
-							on:click={() => deleteConfirm = true}
-							class="rounded-lg border border-red-300 bg-white px-6 py-3 text-sm font-semibold text-red-600 hover:bg-red-50"
+							formaction="?/delete"
+							onclick={async () => {
+								const form = document.createElement('form');
+								form.method = 'post';
+								form.action = '?/delete';
+								document.body.appendChild(form);
+								form.submit();
+							}}
+							class="rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white hover:bg-red-700"
 						>
-							Delete Property
+							Confirm Delete
 						</button>
-					{:else}
-						<div class="flex gap-2">
-							<button
-								type="button"
-								formaction="?/delete"
-								on:click={async () => {
-									const form = document.createElement('form');
-									form.method = 'post';
-									form.action = '?/delete';
-									document.body.appendChild(form);
-									form.submit();
-								}}
-								class="rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white hover:bg-red-700"
-							>
-								Confirm Delete
-							</button>
-							<button
-								type="button"
-								on:click={() => deleteConfirm = false}
-								class="rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-							>
-								Cancel
-							</button>
-						</div>
-					{/if}
-				</div>
-
-				<div class="flex gap-3">
+						<button
+							type="button"
+							onclick={() => deleteConfirm = false}
+							class="rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+						>
+							Cancel
+						</button>
+					</div>
+				{/if}
+			</div>				<div class="flex gap-3">
 					<a href={`/agent/${$page.params.name}`} class="rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</a>
 					<button type="submit" disabled={submitting} class="rounded-lg bg-slate-800 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-700 disabled:opacity-60">
 						{submitting ? 'Saving...' : 'Save Changes'}

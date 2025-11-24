@@ -2,22 +2,24 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 
-	export let initialQuery = '';
-	export let initialType = '';
-	export let initialListing = '';
-	export let initialRooms = '';
-	export let initialPriceMin = '';
-	export let initialPriceMax = '';
-	export let propertyTypes = [];
-	export let compact = false;
+	let {
+		initialQuery = '',
+		initialType = '',
+		initialListing = '',
+		initialRooms = '',
+		initialPriceMin = '',
+		initialPriceMax = '',
+		propertyTypes = [],
+		compact = false
+	} = $props();
 
-	let query = initialQuery;
-	let propertyTypeId = initialType;
-	let listingType = initialListing;
-	let rooms = initialRooms;
-	let priceMin = initialPriceMin;
-	let priceMax = initialPriceMax;
-	let showFilters = !compact;
+	let query = $state(initialQuery);
+	let propertyTypeId = $state(initialType);
+	let listingType = $state(initialListing);
+	let rooms = $state(initialRooms);
+	let priceMin = $state(initialPriceMin);
+	let priceMax = $state(initialPriceMax);
+	let showFilters = $state(!compact);
 
 	function handleSearch(event) {
 		event.preventDefault();
@@ -35,7 +37,7 @@
 	}
 </script>
 
-<form on:submit={handleSearch} class="w-full">
+<form onsubmit={handleSearch} class="w-full">
 	<div class="rounded-2xl bg-white/30 border border-white/40 shadow-xl backdrop-blur-md p-6 space-y-6 transition-colors">
 		<!-- Main large search bar (input + button side by side) -->
 		<div>
@@ -112,7 +114,7 @@
 				{#if propertyTypeId || listingType || rooms || priceMin || priceMax}
 					<div class="flex flex-col items-center text-center w-32 justify-between">
 						<span class="mb-2 text-xs font-semibold tracking-wide text-slate-600">Reset</span>
-						<button type="button" aria-label="Clear filters" on:click={() => { propertyTypeId=''; listingType=''; rooms=''; priceMin=''; priceMax=''; }} class="w-full rounded-lg border border-slate-300 bg-white py-2 px-3 text-sm shadow-sm text-slate-600 hover:text-slate-800 flex items-center justify-center gap-2 focus:border-slate-700 focus:ring-slate-700">
+						<button type="button" aria-label="Clear filters" onclick={() => { propertyTypeId=''; listingType=''; rooms=''; priceMin=''; priceMax=''; }} class="w-full rounded-lg border border-slate-300 bg-white py-2 px-3 text-sm shadow-sm text-slate-600 hover:text-slate-800 flex items-center justify-center gap-2 focus:border-slate-700 focus:ring-slate-700">
 							<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
 							<span>Clear</span>
 						</button>

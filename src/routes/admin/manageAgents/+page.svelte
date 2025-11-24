@@ -9,16 +9,14 @@
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 
-	export let data;
+	let { data } = $props();
 
-	let user = null;
-	let accessToken = '';
-	let agents = [];
-	let loading = false;
-	let deleteModal = null;
-	let deleting = false;
-
-	$: agents = data.agents || [];
+	let user = $state(null);
+	let accessToken = $state('');
+	let loading = $state(false);
+	let deleteModal = $state(null);
+	let deleting = $state(false);
+	let agents = $state(data.agents || []);
 
 	async function checkAuth() {
 		const { data: authData } = await supabase.auth.getUser();
@@ -170,10 +168,10 @@
 									>
 										View Properties
 									</a>
-									<button
-										type="button"
-										on:click={() => confirmDelete(agent)}
-										class="text-red-600 hover:text-red-800"
+								<button
+									type="button"
+									onclick={() => confirmDelete(agent)}
+									class="text-red-600 hover:text-red-800"
 									>
 										Delete
 									</button>
@@ -198,7 +196,7 @@
 				<div class="mt-6 flex justify-end gap-3">
 				<button
 					type="button"
-					on:click={cancelDelete}
+					onclick={cancelDelete}
 					class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
 					disabled={deleting}
 				>
@@ -206,7 +204,7 @@
 				</button>
 				<button
 					type="button"
-					on:click={handleDelete}
+					onclick={handleDelete}
 					class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700 disabled:opacity-50"
 					disabled={deleting}
 				>

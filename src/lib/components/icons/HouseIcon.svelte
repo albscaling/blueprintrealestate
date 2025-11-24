@@ -1,7 +1,5 @@
 <script>
-  export let size = 24;
-  export let className = '';
-  export let stroke = 'currentColor';
+  let { size = 24, className = '', stroke = 'currentColor' } = $props();
 </script>
 <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} fill="none" viewBox="0 0 24 24" stroke={stroke} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={className}>
   <path d="M3 11.5L12 4l9 7.5" />

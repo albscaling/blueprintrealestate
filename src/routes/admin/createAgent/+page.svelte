@@ -8,10 +8,10 @@
 	import Footer from '$lib/components/Footer.svelte';
 	import CreateAgentForm from '$lib/components/admin/CreateAgentForm.svelte';
 
-	export let form;
+	let { form } = $props();
 
-	let user = null;
-	let accessToken = '';
+	let user = $state(null);
+	let accessToken = $state('');
 
 	async function checkAuth() {
 		const { data } = await supabase.auth.getUser();

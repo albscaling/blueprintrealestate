@@ -8,11 +8,11 @@
 	import PropertyCard from '$lib/components/PropertyCard.svelte';
 	import PropertyFeatures from '$lib/components/property/PropertyFeatures.svelte';
 
-	export let data;
+	let { data } = $props();
 
-	$: property = data.property;
-	$: agent = data.agent;
-	$: similarProperties = data.similarProperties;
+	const property = $derived(data.property);
+	const agent = $derived(data.agent);
+	const similarProperties = $derived(data.similarProperties);
 </script>
 
 <svelte:head>

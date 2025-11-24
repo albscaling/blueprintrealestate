@@ -2,8 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 
-	export let accessToken = '';
-	export let form;
+	let { accessToken = '', form } = $props();
 </script>
 
 <section class="mx-auto max-w-2xl space-y-6">

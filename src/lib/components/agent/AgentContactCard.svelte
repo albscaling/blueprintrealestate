@@ -2,8 +2,7 @@
 	import { resolve } from '$app/paths';
 	import Map from '$lib/components/Map.svelte';
 
-	export let agent = null;
-	export let showMap = true;
+	let { agent = null, showMap = true } = $props();
 </script>
 
 {#if agent}

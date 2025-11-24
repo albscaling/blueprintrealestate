@@ -1,8 +1,4 @@
 <script>
-	// Data prop is received from server but not used in this component
-	// Properties are loaded client-side instead
-	export const data = undefined;
-	
 	import { onMount } from 'svelte';
 	import { supabase } from '$lib/supabaseClient';
 	import { goto } from '$app/navigation';
@@ -12,17 +8,17 @@
 	import Navigation from '$lib/components/Navigation.svelte';
 	import PropertyCard from '$lib/components/PropertyCard.svelte';
 
-	let user = null;
-	let stats = {
+	let user = $state(null);
+	let stats = $state({
 		totalProperties: 0,
 		pendingRequests: 0,
 		totalAgents: 0,
 		recentProperties: 0
-	};
-	let loading = true;
+	});
+	let loading = $state(true);
 
 	// Properties will be loaded client-side
-	let properties = [];
+	let properties = $state([]);
 
 	async function checkAuth() {
 		const { data: authData } = await supabase.auth.getUser();

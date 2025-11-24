@@ -5,13 +5,14 @@
 	import { onMount, onDestroy } from 'svelte';
 	import { extractRole } from '$lib/services/auth';
 	import { goto } from '$app/navigation';
+	import LanguageSelector from './LanguageSelector.svelte';
 
-	export let variant = 'public'; // 'public' | 'admin'
+	let { variant = 'public' } = $props(); // 'public' | 'admin'
 
-	let user = null;
-	let role = null;
-	let mobileMenuOpen = false;
-	let scrolled = false;
+	let user = $state(null);
+	let role = $state(null);
+	let mobileMenuOpen = $state(false);
+	let scrolled = $state(false);
 
 	async function loadUser() {
 		const { data } = await supabase.auth.getUser();
@@ -34,7 +35,7 @@
 		onDestroy(() => window.removeEventListener('scroll', onScroll));
 	});
 
-	$: isActive = (path) => $page.url.pathname === path;
+	const isActive = $derived((path) => $page.url.pathname === path);
 </script>
 
 {#if variant === 'admin'}
@@ -141,8 +142,10 @@
 						</a>
 					{/if}
 
+					<LanguageSelector />
+
 					<button
-						on:click={handleLogout}
+						onclick={handleLogout}
 						class="text-base font-medium text-red-600 hover:text-red-700"
 					>
 						Logout
@@ -152,7 +155,7 @@
 				<!-- Mobile menu button -->
 				<button
 					type="button"
-					on:click={() => (mobileMenuOpen = !mobileMenuOpen)}
+					onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
 					class="md:hidden"
 					aria-label="Toggle mobile menu"
 				>
@@ -260,7 +263,7 @@
 						</a>
 					{/if}
 					<button
-						on:click={handleLogout}
+						onclick={handleLogout}
 						class="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-red-600 hover:bg-red-50"
 					>
 						Logout
@@ -322,10 +325,14 @@
 				>
 					Contact
 				</a>
-			</div>				<!-- Mobile menu button -->
+
+				<LanguageSelector />
+			</div>
+			
+			<!-- Mobile menu button -->
 				<button
 					type="button"
-					on:click={() => (mobileMenuOpen = !mobileMenuOpen)}
+					onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
 					class="md:hidden"
 					aria-label="Toggle mobile menu"
 				>

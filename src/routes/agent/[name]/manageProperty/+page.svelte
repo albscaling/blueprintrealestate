@@ -8,9 +8,9 @@
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 
-	let user = null;
-	let properties = [];
-	let loading = true;
+	let user = $state(null);
+	let properties = $state([]);
+	let loading = $state(true);
 
 	async function checkAuth() {
 		const { data } = await supabase.auth.getUser();

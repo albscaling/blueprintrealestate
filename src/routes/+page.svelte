@@ -23,11 +23,11 @@
 	import img13 from '$lib/assets/content/images/img13.jpeg';
 	import img14 from '$lib/assets/content/images/img14.jpeg';
 
-	let propertyTypes = [];
-	let featuredProperties = [];
-	let recentProperties = [];
-	let propertiesByType = {};
-	let loading = true;
+	let propertyTypes = $state([]);
+	let featuredProperties = $state([]);
+	let recentProperties = $state([]);
+	let propertiesByType = $state({});
+	let loading = $state(true);
 
 	async function loadData() {
 		const typesResult = await getPropertyTypes();
@@ -78,9 +78,10 @@
 	const galleryImages = [...showcaseImages, showcaseImages[0]];
 
 	// lightbox
-	let lightboxOpen = false;
-	let lightboxSrc = '';
-	let lightboxAlt = '';
+	let lightboxOpen = $state(false);
+	let lightboxSrc = $state('');
+	let lightboxAlt = $state('');
+	
 	function openLightbox(src, alt='') {
 		lightboxSrc = src;
 		lightboxAlt = alt;

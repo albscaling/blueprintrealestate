@@ -11,12 +11,12 @@
 	import Footer from '$lib/components/Footer.svelte';
 	import AgentProfileForm from '$lib/components/agent/AgentProfileForm.svelte';
 
-	export let form;
+	let { form } = $props();
 
-	let user = null;
-	let accessToken = '';
-	let profile = null;
-	let loading = true;
+	let user = $state(null);
+	let accessToken = $state('');
+	let profile = $state(null);
+	let loading = $state(true);
 
 	async function checkAuth() {
 		const { data } = await supabase.auth.getUser();

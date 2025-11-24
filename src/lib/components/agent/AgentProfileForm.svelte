@@ -3,19 +3,20 @@
 	import Map from '$lib/components/Map.svelte';
 	import { page } from '$app/stores';
 
-	export let accessToken = '';
-	export let profile = null;
-	let selectedLocation = null;
-	let uploading = false;
-	let selectedFile = null;
-	let imagePreview = profile?.profile_image_url || null;
+	let { accessToken = '', profile = null } = $props();
+	let selectedLocation = $state(null);
+	let uploading = $state(false);
+	let selectedFile = $state(null);
+	let imagePreview = $state(profile?.profile_image_url || null);
 
-	$: if (profile && profile.latitude && profile.longitude) {
-		selectedLocation = {
-			lat: parseFloat(profile.latitude),
-			lng: parseFloat(profile.longitude)
-		};
-	}
+	$effect(() => {
+		if (profile && profile.latitude && profile.longitude) {
+			selectedLocation = {
+				lat: parseFloat(profile.latitude),
+				lng: parseFloat(profile.longitude)
+			};
+		}
+	});
 
 	function handleLocationSelect(coords) {
 		selectedLocation = coords;

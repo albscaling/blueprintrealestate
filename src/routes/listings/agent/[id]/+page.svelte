@@ -4,11 +4,11 @@
 	import PropertyCard from '$lib/components/PropertyCard.svelte';
 	import Map from '$lib/components/Map.svelte';
 
-	export let data;
+	let { data } = $props();
 	
-	$: agent = data.agent;
-	$: properties = data.properties;
-	$: stats = data.stats;
+	const agent = $derived(data.agent);
+	const properties = $derived(data.properties);
+	const stats = $derived(data.stats);
 </script>
 
 <svelte:head>
@@ -19,7 +19,7 @@
 	<Navigation variant="public" />
 
 	<!-- Agent Header -->
-	<div class="bg-white border-b border-slate-200">
+	<div class="bg-white border-b border-slate-200 pt-20">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 			<div class="flex items-center gap-6">
 				{#if agent.profile_image_url}

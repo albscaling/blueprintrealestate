@@ -1,6 +1,7 @@
 <script>
 	import { resolve } from '$app/paths';
 	import logo from '$lib/assets/logo.jpg';
+	import LanguageSelector from './LanguageSelector.svelte';
 </script>
 
 <nav class="bg-white shadow">
@@ -18,12 +19,17 @@
 			<a href="/properties" class="hover:text-blue-600 hover:bg-blue-100 px-4 py-2 rounded-xl transition">Properties</a>
 			<a href="/about" class="hover:text-blue-600 hover:bg-blue-100 px-4 py-2 rounded-xl transition">About Us</a>
 			<a href="/contact" class="hover:text-blue-600 hover:bg-blue-100 px-4 py-2 rounded-xl transition">Contact</a>
-		</div>			<!-- Admin -->
+		</div>
+		
+		<!-- Language Selector & Admin -->
+		<div class="flex items-center gap-4">
+			<LanguageSelector />
 			<a
 				href="/admin"
 				class="hidden md:block rounded-xl bg-blue-600 px-5 py-2.5 text-white font-semibold hover:bg-blue-700 transition">
 				Admin
 			</a>
+		</div>
 		</div>
 	</div>
 </nav>

@@ -1,9 +1,8 @@
 <script>
-	export let images = [];
-	export let title = '';
+	let { images = [], title = '' } = $props();
 
-	let currentIndex = 0;
-	let isFullscreen = false;
+	let currentIndex = $state(0);
+	let isFullscreen = $state(false);
 
 	function nextImage() {
 		currentIndex = (currentIndex + 1) % images.length;
@@ -46,7 +45,7 @@
 			{#if images.length > 1}
 				<button
 					type="button"
-					on:click={prevImage}
+					onclick={prevImage}
 					class="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white hover:bg-black/70"
 					aria-label="Previous image"
 				>
@@ -61,7 +60,7 @@
 				</button>
 				<button
 					type="button"
-					on:click={nextImage}
+					onclick={nextImage}
 					class="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white hover:bg-black/70"
 					aria-label="Next image"
 				>
@@ -74,7 +73,7 @@
 			<!-- Fullscreen Button -->
 			<button
 				type="button"
-				on:click={openFullscreen}
+				onclick={openFullscreen}
 				class="absolute bottom-4 right-4 rounded-lg bg-black/50 px-4 py-2 text-sm font-semibold text-white hover:bg-black/70"
 			>
 				🖼️ Open Gallery
@@ -94,7 +93,7 @@
 				{#each images as image, idx}
 					<button
 						type="button"
-						on:click={() => (currentIndex = idx)}
+						onclick={() => (currentIndex = idx)}
 						class="shrink-0 overflow-hidden rounded-lg border-2 transition {currentIndex === idx
 							? 'border-blue-600'
 							: 'border-transparent hover:border-slate-300'}"
@@ -110,8 +109,8 @@
 	{#if isFullscreen}
 		<div
 			class="fixed inset-0 z-50 flex items-center justify-center bg-black"
-			on:click={closeFullscreen}
-			on:keydown={(e) => e.key === 'Escape' && closeFullscreen()}
+			onclick={closeFullscreen}
+			onkeydown={(e) => e.key === 'Escape' && closeFullscreen()}
 			role="button"
 			tabindex="0"
 			aria-label="Fullscreen gallery overlay"
@@ -119,7 +118,7 @@
 			<!-- Close Button -->
 			<button
 				type="button"
-				on:click={closeFullscreen}
+				onclick={closeFullscreen}
 				class="absolute right-4 top-4 z-10 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
 				aria-label="Close fullscreen"
 			>
@@ -131,7 +130,7 @@
 			<!-- Image Container -->
 			<button
 				type="button"
-				on:click={(e) => e.stopPropagation()}
+				onclick={(e) => e.stopPropagation()}
 				class="max-h-screen max-w-screen"
 				aria-label="Current image"
 			>
@@ -146,7 +145,7 @@
 			{#if images.length > 1}
 				<button
 					type="button"
-					on:click={(e) => {
+					onclick={(e) => {
 						e.stopPropagation();
 						prevImage();
 					}}
@@ -164,7 +163,7 @@
 				</button>
 				<button
 					type="button"
-					on:click={(e) => {
+					onclick={(e) => {
 						e.stopPropagation();
 						nextImage();
 					}}

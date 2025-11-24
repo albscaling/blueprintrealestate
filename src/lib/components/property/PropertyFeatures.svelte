@@ -1,33 +1,39 @@
 <script>
-	export let property;
+	let { property } = $props();
 
 	// Group features for better display
-	$: mainFeatures = [
-		{ value: property.rooms, label: 'Rooms', icon: 'home' },
-		{ value: property.bedrooms, label: 'Bedrooms', icon: 'bed' },
-		{ value: property.bathrooms, label: 'Bathrooms', icon: 'bath' },
-		{ value: property.m2_living, label: 'Living Area', unit: 'm²', icon: 'square' }
-	].filter(f => f.value);
+	const mainFeatures = $derived(
+		[
+			{ value: property.rooms, label: 'Rooms', icon: 'home' },
+			{ value: property.bedrooms, label: 'Bedrooms', icon: 'bed' },
+			{ value: property.bathrooms, label: 'Bathrooms', icon: 'bath' },
+			{ value: property.m2_living, label: 'Living Area', unit: 'm²', icon: 'square' }
+		].filter(f => f.value)
+	);
 
-	$: areaFeatures = [
-		{ value: property.m2_neto, label: 'Net Area', unit: 'm²' },
-		{ value: property.m2_bruto, label: 'Gross Area', unit: 'm²' },
-		{ value: property.floors, label: 'Floors' },
-		{ value: property.year_built, label: 'Year Built' }
-	].filter(f => f.value);
+	const areaFeatures = $derived(
+		[
+			{ value: property.m2_neto, label: 'Net Area', unit: 'm²' },
+			{ value: property.m2_bruto, label: 'Gross Area', unit: 'm²' },
+			{ value: property.floors, label: 'Floors' },
+			{ value: property.year_built, label: 'Year Built' }
+		].filter(f => f.value)
+	);
 
-	$: amenities = [
-		{ key: 'listing_type', label: 'Listing', value: property.listing_type === 'rent' ? 'For Rent' : property.listing_type === 'sale' ? 'For Sale' : null },
-		{ key: 'parking', label: 'Parking', value: property.parking, boolean: true },
-		{ key: 'garden', label: 'Garden', value: property.garden, boolean: true },
-		{ key: 'pool', label: 'Pool', value: property.pool, boolean: true },
-		{ key: 'balcony', label: 'Balcony', value: property.balcony, boolean: true },
-		{ key: 'elevator', label: 'Elevator', value: property.elevator, boolean: true },
-		{ key: 'furnished', label: 'Furnished', value: property.furnished, boolean: true },
-		{ key: 'parking_spaces', label: 'Parking Spaces', value: property.parking_spaces },
-		{ key: 'heating_type', label: 'Heating', value: property.heating_type, capitalize: true },
-		{ key: 'energy_class', label: 'Energy Class', value: property.energy_class, uppercase: true }
-	].filter(a => a.value !== null && a.value !== undefined);
+	const amenities = $derived(
+		[
+			{ key: 'listing_type', label: 'Listing', value: property.listing_type === 'rent' ? 'For Rent' : property.listing_type === 'sale' ? 'For Sale' : null },
+			{ key: 'parking', label: 'Parking', value: property.parking, boolean: true },
+			{ key: 'garden', label: 'Garden', value: property.garden, boolean: true },
+			{ key: 'pool', label: 'Pool', value: property.pool, boolean: true },
+			{ key: 'balcony', label: 'Balcony', value: property.balcony, boolean: true },
+			{ key: 'elevator', label: 'Elevator', value: property.elevator, boolean: true },
+			{ key: 'furnished', label: 'Furnished', value: property.furnished, boolean: true },
+			{ key: 'parking_spaces', label: 'Parking Spaces', value: property.parking_spaces },
+			{ key: 'heating_type', label: 'Heating', value: property.heating_type, capitalize: true },
+			{ key: 'energy_class', label: 'Energy Class', value: property.energy_class, uppercase: true }
+		].filter(a => a.value !== null && a.value !== undefined)
+	);
 
 	function formatValue(amenity) {
 		if (amenity.boolean) return amenity.value ? 'Yes' : 'No';

@@ -4,8 +4,7 @@
 	import Map from './Map.svelte';
 	import BedIcon from '$lib/components/icons/BedIcon.svelte';
 
-	export let property;
-	export let showAgent = false;
+	let { property, showAgent = false } = $props();
 
 	const images = property.image_urls?.length > 0 
 		? property.image_urls 
@@ -16,9 +15,9 @@
 	const propertyType = property.property_type?.name || 'Property';
 	const listingLabel = property.listing_type === 'rent' ? 'For Rent' : 'For Sale';
 	
-	let currentImageIndex = 0;
-	let showMap = false;
-	let isFavorite = false;
+	let currentImageIndex = $state(0);
+	let showMap = $state(false);
+	let isFavorite = $state(false);
 
 	function nextImage(e) {
 		e.preventDefault();
@@ -71,7 +70,7 @@
 			{#if images.length > 1}
 				<button
 					type="button"
-					on:click={prevImage}
+					onsclick={prevImage}
 					class="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow-md transition hover:bg-white opacity-0 group-hover:opacity-100"
 					aria-label="Previous image"
 				>
@@ -81,7 +80,7 @@
 				</button>
 				<button
 					type="button"
-					on:click={nextImage}
+					onclick={nextImage}
 					class="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow-md transition hover:bg-white opacity-0 group-hover:opacity-100"
 					aria-label="Next image"
 				>
@@ -127,7 +126,7 @@
 			{#if property.latitude && property.longitude}
 				<button
 					type="button"
-					on:click={toggleMap}
+					onclick={toggleMap}
 					class="rounded-full bg-white/90 p-2 shadow-md transition hover:bg-white backdrop-blur-sm"
 					aria-label={showMap ? 'Show photos' : 'Show map'}
 				>
@@ -147,7 +146,7 @@
 			<!-- Favorite Toggle -->
 			<button
 				type="button"
-				on:click={toggleFavorite}
+				onclick={toggleFavorite}
 				class="rounded-full bg-white/90 p-2 shadow-md transition hover:bg-white backdrop-blur-sm"
 				aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
 			>

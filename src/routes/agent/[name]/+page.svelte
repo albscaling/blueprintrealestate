@@ -1,5 +1,5 @@
 <script>
-	export let data;
+	let { data } = $props();
 	import { onMount } from 'svelte';
 	import { supabase } from '$lib/supabaseClient';
 	import { goto } from '$app/navigation';
@@ -11,13 +11,13 @@
 	import PropertyCard from '$lib/components/PropertyCard.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 
-	let user = null;
-	let agentName = '';
-	let stats = { propertyCount: 0, pendingCount: 0 };
-	let loading = true;
+	let user = $state(null);
+	let agentName = $state('');
+	let stats = $state({ propertyCount: 0, pendingCount: 0 });
+	let loading = $state(true);
 	
 	// Server-provided data
-	let properties = data?.properties || [];
+	let properties = $state(data?.properties || []);
 
 	async function checkAuth() {
 		const { data } = await supabase.auth.getUser();

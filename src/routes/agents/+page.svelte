@@ -5,11 +5,11 @@
 	import Footer from '$lib/components/Footer.svelte';
 	import { getAgentStats } from '$lib/services/agents';
 
-	export let data;
+	let { data } = $props();
 
-	let agents = data.agents || [];
-	let agentStats = {};
-	let loading = true;
+	let agents = $state(data.agents || []);
+	let agentStats = $state({});
+	let loading = $state(true);
 
 	async function loadStats() {
 		// Load stats for each agent

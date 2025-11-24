@@ -3,12 +3,12 @@
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 
-	let name = "";
-	let email = "";
-	let message = "";
-	let sending = false;
-	let success = "";
-	let error = "";
+	let name = $state("");
+	let email = $state("");
+	let message = $state("");
+	let sending = $state(false);
+	let success = $state("");
+	let error = $state("");
 
 	function handleSubmit() {
 		sending = true;
@@ -39,7 +39,7 @@
 	<Navigation variant="public" />
 
 	<!-- Page Header -->
-	<div class="bg-white border-b border-slate-200">
+	<div class="bg-white border-b border-slate-200 pt-20">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 			<h1 class="text-4xl font-bold text-slate-900">Contact Us</h1>
 			<p class="mt-2 text-slate-600">

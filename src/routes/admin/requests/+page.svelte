@@ -8,14 +8,14 @@
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 
-	let user = null;
-	let accessToken = '';
-	let declineModal = null;
-	let declineComment = '';
-	let agentGroups = [];
-	let loading = true;
-	let errorMessage = '';
-	let processingRequestId = null;
+	let user = $state(null);
+	let accessToken = $state('');
+	let declineModal = $state(null);
+	let declineComment = $state('');
+	let agentGroups = $state([]);
+	let loading = $state(true);
+	let errorMessage = $state('');
+	let processingRequestId = $state(null);
 
 	async function checkAuth() {
 		const { data: authData } = await supabase.auth.getUser();

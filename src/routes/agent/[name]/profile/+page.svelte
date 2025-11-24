@@ -11,15 +11,15 @@
 	import Map from '$lib/components/Map.svelte';
 	import { getAgentProfile } from '$lib/services/agents';
 
-	export let form;
+	let { form } = $props();
 
-	let user = null;
-	let accessToken = '';
-	let profile = null;
-	let loading = true;
-	let selectedFile = null;
-	let uploading = false;
-	let selectedLocation = null;
+	let user = $state(null);
+	let accessToken = $state('');
+	let profile = $state(null);
+	let loading = $state(true);
+	let selectedFile = $state(null);
+	let uploading = $state(false);
+	let selectedLocation = $state(null);
 
 	function handleFileSelect(event) {
 		const file = event.target.files?.[0];
@@ -199,7 +199,7 @@
 						</span>
 					{/if}
 				</div>
-				<div class="rounded-lg overflow-hidden border border-slate-300">
+				<div class="rounded-lg overflow-hidden border border-slate-300 h-96 relative z-0">
 					<Map 
 						interactive={true}
 						latitude={selectedLocation?.lat ?? 42.0687}

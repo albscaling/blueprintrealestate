@@ -12,16 +12,16 @@
 	import { getPropertyTypes } from '$lib/services/search';
 	import { getCurrentUserContact } from '$lib/services/agents';
 
-	export let form;
+	let { form } = $props();
 
-	let user = null;
-	let accessToken = '';
-	let selectedFiles = [];
-	let imagePreviews = [];
-	let uploading = false;
-	let propertyTypes = [];
-	let selectedLocation = null;
-	let userContact = null;
+	let user = $state(null);
+	let accessToken = $state('');
+	let selectedFiles = $state([]);
+	let imagePreviews = $state([]);
+	let uploading = $state(false);
+	let propertyTypes = $state([]);
+	let selectedLocation = $state(null);
+	let userContact = $state(null);
 
 	function handleFileSelect(event) {
 		const files = Array.from(event.target.files || []);

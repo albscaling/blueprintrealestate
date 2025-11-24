@@ -2,24 +2,27 @@
 	import { onMount, onDestroy } from 'svelte';
 
 	// Accept both old and new prop names for backward compatibility
-	export let latitude = undefined;
-	export let longitude = undefined;
-	export let center = undefined; // {lat, lng}
-	export let zoom = 13;
-	export let interactive = false;
-	export let marker = undefined; // {lat, lng} or true to use center
-	export let markers = []; // Legacy support
-	export let onLocationSelect = null;
+	let { 
+		latitude = undefined,
+		longitude = undefined,
+		center = undefined, // {lat, lng}
+		zoom = 13,
+		interactive = false,
+		marker = undefined, // {lat, lng} or true to use center
+		markers = [], // Legacy support
+		onLocationSelect = null,
+		class: className = ''
+	} = $props();
 
-	let mapContainer;
-	let map;
-	let currentMarker;
-	let L; // Leaflet instance
+	let mapContainer = $state();
+	let map = $state();
+	let currentMarker = $state();
+	let L = $state(); // Leaflet instance
 
 	// Normalize coordinates - Default to Shkodër, Albania
-	$: lat = center?.lat ?? latitude ?? 42.0687;
-	$: lng = center?.lng ?? longitude ?? 19.5126;
-	$: markerPos = marker?.lat ? marker : (marker === true ? { lat, lng } : null);
+	const lat = $derived(center?.lat ?? latitude ?? 42.0687);
+	const lng = $derived(center?.lng ?? longitude ?? 19.5126);
+	const markerPos = $derived(marker?.lat ? marker : (marker === true ? { lat, lng } : null));
 
 	onMount(async () => {
 		// Dynamically import Leaflet (client-side only)
@@ -91,20 +94,22 @@
 	});
 
 	// Update map when coordinates change
-	$: if (map && L && lat && lng) {
-		map.setView([lat, lng], zoom);
-		if (currentMarker && markerPos) {
-			currentMarker.setLatLng([markerPos.lat, markerPos.lng]);
-		} else if (!currentMarker && markerPos && L) {
-			currentMarker = L.marker([markerPos.lat, markerPos.lng]).addTo(map);
-		}
-		// Ensure map renders correctly
-		setTimeout(() => {
-			if (map) {
-				map.invalidateSize();
+	$effect(() => {
+		if (map && L && lat && lng) {
+			map.setView([lat, lng], zoom);
+			if (currentMarker && markerPos) {
+				currentMarker.setLatLng([markerPos.lat, markerPos.lng]);
+			} else if (!currentMarker && markerPos && L) {
+				currentMarker = L.marker([markerPos.lat, markerPos.lng]).addTo(map);
 			}
-		}, 100);
-	}
+			// Ensure map renders correctly
+			setTimeout(() => {
+				if (map) {
+					map.invalidateSize();
+				}
+			}, 100);
+		}
+	});
 </script>
 
 <svelte:head>
@@ -116,11 +121,12 @@
 	/>
 </svelte:head>
 
-<div bind:this={mapContainer} class="h-full w-full rounded-lg {$$props.class || ''}"></div>
+<div bind:this={mapContainer} class="h-full w-full rounded-lg {className}"></div>
 
 <style>
 	:global(.leaflet-container) {
 		height: 100%;
 		width: 100%;
+		z-index: 0;
 	}
 </style>

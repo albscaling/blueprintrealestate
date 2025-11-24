@@ -6,12 +6,12 @@
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 
-	let email = '';
-	let password = '';
-	let user = null;
-	let errorMsg = '';
-	let pending = false;
-
+	let email = $state('');
+	let password = $state('');
+	let user = $state(null);
+	let errorMsg = $state('');
+	let pending = $state(false);
+	
 	async function refreshUser() {
 		const { data } = await supabase.auth.getUser();
 		user = data?.user ?? null;

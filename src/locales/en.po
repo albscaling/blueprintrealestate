@@ -1,0 +1,1977 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-24T11:02:23.799Z\n"
+"PO-Revision-Date: 2025-11-24T11:02:23.799Z\n"
+"Last-Translator: \n"
+"Language: en\n"
+"Language-Team: \n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
+"MIME-Version: 1.0\n"
+
+#: src/routes/+page.svelte
+msgid "Blueprint Real Estate | Find Your Ideal Property"
+msgstr "Blueprint Real Estate | Find Your Ideal Property"
+
+#: src/routes/+page.svelte
+msgid "Search and discover the perfect property in Albania. Browse apartments, houses, villas, and commercial real estate."
+msgstr "Search and discover the perfect property in Albania. Browse apartments, houses, villas, and commercial real estate."
+
+#: src/routes/+page.svelte
+msgid "<0/> Trusted Local Market"
+msgstr "<0/> Trusted Local Market"
+
+#: src/routes/+page.svelte
+msgid "Find Your Ideal Property"
+msgstr "Find Your Ideal Property"
+
+#: src/routes/+page.svelte
+msgid "Discover homes, apartments, and commercial spaces across Albania—with clear details and modern search."
+msgstr "Discover homes, apartments, and commercial spaces across Albania—with clear details and modern search."
+
+#: src/lib/components/Header.svelte
+#: src/routes/+page.svelte
+#: src/routes/admin/manageAgents/+page.svelte
+#: src/routes/agents/+page.svelte
+#: src/routes/listings/agent/[id]/+page.svelte
+#: src/routes/listings/agent/[id]/+page.svelte
+msgid "Properties"
+msgstr "Properties"
+
+#: src/routes/+page.svelte
+msgid "Categories"
+msgstr "Categories"
+
+#: src/routes/+page.svelte
+msgid "Happy Clients"
+msgstr "Happy Clients"
+
+#: src/routes/+page.svelte
+#: src/routes/admin/manageProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/+page.svelte
+#: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
+msgid "Loading properties..."
+msgstr "Loading properties..."
+
+#: src/routes/+page.svelte
+msgid "Explore Our Properties"
+msgstr "Explore Our Properties"
+
+#: src/routes/+page.svelte
+msgid "Click any image to view larger"
+msgstr "Click any image to view larger"
+
+#. placeholder {0}: i+1
+#: src/routes/+page.svelte
+msgid "View property image {0}"
+msgstr "View property image {0}"
+
+#. placeholder {0}: i+1
+#. placeholder {0}: i+1
+#: src/routes/+page.svelte
+#: src/routes/+page.svelte
+msgid "Property image {0}"
+msgstr "Property image {0}"
+
+#: src/routes/+page.svelte
+msgid "Close"
+msgstr "Close"
+
+#: src/routes/+page.svelte
+msgid "Browse by Category"
+msgstr "Browse by Category"
+
+#: src/routes/+page.svelte
+msgid "Explore properties that match your needs"
+msgstr "Explore properties that match your needs"
+
+#: src/routes/+page.svelte
+msgid "Featured Properties"
+msgstr "Featured Properties"
+
+#: src/routes/+page.svelte
+msgid "Premium properties carefully selected for you"
+msgstr "Premium properties carefully selected for you"
+
+#: src/routes/+page.svelte
+#: src/routes/+page.svelte
+msgid "View all <0/>"
+msgstr "View all <0/>"
+
+#: src/routes/+page.svelte
+msgid "Recently Added"
+msgstr "Recently Added"
+
+#: src/routes/+page.svelte
+msgid "New properties added to our platform"
+msgstr "New properties added to our platform"
+
+#: src/routes/+page.svelte
+msgid "Ready to Find Your Ideal Property?"
+msgstr "Ready to Find Your Ideal Property?"
+
+#: src/routes/+page.svelte
+msgid "Start your search today and discover the perfect home or investment opportunity"
+msgstr "Start your search today and discover the perfect home or investment opportunity"
+
+#: src/routes/+page.svelte
+msgid "Browse All Properties"
+msgstr "Browse All Properties"
+
+#: src/routes/+page.svelte
+msgid "List Your Property"
+msgstr "List Your Property"
+
+#: src/routes/+page.svelte
+msgid "Want to Buy, Rent, or Sell?"
+msgstr "Want to Buy, Rent, or Sell?"
+
+#: src/routes/+page.svelte
+msgid "Tell us what you need — we'll respond quickly."
+msgstr "Tell us what you need — we'll respond quickly."
+
+#: src/routes/+page.svelte
+msgid "Buy a Property"
+msgstr "Buy a Property"
+
+#: src/routes/+page.svelte
+msgid "Get curated listings and expert guidance tailored to your needs."
+msgstr "Get curated listings and expert guidance tailored to your needs."
+
+#: src/lib/components/Contact.svelte
+#: src/routes/+page.svelte
+#: src/routes/+page.svelte
+#: src/routes/+page.svelte
+msgid "Contact Us"
+msgstr "Contact Us"
+
+#: src/routes/+page.svelte
+msgid "Rent a Place"
+msgstr "Rent a Place"
+
+#: src/routes/+page.svelte
+msgid "Short-term or long-term rentals in prime locations across Albania."
+msgstr "Short-term or long-term rentals in prime locations across Albania."
+
+#: src/routes/+page.svelte
+msgid "Sell Your Property"
+msgstr "Sell Your Property"
+
+#: src/routes/+page.svelte
+msgid "Professional valuation, marketing, and negotiation to maximize value."
+msgstr "Professional valuation, marketing, and negotiation to maximize value."
+
+#: src/lib/components/Contact.svelte
+msgid "Message sent successfully! Thank you for contacting us."
+msgstr "Message sent successfully! Thank you for contacting us."
+
+#: src/lib/components/Contact.svelte
+msgid "Failed to send message."
+msgstr "Failed to send message."
+
+#: src/lib/components/Contact.svelte
+msgid "Contact Us | Blueprint Real Estate"
+msgstr "Contact Us | Blueprint Real Estate"
+
+#: src/lib/components/Contact.svelte
+msgid "Contact us for any questions or requests"
+msgstr "Contact us for any questions or requests"
+
+#: src/lib/components/Contact.svelte
+msgid "Send a Message"
+msgstr "Send a Message"
+
+#: src/lib/components/Contact.svelte
+msgid "Name"
+msgstr "Name"
+
+#: src/lib/components/Contact.svelte
+#: src/lib/components/Contact.svelte
+#: src/lib/components/admin/CreateAgentForm.svelte
+#: src/lib/components/agent/AgentContactCard.svelte
+#: src/routes/login/+page.svelte
+msgid "Email"
+msgstr "Email"
+
+#: src/lib/components/Contact.svelte
+msgid "Message"
+msgstr "Message"
+
+#: src/lib/components/Contact.svelte
+msgid "Sending..."
+msgstr "Sending..."
+
+#: src/lib/components/Contact.svelte
+msgid "Send Message"
+msgstr "Send Message"
+
+#: src/lib/components/Contact.svelte
+#: src/lib/components/agent/AgentProfileForm.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Contact Information"
+msgstr "Contact Information"
+
+#: src/lib/components/Contact.svelte
+msgid "Telefon / WhatsApp"
+msgstr "Telefon / WhatsApp"
+
+#: src/lib/components/Contact.svelte
+msgid "ronronigjecaj13@gmail.com"
+msgstr "ronronigjecaj13@gmail.com"
+
+#: src/lib/components/Contact.svelte
+msgid "Instagram"
+msgstr "Instagram"
+
+#: src/lib/components/Contact.svelte
+msgid "@blue_print_real_estate"
+msgstr "@blue_print_real_estate"
+
+#: src/lib/components/Contact.svelte
+msgid "Adresa"
+msgstr "Adresa"
+
+#: src/lib/components/Contact.svelte
+msgid "Rruga Besnik Sykja, pranë rruges pedonale, përballe Eko Mendje, Shkodër"
+msgstr "Rruga Besnik Sykja, pranë rruges pedonale, përballe Eko Mendje, Shkodër"
+
+#: src/lib/components/Footer.svelte
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+msgid "Blueprint Real Estate Logo"
+msgstr "Blueprint Real Estate Logo"
+
+#: src/lib/components/Footer.svelte
+#: src/lib/components/Navigation.svelte
+msgid "Blueprint Real Estate"
+msgstr "Blueprint Real Estate"
+
+#: src/lib/components/Footer.svelte
+msgid ""
+"Your trusted partner in finding the perfect property. Professional real estate services\n"
+"with a focus on quality and customer satisfaction."
+msgstr ""
+"Your trusted partner in finding the perfect property. Professional real estate services\n"
+"with a focus on quality and customer satisfaction."
+
+#: src/lib/components/Footer.svelte
+msgid "Quick Links"
+msgstr "Quick Links"
+
+#: src/lib/components/Footer.svelte
+#: src/lib/components/Header.svelte
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+msgid "Home"
+msgstr "Home"
+
+#: src/lib/components/Footer.svelte
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+msgid "Listings"
+msgstr "Listings"
+
+#: src/lib/components/Footer.svelte
+#: src/routes/agents/+page.svelte
+msgid "Our Agents"
+msgstr "Our Agents"
+
+#: src/lib/components/Footer.svelte
+#: src/lib/components/Header.svelte
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+msgid "About Us"
+msgstr "About Us"
+
+#: src/lib/components/Footer.svelte
+#: src/lib/components/Footer.svelte
+#: src/lib/components/Header.svelte
+#: src/lib/components/Navigation.svelte
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "Contact"
+msgstr "Contact"
+
+#~ msgid "📧 info@blueprint-re.com"
+#~ msgstr "📧 info@blueprint-re.com"
+
+#~ msgid "📍 Tirana, Albania"
+#~ msgstr "📍 Tirana, Albania"
+
+#. placeholder {0}: currentYear
+#: src/lib/components/Footer.svelte
+msgid "© {0} Blueprint Real Estate. All rights reserved."
+msgstr "© {0} Blueprint Real Estate. All rights reserved."
+
+#: src/lib/components/Header.svelte
+msgid "Logo"
+msgstr "Logo"
+
+#: src/lib/components/Header.svelte
+#: src/lib/components/Navigation.svelte
+msgid "Admin"
+msgstr "Admin"
+
+#: src/lib/components/Navigation.svelte
+msgid "Blueprint RE"
+msgstr "Blueprint RE"
+
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/agent/AgentContactCard.svelte
+#: src/lib/components/agent/AgentContactCard.svelte
+#: src/routes/admin/manageAgents/+page.svelte
+#: src/routes/agents/+page.svelte
+#: src/routes/agents/+page.svelte
+#: src/routes/listings/agent/[id]/+page.svelte
+#: src/routes/listings/agent/[id]/+page.svelte
+#: src/routes/listings/agent/[id]/+page.svelte
+msgid "Agent"
+msgstr "Agent"
+
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+msgid "Home Page"
+msgstr "Home Page"
+
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+#: src/routes/admin/+page.svelte
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "Manage Agents"
+msgstr "Manage Agents"
+
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/admin/CreateAgentForm.svelte
+#: src/routes/admin/+page.svelte
+#: src/routes/admin/createAgent/+page.svelte
+msgid "Create Agent"
+msgstr "Create Agent"
+
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+#: src/routes/admin/+page.svelte
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Add Property"
+msgstr "Add Property"
+
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+msgid "Requests"
+msgstr "Requests"
+
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+#: src/routes/agent/[name]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "My Requests"
+msgstr "My Requests"
+
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+#: src/routes/agent/[name]/+page.svelte
+#: src/routes/agent/[name]/edit/+page.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Edit Profile"
+msgstr "Edit Profile"
+
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+#: src/routes/login/+page.svelte
+msgid "Logout"
+msgstr "Logout"
+
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+msgid "Toggle mobile menu"
+msgstr "Toggle mobile menu"
+
+#: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
+msgid "Agents"
+msgstr "Agents"
+
+#: src/lib/components/Navigation.svelte
+#: src/routes/login/+page.svelte
+#: src/routes/login/+page.svelte
+msgid "Login"
+msgstr "Login"
+
+#: src/lib/components/LanguageSelector.svelte
+#: src/lib/components/PhotoGallery.svelte
+#: src/lib/components/PhotoGallery.svelte
+msgid "Escape"
+msgstr "Escape"
+
+#: src/lib/components/PhotoGallery.svelte
+msgid "ArrowLeft"
+msgstr "ArrowLeft"
+
+#: src/lib/components/PhotoGallery.svelte
+msgid "ArrowRight"
+msgstr "ArrowRight"
+
+#: src/lib/components/PhotoGallery.svelte
+#: src/lib/components/PhotoGallery.svelte
+#: src/lib/components/PropertyCard.svelte
+msgid "Previous image"
+msgstr "Previous image"
+
+#: src/lib/components/PhotoGallery.svelte
+#: src/lib/components/PhotoGallery.svelte
+#: src/lib/components/PropertyCard.svelte
+msgid "Next image"
+msgstr "Next image"
+
+#: src/lib/components/PhotoGallery.svelte
+msgid "🖼️ Open Gallery"
+msgstr "🖼️ Open Gallery"
+
+#. placeholder {0}: idx + 1
+#: src/lib/components/PhotoGallery.svelte
+msgid "Thumbnail {0}"
+msgstr "Thumbnail {0}"
+
+#: src/lib/components/PhotoGallery.svelte
+msgid "Fullscreen gallery overlay"
+msgstr "Fullscreen gallery overlay"
+
+#: src/lib/components/PhotoGallery.svelte
+msgid "Close fullscreen"
+msgstr "Close fullscreen"
+
+#: src/lib/components/PhotoGallery.svelte
+msgid "Current image"
+msgstr "Current image"
+
+#: src/lib/components/PhotoGallery.svelte
+msgid "No images available"
+msgstr "No images available"
+
+#: src/lib/components/PropertyCard.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+#: src/routes/listings/agent/[id]/+page.svelte
+#: src/routes/property/[type]/[id]/+page.svelte
+msgid "Property"
+msgstr "Property"
+
+#: src/lib/components/PropertyCard.svelte
+#: src/lib/components/SearchBar.svelte
+#: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/listings/+page.svelte
+msgid "For Rent"
+msgstr "For Rent"
+
+#: src/lib/components/PropertyCard.svelte
+#: src/lib/components/SearchBar.svelte
+#: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/listings/+page.svelte
+msgid "For Sale"
+msgstr "For Sale"
+
+#: src/lib/components/PropertyCard.svelte
+msgid "Show photos"
+msgstr "Show photos"
+
+#: src/lib/components/PropertyCard.svelte
+msgid "Show map"
+msgstr "Show map"
+
+#: src/lib/components/PropertyCard.svelte
+msgid "Remove from favorites"
+msgstr "Remove from favorites"
+
+#: src/lib/components/PropertyCard.svelte
+msgid "Add to favorites"
+msgstr "Add to favorites"
+
+#: src/lib/components/PropertyCard.svelte
+msgid "No description available"
+msgstr "No description available"
+
+#. placeholder {0}: property.m2_living
+#: src/lib/components/PropertyCard.svelte
+msgid "{0}m²"
+msgstr "{0}m²"
+
+#: src/lib/components/PropertyCard.svelte
+msgid "Living"
+msgstr "Living"
+
+#: src/lib/components/PropertyCard.svelte
+msgid "Built"
+msgstr "Built"
+
+#. placeholder {0}: property.agent.email
+#: src/lib/components/PropertyCard.svelte
+msgid "by {0}"
+msgstr "by {0}"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Search Location"
+msgstr "Search Location"
+
+#: src/lib/components/SearchBar.svelte
+msgid "City, neighborhood, street..."
+msgstr "City, neighborhood, street..."
+
+#: src/lib/components/SearchBar.svelte
+msgid "Search"
+msgstr "Search"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/listings/+page.svelte
+msgid "Listing Type"
+msgstr "Listing Type"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Sale or Rent"
+msgstr "Sale or Rent"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/listings/+page.svelte
+msgid "Property Type"
+msgstr "Property Type"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "All Types"
+msgstr "All Types"
+
+#: src/lib/components/SearchBar.svelte
+#: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Rooms"
+msgstr "Rooms"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Any"
+msgstr "Any"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Price Range (€)"
+msgstr "Price Range (€)"
+
+#: src/lib/components/SearchBar.svelte
+msgid "Minimum"
+msgstr "Minimum"
+
+#: src/lib/components/SearchBar.svelte
+msgid "Maximum"
+msgstr "Maximum"
+
+#: src/lib/components/SearchBar.svelte
+msgid "Reset"
+msgstr "Reset"
+
+#: src/lib/components/SearchBar.svelte
+msgid "Clear filters"
+msgstr "Clear filters"
+
+#: src/lib/components/SearchBar.svelte
+msgid "Clear"
+msgstr "Clear"
+
+#: src/routes/about/+page.svelte
+msgid "About Us | Blueprint Real Estate"
+msgstr "About Us | Blueprint Real Estate"
+
+#: src/routes/about/+page.svelte
+msgid "About Blueprint Real Estate"
+msgstr "About Blueprint Real Estate"
+
+#: src/routes/about/+page.svelte
+msgid "Your trusted partner in real estate"
+msgstr "Your trusted partner in real estate"
+
+#: src/routes/about/+page.svelte
+msgid "Who We Are"
+msgstr "Who We Are"
+
+#: src/routes/about/+page.svelte
+msgid "Blueprint Real Estate is a leading real estate platform dedicated to connecting people with their ideal properties. With years of experience in the Albanian real estate market, we provide comprehensive services for buyers, sellers, and renters."
+msgstr "Blueprint Real Estate is a leading real estate platform dedicated to connecting people with their ideal properties. With years of experience in the Albanian real estate market, we provide comprehensive services for buyers, sellers, and renters."
+
+#: src/routes/about/+page.svelte
+msgid "Our Mission"
+msgstr "Our Mission"
+
+#: src/routes/about/+page.svelte
+msgid "We strive to make real estate transactions simple, transparent, and accessible to everyone. Our platform combines modern technology with professional expertise to deliver exceptional results."
+msgstr "We strive to make real estate transactions simple, transparent, and accessible to everyone. Our platform combines modern technology with professional expertise to deliver exceptional results."
+
+#: src/routes/about/+page.svelte
+msgid "Why Choose Us"
+msgstr "Why Choose Us"
+
+#: src/routes/about/+page.svelte
+msgid "Professional and experienced real estate agents"
+msgstr "Professional and experienced real estate agents"
+
+#: src/routes/about/+page.svelte
+msgid "Comprehensive property listings across Albania"
+msgstr "Comprehensive property listings across Albania"
+
+#: src/routes/about/+page.svelte
+msgid "Modern search and filtering tools"
+msgstr "Modern search and filtering tools"
+
+#: src/routes/about/+page.svelte
+msgid "Transparent pricing and honest service"
+msgstr "Transparent pricing and honest service"
+
+#: src/routes/about/+page.svelte
+msgid "About us"
+msgstr "About us"
+
+#: src/routes/about/+page.svelte
+msgid "Our service"
+msgstr "Our service"
+
+#: src/routes/about/+page.svelte
+msgid "Our properties"
+msgstr "Our properties"
+
+#: src/routes/about/+page.svelte
+msgid "Listed Properties"
+msgstr "Listed Properties"
+
+#: src/routes/about/+page.svelte
+msgid "Satisfied Clients"
+msgstr "Satisfied Clients"
+
+#: src/routes/about/+page.svelte
+msgid "Professional Agents"
+msgstr "Professional Agents"
+
+#: src/routes/about/+page.svelte
+msgid "Cities Covered"
+msgstr "Cities Covered"
+
+#: src/routes/admin/+page.svelte
+msgid "View, edit and manage all agents"
+msgstr "View, edit and manage all agents"
+
+#: src/routes/admin/+page.svelte
+msgid "Add a new agent account"
+msgstr "Add a new agent account"
+
+#: src/routes/admin/+page.svelte
+msgid "Add a property directly"
+msgstr "Add a property directly"
+
+#: src/routes/admin/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+msgid "Review Requests"
+msgstr "Review Requests"
+
+#: src/routes/admin/+page.svelte
+msgid "Approve or reject submissions"
+msgstr "Approve or reject submissions"
+
+#: src/routes/admin/+page.svelte
+#: src/routes/agent/[name]/+page.svelte
+msgid "Manage Properties"
+msgstr "Manage Properties"
+
+#: src/routes/admin/+page.svelte
+msgid "Edit your properties"
+msgstr "Edit your properties"
+
+#: src/routes/admin/+page.svelte
+msgid "Admin Dashboard"
+msgstr "Admin Dashboard"
+
+#: src/routes/admin/+page.svelte
+msgid "Manage your real estate platform"
+msgstr "Manage your real estate platform"
+
+#: src/routes/admin/+page.svelte
+#: src/routes/agent/[name]/+page.svelte
+msgid "Loading dashboard..."
+msgstr "Loading dashboard..."
+
+#: src/routes/admin/+page.svelte
+#: src/routes/agent/[name]/+page.svelte
+msgid "Total Properties"
+msgstr "Total Properties"
+
+#: src/routes/admin/+page.svelte
+#: src/routes/agent/[name]/+page.svelte
+msgid "Pending Requests"
+msgstr "Pending Requests"
+
+#: src/routes/admin/+page.svelte
+msgid "Total Agents"
+msgstr "Total Agents"
+
+#: src/routes/admin/+page.svelte
+msgid "New (30 days)"
+msgstr "New (30 days)"
+
+#: src/routes/admin/+page.svelte
+#: src/routes/agent/[name]/+page.svelte
+msgid "Quick Actions"
+msgstr "Quick Actions"
+
+#: src/routes/admin/+page.svelte
+#: src/routes/agent/[name]/+page.svelte
+msgid "My Properties"
+msgstr "My Properties"
+
+#: src/routes/admin/+page.svelte
+msgid "Manage all →"
+msgstr "Manage all →"
+
+#: src/routes/agents/+page.svelte
+msgid "Our Agents | Blueprint Real Estate"
+msgstr "Our Agents | Blueprint Real Estate"
+
+#: src/routes/agents/+page.svelte
+msgid "Meet our professional real estate agents"
+msgstr "Meet our professional real estate agents"
+
+#: src/routes/agents/+page.svelte
+msgid "Professional real estate agents ready to help you find your ideal property"
+msgstr "Professional real estate agents ready to help you find your ideal property"
+
+#: src/routes/agents/+page.svelte
+msgid "Loading agents..."
+msgstr "Loading agents..."
+
+#: src/routes/agents/+page.svelte
+msgid "No agents available at the moment."
+msgstr "No agents available at the moment."
+
+#: src/routes/admin/manageAgents/+page.svelte
+#: src/routes/agents/+page.svelte
+msgid "View Properties"
+msgstr "View Properties"
+
+#: src/routes/login/+page.svelte
+msgid "Login | Blueprint Real Estate"
+msgstr "Login | Blueprint Real Estate"
+
+#. placeholder {0}: user.email
+#: src/routes/login/+page.svelte
+msgid "Welcome, {0}"
+msgstr "Welcome, {0}"
+
+#: src/routes/login/+page.svelte
+msgid "You are logged in."
+msgstr "You are logged in."
+
+#: src/routes/login/+page.svelte
+msgid "Go to Dashboard"
+msgstr "Go to Dashboard"
+
+#: src/routes/login/+page.svelte
+msgid "Login to access your dashboard."
+msgstr "Login to access your dashboard."
+
+#: src/lib/components/admin/CreateAgentForm.svelte
+#: src/routes/login/+page.svelte
+msgid "Password"
+msgstr "Password"
+
+#: src/routes/login/+page.svelte
+msgid "Logging in…"
+msgstr "Logging in…"
+
+#: src/routes/listings/+page.svelte
+msgid "Property Listings | Blueprint Real Estate"
+msgstr "Property Listings | Blueprint Real Estate"
+
+#: src/routes/listings/+page.svelte
+msgid "Browse all available properties with advanced search and filters"
+msgstr "Browse all available properties with advanced search and filters"
+
+#: src/routes/listings/+page.svelte
+msgid "Property Listings"
+msgstr "Property Listings"
+
+#. placeholder {0}: totalCount
+#. placeholder {1}: totalCount === 1 ? 'property' : 'properties'
+#: src/routes/listings/+page.svelte
+msgid "{0} {1} found"
+msgstr "{0} {1} found"
+
+#: src/routes/listings/+page.svelte
+msgid "Filters"
+msgstr "Filters"
+
+#: src/routes/listings/+page.svelte
+msgid "Clear all"
+msgstr "Clear all"
+
+#: src/routes/listings/+page.svelte
+msgid "City, street..."
+msgstr "City, street..."
+
+#: src/routes/listings/+page.svelte
+msgid "Minimum Rooms"
+msgstr "Minimum Rooms"
+
+#: src/routes/listings/+page.svelte
+msgid "Minimum price"
+msgstr "Minimum price"
+
+#: src/routes/listings/+page.svelte
+msgid "Maximum price"
+msgstr "Maximum price"
+
+#: src/routes/listings/+page.svelte
+msgid "Apply Filters"
+msgstr "Apply Filters"
+
+#. placeholder {0}: Math.min((currentPage - 1) * propertiesPerPage + 1, totalCount)
+#. placeholder {1}: Math.min(currentPage * propertiesPerPage, totalCount)
+#. placeholder {2}: totalCount
+#: src/routes/listings/+page.svelte
+msgid "Showing {0}-{1} of {2}"
+msgstr "Showing {0}-{1} of {2}"
+
+#: src/routes/listings/+page.svelte
+msgid "Sort by:"
+msgstr "Sort by:"
+
+#: src/routes/listings/+page.svelte
+msgid "No Properties Found"
+msgstr "No Properties Found"
+
+#: src/routes/listings/+page.svelte
+msgid "Try adjusting your filters or search criteria"
+msgstr "Try adjusting your filters or search criteria"
+
+#: src/routes/listings/+page.svelte
+msgid "Clear Filters"
+msgstr "Clear Filters"
+
+#: src/routes/listings/+page.svelte
+msgid "Previous"
+msgstr "Previous"
+
+#: src/routes/listings/+page.svelte
+msgid "Next"
+msgstr "Next"
+
+#: src/lib/components/admin/CreateAgentForm.svelte
+msgid "Agent created successfully! They can now log in with their credentials."
+msgstr "Agent created successfully! They can now log in with their credentials."
+
+#: src/lib/components/admin/CreateAgentForm.svelte
+msgid "First Name"
+msgstr "First Name"
+
+#: src/lib/components/admin/CreateAgentForm.svelte
+msgid "Last Name"
+msgstr "Last Name"
+
+#: src/lib/components/admin/CreateAgentForm.svelte
+msgid "Minimum 6 characters"
+msgstr "Minimum 6 characters"
+
+#: src/lib/components/admin/CreateAgentForm.svelte
+#: src/lib/components/agent/AgentProfileForm.svelte
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageAgents/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Cancel"
+msgstr "Cancel"
+
+#: src/lib/components/agent/AgentContactCard.svelte
+msgid "Contact Agent"
+msgstr "Contact Agent"
+
+#: src/lib/components/agent/AgentContactCard.svelte
+#: src/lib/components/agent/AgentProfileForm.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Phone"
+msgstr "Phone"
+
+#: src/lib/components/agent/AgentContactCard.svelte
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/property/[type]/[id]/+page.svelte
+msgid "Location"
+msgstr "Location"
+
+#: src/lib/components/agent/AgentContactCard.svelte
+#: src/routes/listings/agent/[id]/+page.svelte
+msgid "Office Location"
+msgstr "Office Location"
+
+#: src/lib/components/agent/AgentContactCard.svelte
+msgid "View All Properties"
+msgstr "View All Properties"
+
+#: src/lib/components/agent/AgentContactCard.svelte
+msgid "Agent information not available"
+msgstr "Agent information not available"
+
+#: src/lib/components/agent/AgentProfileForm.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Profile Picture"
+msgstr "Profile Picture"
+
+#: src/lib/components/agent/AgentProfileForm.svelte
+msgid "Profile preview"
+msgstr "Profile preview"
+
+#: src/lib/components/agent/AgentProfileForm.svelte
+msgid "✓ New image selected - preview above"
+msgstr "✓ New image selected - preview above"
+
+#: src/lib/components/agent/AgentProfileForm.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Bio"
+msgstr "Bio"
+
+#: src/lib/components/agent/AgentProfileForm.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Tell potential clients about yourself and your experience..."
+msgstr "Tell potential clients about yourself and your experience..."
+
+#: src/lib/components/agent/AgentProfileForm.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "City"
+msgstr "City"
+
+#: src/lib/components/agent/AgentProfileForm.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Tirana"
+msgstr "Tirana"
+
+#: src/lib/components/agent/AgentProfileForm.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Office Address"
+msgstr "Office Address"
+
+#: src/lib/components/agent/AgentProfileForm.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Street, Building"
+msgstr "Street, Building"
+
+#: src/lib/components/agent/AgentProfileForm.svelte
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "✓ Location selected"
+msgstr "✓ Location selected"
+
+#: src/lib/components/agent/AgentProfileForm.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Office Location on Map <0/>"
+msgstr "Office Location on Map <0/>"
+
+#: src/lib/components/agent/AgentProfileForm.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Click on the map to set your office location"
+msgstr "Click on the map to set your office location"
+
+#: src/lib/components/agent/AgentProfileForm.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Saving..."
+msgstr "Saving..."
+
+#: src/lib/components/agent/AgentProfileForm.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Save Profile"
+msgstr "Save Profile"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+msgid "Yes"
+msgstr "Yes"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+msgid "No"
+msgstr "No"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+msgid "Key Features"
+msgstr "Key Features"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+msgid "Additional Details"
+msgstr "Additional Details"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Add Property | Blueprint Real Estate"
+msgstr "Add Property | Blueprint Real Estate"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/createAgent/+page.svelte
+#: src/routes/admin/manageProperty/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/edit/+page.svelte
+#: src/routes/agent/[name]/manageProperty/+page.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "← Back to Dashboard"
+msgstr "← Back to Dashboard"
+
+#: src/routes/admin/addProperty/+page.svelte
+msgid "Directly add a property to the live listings"
+msgstr "Directly add a property to the live listings"
+
+#: src/routes/admin/addProperty/+page.svelte
+msgid "Property added successfully!"
+msgstr "Property added successfully!"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Basic Information"
+msgstr "Basic Information"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Property Title *"
+msgstr "Property Title *"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Property Type *"
+msgstr "Property Type *"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Select a type"
+msgstr "Select a type"
+
+#: src/routes/admin/addProperty/+page.svelte
+msgid "Listing Type *"
+msgstr "Listing Type *"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/property/[type]/[id]/+page.svelte
+msgid "Description"
+msgstr "Description"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Describe the property features, amenities, condition..."
+msgstr "Describe the property features, amenities, condition..."
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/property/[type]/[id]/+page.svelte
+msgid "Property Details"
+msgstr "Property Details"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Price (€) *"
+msgstr "Price (€) *"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Living Area (m²)"
+msgstr "Living Area (m²)"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Net Area (m²)"
+msgstr "Net Area (m²)"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Year Built"
+msgstr "Year Built"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Month Built"
+msgstr "Month Built"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Select month"
+msgstr "Select month"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "January"
+msgstr "January"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "February"
+msgstr "February"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "March"
+msgstr "March"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "April"
+msgstr "April"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "May"
+msgstr "May"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "June"
+msgstr "June"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "July"
+msgstr "July"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "August"
+msgstr "August"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "September"
+msgstr "September"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "October"
+msgstr "October"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "November"
+msgstr "November"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "December"
+msgstr "December"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Address/Location *"
+msgstr "Address/Location *"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Street, City"
+msgstr "Street, City"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Pick Location on Map <0/>"
+msgstr "Pick Location on Map <0/>"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Click on the map to set the property location"
+msgstr "Click on the map to set the property location"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Property Images (Multiple)"
+msgstr "Property Images (Multiple)"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Remove image"
+msgstr "Remove image"
+
+#. placeholder {0}: imagePreviews.length
+#. placeholder {1}: imagePreviews.length > 1 ? 's' : ''
+#. placeholder {0}: imagePreviews.length
+#. placeholder {1}: imagePreviews.length > 1 ? 's' : ''
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "{0} image{1} selected"
+msgstr "{0} image{1} selected"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "No images selected"
+msgstr "No images selected"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Uploading..."
+msgstr "Uploading..."
+
+#: src/routes/admin/createAgent/+page.svelte
+msgid "Create Agent | Blueprint Real Estate"
+msgstr "Create Agent | Blueprint Real Estate"
+
+#: src/routes/admin/createAgent/+page.svelte
+msgid "Add a new agent account to the system"
+msgstr "Add a new agent account to the system"
+
+#: src/routes/admin/manageProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/+page.svelte
+msgid "Are you sure you want to delete this property?"
+msgstr "Are you sure you want to delete this property?"
+
+#: src/routes/admin/manageProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/+page.svelte
+msgid "Error deleting property:"
+msgstr "Error deleting property:"
+
+#: src/routes/admin/manageProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/+page.svelte
+msgid "Manage Properties | Blueprint Real Estate"
+msgstr "Manage Properties | Blueprint Real Estate"
+
+#: src/routes/admin/manageProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/+page.svelte
+msgid "Manage My Properties"
+msgstr "Manage My Properties"
+
+#: src/routes/admin/manageProperty/+page.svelte
+msgid "Edit or delete your properties"
+msgstr "Edit or delete your properties"
+
+#: src/routes/admin/manageProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/+page.svelte
+msgid "You don't have any properties yet."
+msgstr "You don't have any properties yet."
+
+#: src/routes/admin/manageProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/+page.svelte
+msgid "Add Your First Property"
+msgstr "Add Your First Property"
+
+#: src/routes/admin/manageProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/+page.svelte
+msgid "No image"
+msgstr "No image"
+
+#: src/routes/admin/manageProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/+page.svelte
+msgid "Edit"
+msgstr "Edit"
+
+#: src/routes/admin/manageAgents/+page.svelte
+#: src/routes/admin/manageAgents/+page.svelte
+#: src/routes/admin/manageProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/+page.svelte
+msgid "Delete"
+msgstr "Delete"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "Failed to delete agent"
+msgstr "Failed to delete agent"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "Manage Agents | Blueprint Real Estate"
+msgstr "Manage Agents | Blueprint Real Estate"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "View and manage all agents in the system"
+msgstr "View and manage all agents in the system"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "+ Create Agent"
+msgstr "+ Create Agent"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "No agents found"
+msgstr "No agents found"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "Create your first agent"
+msgstr "Create your first agent"
+
+#: src/routes/admin/manageAgents/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Pending"
+msgstr "Pending"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "Actions"
+msgstr "Actions"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "Unknown"
+msgstr "Unknown"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "No email"
+msgstr "No email"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "No phone"
+msgstr "No phone"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "No city"
+msgstr "No city"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "Delete Agent?"
+msgstr "Delete Agent?"
+
+#. placeholder {0}: deleteModal.full_name || deleteModal.email
+#: src/routes/admin/manageAgents/+page.svelte
+msgid ""
+"Are you sure you want to delete {0}?\n"
+"This action cannot be undone."
+msgstr ""
+"Are you sure you want to delete {0}?\n"
+"This action cannot be undone."
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "Deleting..."
+msgstr "Deleting..."
+
+#. placeholder {0}: error.message
+#: src/routes/admin/requests/+page.svelte
+msgid "Failed to load requests: {0}"
+msgstr "Failed to load requests: {0}"
+
+#: src/routes/admin/requests/+page.svelte
+msgid "Review Requests | Blueprint Real Estate"
+msgstr "Review Requests | Blueprint Real Estate"
+
+#: src/routes/admin/requests/+page.svelte
+msgid "Approve or decline agent property submissions"
+msgstr "Approve or decline agent property submissions"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Loading requests..."
+msgstr "Loading requests..."
+
+#: src/routes/admin/requests/+page.svelte
+msgid "Retry"
+msgstr "Retry"
+
+#: src/routes/admin/requests/+page.svelte
+msgid "No pending requests at the moment."
+msgstr "No pending requests at the moment."
+
+#. placeholder {0}: group.agentId
+#: src/routes/admin/requests/+page.svelte
+msgid "Agent ID: {0}"
+msgstr "Agent ID: {0}"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "No description"
+msgstr "No description"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Price:"
+msgstr "Price:"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Location:"
+msgstr "Location:"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Rooms:"
+msgstr "Rooms:"
+
+#. placeholder {0}: req.m2_living
+#. placeholder {0}: req.m2_living
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "<0>Living Area:</0> {0} m²"
+msgstr "<0>Living Area:</0> {0} m²"
+
+#. placeholder {0}: req.m2_neto
+#. placeholder {0}: req.m2_neto
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "<0>Net Area:</0> {0} m²"
+msgstr "<0>Net Area:</0> {0} m²"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Year Built:"
+msgstr "Year Built:"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Month Built:"
+msgstr "Month Built:"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Coordinates:"
+msgstr "Coordinates:"
+
+#: src/routes/admin/requests/+page.svelte
+msgid "Agent Phone:"
+msgstr "Agent Phone:"
+
+#: src/routes/admin/requests/+page.svelte
+msgid "Agent Email:"
+msgstr "Agent Email:"
+
+#. placeholder {0}: req.image_urls.length
+#. placeholder {0}: req.image_urls.length
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Images ({0}):"
+msgstr "Images ({0}):"
+
+#. placeholder {0}: idx + 1
+#. placeholder {0}: idx + 1
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Property {0}"
+msgstr "Property {0}"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+msgid "Processing..."
+msgstr "Processing..."
+
+#: src/routes/admin/requests/+page.svelte
+msgid "Approve"
+msgstr "Approve"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+msgid "Decline"
+msgstr "Decline"
+
+#: src/routes/admin/requests/+page.svelte
+msgid "Decline Reason:"
+msgstr "Decline Reason:"
+
+#: src/routes/admin/requests/+page.svelte
+msgid "Decline Request"
+msgstr "Decline Request"
+
+#: src/routes/admin/requests/+page.svelte
+msgid "Reason (optional)"
+msgstr "Reason (optional)"
+
+#: src/routes/admin/requests/+page.svelte
+msgid "Explain why this request was declined..."
+msgstr "Explain why this request was declined..."
+
+#: src/routes/agent/[name]/+page.svelte
+msgid "Submit a new property for approval"
+msgstr "Submit a new property for approval"
+
+#: src/routes/agent/[name]/+page.svelte
+msgid "View status of your submissions"
+msgstr "View status of your submissions"
+
+#: src/routes/agent/[name]/+page.svelte
+msgid "Edit your approved properties"
+msgstr "Edit your approved properties"
+
+#: src/routes/agent/[name]/+page.svelte
+msgid "Update profile and contact details"
+msgstr "Update profile and contact details"
+
+#: src/routes/agent/[name]/+page.svelte
+msgid "Agent Dashboard"
+msgstr "Agent Dashboard"
+
+#. placeholder {0}: agentName
+#: src/routes/agent/[name]/+page.svelte
+msgid "Welcome, {0}!"
+msgstr "Welcome, {0}!"
+
+#: src/routes/agent/[name]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Approved"
+msgstr "Approved"
+
+#: src/routes/agent/[name]/+page.svelte
+msgid "View all my properties →"
+msgstr "View all my properties →"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Edit Property | Blueprint Real Estate"
+msgstr "Edit Property | Blueprint Real Estate"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Edit Property"
+msgstr "Edit Property"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+msgid "Update property details"
+msgstr "Update property details"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Title"
+msgstr "Title"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Price ($)"
+msgstr "Price ($)"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Bedrooms"
+msgstr "Bedrooms"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Bathrooms"
+msgstr "Bathrooms"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Living (m²)"
+msgstr "Living (m²)"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Floors"
+msgstr "Floors"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Amenities"
+msgstr "Amenities"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Parking"
+msgstr "Parking"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Garden"
+msgstr "Garden"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Pool"
+msgstr "Pool"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Balcony"
+msgstr "Balcony"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Elevator"
+msgstr "Elevator"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Furnished"
+msgstr "Furnished"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Location on Map"
+msgstr "Location on Map"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Delete Property"
+msgstr "Delete Property"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Confirm Delete"
+msgstr "Confirm Delete"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Save Changes"
+msgstr "Save Changes"
+
+#: src/routes/agent/[name]/edit/+page.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Edit Profile | Blueprint Real Estate"
+msgstr "Edit Profile | Blueprint Real Estate"
+
+#: src/routes/agent/[name]/edit/+page.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Update your agent profile information"
+msgstr "Update your agent profile information"
+
+#: src/routes/agent/[name]/edit/+page.svelte
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Profile updated successfully!"
+msgstr "Profile updated successfully!"
+
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Submit a property for admin review and approval"
+msgstr "Submit a property for admin review and approval"
+
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Property submitted! It will appear in your requests pending admin approval."
+msgstr "Property submitted! It will appear in your requests pending admin approval."
+
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Submit for Review"
+msgstr "Submit for Review"
+
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "Current profile"
+msgstr "Current profile"
+
+#: src/routes/agent/[name]/profile/+page.svelte
+msgid "New image selected"
+msgstr "New image selected"
+
+#: src/routes/agent/[name]/manageProperty/+page.svelte
+msgid "Edit or delete your approved properties"
+msgstr "Edit or delete your approved properties"
+
+#: src/routes/listings/agent/[id]/+page.svelte
+msgid "Agent Listings"
+msgstr "Agent Listings"
+
+#. placeholder {0}: agent ? `${agent.full_name || 'Agent'}'s Listings` : 'Agent Listings'
+#. placeholder {0}: property ? property.title : 'Property'
+#: src/routes/listings/agent/[id]/+page.svelte
+#: src/routes/property/[type]/[id]/+page.svelte
+msgid "{0} | Blueprint Real Estate"
+msgstr "{0} | Blueprint Real Estate"
+
+#: src/routes/listings/agent/[id]/+page.svelte
+msgid "No Properties Yet"
+msgstr "No Properties Yet"
+
+#: src/routes/listings/agent/[id]/+page.svelte
+msgid "This agent hasn't listed any properties yet."
+msgstr "This agent hasn't listed any properties yet."
+
+#. placeholder {0}: (property.price / property.m2_living).toFixed(0)
+#: src/routes/property/[type]/[id]/+page.svelte
+msgid "€{0}/m²"
+msgstr "€{0}/m²"
+
+#: src/routes/property/[type]/[id]/+page.svelte
+msgid "Property ID:"
+msgstr "Property ID:"
+
+#: src/routes/property/[type]/[id]/+page.svelte
+msgid "Listed:"
+msgstr "Listed:"
+
+#: src/routes/property/[type]/[id]/+page.svelte
+msgid "Status:"
+msgstr "Status:"
+
+#: src/routes/property/[type]/[id]/+page.svelte
+msgid "Similar Properties"
+msgstr "Similar Properties"
+
+#: src/routes/property/[type]/[id]/+page.svelte
+msgid "Other properties that might interest you"
+msgstr "Other properties that might interest you"
+
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Update your property details"
+msgstr "Update your property details"
+
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "My Requests - Blueprint Real Estate"
+msgstr "My Requests - Blueprint Real Estate"
+
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Track the status of your property submissions"
+msgstr "Track the status of your property submissions"
+
+#. placeholder {0}: activeTab
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "No {0} requests."
+msgstr "No {0} requests."
+
+#. placeholder {0}: new Date(req.reviewed_at).toLocaleDateString()
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "• Reviewed: {0}"
+msgstr "• Reviewed: {0}"
+
+#. placeholder {0}: new Date(req.created_at).toLocaleDateString()
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Submitted: {0} <0/>"
+msgstr "Submitted: {0} <0/>"
+
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Reason for Decline:"
+msgstr "Reason for Decline:"
+
+#: src/routes/contact/+page.server.js
+msgid "Please fill in all fields."
+msgstr "Please fill in all fields."
+
+#: src/routes/contact/+page.server.js
+msgid "Please provide a valid email."
+msgstr "Please provide a valid email."
+
+#: src/routes/admin/addProperty/+page.server.js
+#: src/routes/agent/[name]/addProperty/+page.server.js
+msgid "Title, price, property type, and location are required"
+msgstr "Title, price, property type, and location are required"
+
+#: src/routes/admin/addProperty/+page.server.js
+#: src/routes/agent/[name]/addProperty/+page.server.js
+msgid "Price must be a positive number"
+msgstr "Price must be a positive number"
+
+#. placeholder {0}: accessToken
+#. placeholder {0}: accessToken
+#. placeholder {0}: accessToken
+#. placeholder {0}: accessToken
+#: src/routes/admin/addProperty/+page.server.js
+#: src/routes/admin/requests/+page.server.js
+#: src/routes/admin/requests/+page.server.js
+#: src/routes/agent/[name]/addProperty/+page.server.js
+msgid "Bearer {0}"
+msgstr "Bearer {0}"
+
+#: src/routes/admin/requests/+page.server.js
+msgid "Request not found"
+msgstr "Request not found"
+
+#: src/routes/admin/manageProperty/[id]/+page.server.js
+msgid "Update failed"
+msgstr "Update failed"
+
+#: src/routes/admin/manageProperty/[id]/+page.server.js
+#: src/routes/agent/[name]/manageProperty/[id]/+page.server.js
+msgid "Property updated successfully"
+msgstr "Property updated successfully"
+
+#: src/routes/agent/[name]/edit/+page.server.js
+#: src/routes/agent/[name]/profile/+page.server.js
+msgid "Failed to update profile"
+msgstr "Failed to update profile"
+
+#: src/routes/agent/[name]/manageProperty/[id]/+page.server.js
+#: src/routes/agent/[name]/manageProperty/[id]/+page.server.js
+msgid "Unauthorized"
+msgstr "Unauthorized"
+
+#: src/lib/components/LanguageSelector.svelte
+msgid "English"
+msgstr "English"
+
+#: src/lib/components/LanguageSelector.svelte
+msgid "Shqip"
+msgstr "Albanian"
+
+#: src/lib/components/LanguageSelector.svelte
+msgid "Change language"
+msgstr "Change language"
+
+#: src/lib/components/LanguageSelector.svelte
+msgid "Language"
+msgstr "Language"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+msgid "Living Area"
+msgstr "Living Area"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+msgid "Net Area"
+msgstr "Net Area"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+msgid "Gross Area"
+msgstr "Gross Area"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+msgid "Listing"
+msgstr "Listing"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+msgid "Parking Spaces"
+msgstr "Parking Spaces"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+msgid "Heating"
+msgstr "Heating"
+
+#: src/lib/components/property/PropertyFeatures.svelte
+msgid "Energy Class"
+msgstr "Energy Class"
+
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Declined"
+msgid "Declined"
+msgstr "Declined"
+
+#: src/lib/components/Footer.svelte
+msgid "📧 ronronigjecaj13@gmail.com"
+msgstr "📧 ronronigjecaj13@gmail.com"
+
+#: src/lib/components/Footer.svelte
+msgid "📍 Shkodër, Albania"
+msgstr "📍 Shkodër, Albania"
+
+#~ msgid "listings.title"
+#~ msgstr "Property Listings"
+
+#~ msgid "listings.loading"
+#~ msgstr "Loading properties..."
+
+#~ msgid "listings.property"
+#~ msgstr "property"
+
+#~ msgid "listings.properties"
+#~ msgstr "properties"
+
+#~ msgid "listings.found"
+#~ msgstr "found"
+
+#~ msgid "listings.filters.title"
+#~ msgstr "Filters"
+
+#~ msgid "listings.filters.clear_all"
+#~ msgstr "Clear all"
+
+#~ msgid "listings.filters.clear"
+#~ msgstr "Clear Filters"
+
+#~ msgid "listings.filters.search_location"
+#~ msgstr "Search Location"
+
+#~ msgid "listings.filters.search_placeholder"
+#~ msgstr "City, street..."
+
+#~ msgid "listings.filters.property_type"
+#~ msgstr "Property Type"
+
+#~ msgid "listings.filters.all_types"
+#~ msgstr "All Types"
+
+#~ msgid "listings.filters.listing_type"
+#~ msgstr "Listing Type"
+
+#~ msgid "listings.filters.sale_or_rent"
+#~ msgstr "Sale or Rent"
+
+#~ msgid "listings.filters.for_sale"
+#~ msgstr "For Sale"
+
+#~ msgid "listings.filters.for_rent"
+#~ msgstr "For Rent"
+
+#~ msgid "listings.filters.min_rooms"
+#~ msgstr "Minimum Rooms"
+
+#~ msgid "listings.filters.any"
+#~ msgstr "Any"
+
+#~ msgid "listings.filters.price_range"
+#~ msgstr "Price Range (€)"
+
+#~ msgid "listings.filters.min_price"
+#~ msgstr "Minimum price"
+
+#~ msgid "listings.filters.max_price"
+#~ msgstr "Maximum price"
+
+#~ msgid "listings.filters.apply"
+#~ msgstr "Apply Filters"
+
+#~ msgid "listings.showing"
+#~ msgstr "Showing"
+
+#~ msgid "listings.of"
+#~ msgstr "of"
+
+#~ msgid "listings.sort_by"
+#~ msgstr "Sort by"
+
+#~ msgid "listings.sort.latest"
+#~ msgstr "Latest"
+
+#~ msgid "listings.sort.price_low_high"
+#~ msgstr "Price: Low to High"
+
+#~ msgid "listings.sort.price_high_low"
+#~ msgstr "Price: High to Low"
+
+#~ msgid "listings.sort.space_small_large"
+#~ msgstr "Living Space: Small to Large"
+
+#~ msgid "listings.sort.space_large_small"
+#~ msgstr "Living Space: Large to Small"
+
+#~ msgid "listings.no_properties"
+#~ msgstr "No Properties Found"
+
+#~ msgid "listings.adjust_filters"
+#~ msgstr "Try adjusting your filters or search criteria"
+
+#~ msgid "listings.pagination.previous"
+#~ msgstr "Previous"
+
+#~ msgid "listings.pagination.next"
+#~ msgstr "Next"
