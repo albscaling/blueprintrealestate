@@ -428,7 +428,7 @@ msgstr "Çfarëdo"
 #: src/lib/components/SearchBar.svelte
 #: src/routes/listings/+page.svelte
 msgid "Price Range (€)"
-msgstr "Fasha e Çmimit (€)"
+msgstr "Çmimi (€)"
 
 #: src/lib/components/SearchBar.svelte
 msgid "Minimum"
