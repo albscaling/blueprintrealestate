@@ -1,6 +1,5 @@
 <script>
 	import { resolve } from '$app/paths';
-	import logo from '$lib/assets/logo.jpg';
 	import LanguageSelector from './LanguageSelector.svelte';
 </script>
 
@@ -10,7 +9,7 @@
 			
 			<!-- Logo -->
 			<a href="/" class="flex items-center gap-3">
-				<img src={logo} alt="Logo" class="h-12 w-auto rounded-md" />
+				<img src="/logo.jpg" alt="Logo" class="h-12 w-auto rounded-md" />
 			</a>
 
 		<!-- Navigation -->

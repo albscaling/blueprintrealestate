@@ -154,16 +154,51 @@ export async function updateProperty(propertyId, formData, userId, userRole) {
 		if (hasCol('elevator')) propertyData.elevator = formData.get('elevator') === 'on' || formData.get('elevator') === 'true';
 		if (hasCol('furnished')) propertyData.furnished = formData.get('furnished') === 'on' || formData.get('furnished') === 'true';
 
-		// 5. Update property (admin uses supabaseAdmin, agent uses supabase)
-		const client = userRole === 'admin' ? supabaseAdmin : supabase;
-		const { data, error: updateError } = await client
-			.from('properties')
-			.update(propertyData)
-			.eq('id', propertyId)
-			.select()
-			.single();
+		// 5. Handle media_urls: merge existing (not deleted) with newly uploaded
+		let mediaUrls = existingProperty.media_urls || [];
+		
+		// Remove media marked for deletion
+		const mediaToDelete = formData.getAll('mediaToDelete');
+		if (mediaToDelete.length > 0) {
+			mediaUrls = mediaUrls.filter(url => !mediaToDelete.includes(url));
+		}
+		
+		// Add new media uploads (if any)
+		const newMediaFiles = formData.getAll('media');
+		for (const file of newMediaFiles) {
+			if (file && typeof file === 'object' && file.size > 0 && file.name) {
+				try {
+					const { put } = await import('@vercel/blob');
+					const timestamp = Date.now();
+					const randomSuffix = Math.random().toString(36).substring(2, 8);
+					const isVideo = file.type.startsWith('video/');
+					const folder = isVideo ? 'videos' : 'images';
+					const fileName = `BlueprintRealEstate/${folder}/${timestamp}_${randomSuffix}_${file.name}`;
 
-		if (updateError) {
+					const { url } = await put(fileName, file, {
+						access: 'public',
+						token: process.env.BLOB_READ_WRITE_TOKEN
+					});
+
+					mediaUrls.push(url);
+				} catch (uploadErr) {
+					console.error('Media upload error during update:', uploadErr);
+					// Continue with other uploads instead of failing completely
+				}
+			}
+		}
+		
+		if (hasCol('media_urls')) {
+			propertyData.media_urls = mediaUrls;
+		}
+
+	// 6. Update property (use supabaseAdmin for both admin and agent since we've verified ownership)
+	const { data, error: updateError } = await supabaseAdmin
+		.from('properties')
+		.update(propertyData)
+		.eq('id', propertyId)
+		.select()
+		.single();		if (updateError) {
 			console.error('Property update error:', updateError);
 			return { success: false, error: updateError.message };
 		}
@@ -200,14 +235,11 @@ export async function deleteProperty(propertyId, userId, userRole) {
 			return { success: false, error: 'Unauthorized: You can only delete your own properties' };
 		}
 
-		// 3. Delete property (admin uses supabaseAdmin, agent uses supabase)
-		const client = userRole === 'admin' ? supabaseAdmin : supabase;
-		const { error: deleteError } = await client
-			.from('properties')
-			.delete()
-			.eq('id', propertyId);
-
-		if (deleteError) {
+	// 3. Delete property (use supabaseAdmin for both admin and agent since we've verified ownership)
+	const { error: deleteError } = await supabaseAdmin
+		.from('properties')
+		.delete()
+		.eq('id', propertyId);		if (deleteError) {
 			console.error('Property delete error:', deleteError);
 			return { success: false, error: deleteError.message };
 		}

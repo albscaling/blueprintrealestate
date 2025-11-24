@@ -153,9 +153,9 @@ export async function getPropertyTypes() {
  * Sort options for listings
  */
 export const SORT_OPTIONS = [
-	{ value: 'created_at_desc', label: 'Latest', field: 'created_at', order: 'desc' },
-	{ value: 'price_asc', label: 'Price: Low to High', field: 'price', order: 'asc' },
-	{ value: 'price_desc', label: 'Price: High to Low', field: 'price', order: 'desc' },
-	{ value: 'm2_living_asc', label: 'Living Space: Small to Large', field: 'm2_living', order: 'asc' },
-	{ value: 'm2_living_desc', label: 'Living Space: Large to Small', field: 'm2_living', order: 'desc' }
+	{ value: 'created_at_desc', label: 'Latest', labelSq: 'Më të rejat', field: 'created_at', order: 'desc' },
+	{ value: 'price_asc', label: 'Price: Low to High', labelSq: 'Çmimi: E ulët në të lartë', field: 'price', order: 'asc' },
+	{ value: 'price_desc', label: 'Price: High to Low', labelSq: 'Çmimi: E lartë në të ulët', field: 'price', order: 'desc' },
+	{ value: 'm2_living_asc', label: 'Living Space: Small to Large', labelSq: 'Hapësira: E vogël në të madhe', field: 'm2_living', order: 'asc' },
+	{ value: 'm2_living_desc', label: 'Living Space: Large to Small', labelSq: 'Hapësira: E madhe në të vogël', field: 'm2_living', order: 'desc' }
 ];

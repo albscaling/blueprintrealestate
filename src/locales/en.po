@@ -416,15 +416,18 @@ msgid "Login"
 msgstr "Login"
 
 #: src/lib/components/LanguageSelector.svelte
+#: src/lib/components/MediaGallery.svelte
 #: src/lib/components/PhotoGallery.svelte
 #: src/lib/components/PhotoGallery.svelte
 msgid "Escape"
 msgstr "Escape"
 
+#: src/lib/components/MediaGallery.svelte
 #: src/lib/components/PhotoGallery.svelte
 msgid "ArrowLeft"
 msgstr "ArrowLeft"
 
+#: src/lib/components/MediaGallery.svelte
 #: src/lib/components/PhotoGallery.svelte
 msgid "ArrowRight"
 msgstr "ArrowRight"
@@ -454,6 +457,7 @@ msgstr "Thumbnail {0}"
 msgid "Fullscreen gallery overlay"
 msgstr "Fullscreen gallery overlay"
 
+#: src/lib/components/MediaGallery.svelte
 #: src/lib/components/PhotoGallery.svelte
 msgid "Close fullscreen"
 msgstr "Close fullscreen"
@@ -467,8 +471,6 @@ msgid "No images available"
 msgstr "No images available"
 
 #: src/lib/components/PropertyCard.svelte
-#: src/routes/admin/requests/+page.svelte
-#: src/routes/agent/[name]/requests/+page.svelte
 #: src/routes/listings/agent/[id]/+page.svelte
 #: src/routes/property/[type]/[id]/+page.svelte
 msgid "Property"
@@ -479,6 +481,8 @@ msgstr "Property"
 #: src/lib/components/property/PropertyFeatures.svelte
 #: src/routes/admin/addProperty/+page.svelte
 #: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "For Rent"
 msgstr "For Rent"
@@ -488,6 +492,8 @@ msgstr "For Rent"
 #: src/lib/components/property/PropertyFeatures.svelte
 #: src/routes/admin/addProperty/+page.svelte
 #: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "For Sale"
 msgstr "For Sale"
@@ -545,6 +551,7 @@ msgstr "Search"
 
 #: src/lib/components/SearchBar.svelte
 #: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "Listing Type"
 msgstr "Listing Type"
@@ -931,7 +938,9 @@ msgstr "Phone"
 #: src/lib/components/agent/AgentContactCard.svelte
 #: src/routes/admin/addProperty/+page.svelte
 #: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/property/[type]/[id]/+page.svelte
 msgid "Location"
@@ -995,7 +1004,9 @@ msgstr "Street, Building"
 
 #: src/lib/components/agent/AgentProfileForm.svelte
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/profile/+page.svelte
 msgid "✓ Location selected"
 msgstr "✓ Location selected"
@@ -1086,13 +1097,16 @@ msgid "Select a type"
 msgstr "Select a type"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
 msgid "Listing Type *"
 msgstr "Listing Type *"
 
 #: src/routes/admin/addProperty/+page.svelte
 #: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
 #: src/routes/property/[type]/[id]/+page.svelte
 msgid "Description"
 msgstr "Description"
@@ -1116,12 +1130,16 @@ msgid "Price (€) *"
 msgstr "Price (€) *"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Living Area (m²)"
 msgstr "Living Area (m²)"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Net Area (m²)"
 msgstr "Net Area (m²)"
 
@@ -1134,87 +1152,145 @@ msgid "Year Built"
 msgstr "Year Built"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Month Built"
 msgstr "Month Built"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Select month"
 msgstr "Select month"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
 msgid "January"
 msgstr "January"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
 msgid "February"
 msgstr "February"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
 msgid "March"
 msgstr "March"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
 msgid "April"
 msgstr "April"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
 msgid "May"
 msgstr "May"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
 msgid "June"
 msgstr "June"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
 msgid "July"
 msgstr "July"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
 msgid "August"
 msgstr "August"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
 msgid "September"
 msgstr "September"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
 msgid "October"
 msgstr "October"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
 msgid "November"
 msgstr "November"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
 msgid "December"
 msgstr "December"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Address/Location *"
 msgstr "Address/Location *"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Street, City"
 msgstr "Street, City"
 
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Pick Location on Map <0/>"
 msgstr "Pick Location on Map <0/>"
 
@@ -1223,29 +1299,17 @@ msgstr "Pick Location on Map <0/>"
 msgid "Click on the map to set the property location"
 msgstr "Click on the map to set the property location"
 
-#: src/routes/admin/addProperty/+page.svelte
-#: src/routes/agent/[name]/addProperty/+page.svelte
-msgid "Property Images (Multiple)"
-msgstr "Property Images (Multiple)"
+#~ msgid "Property Images (Multiple)"
+#~ msgstr "Property Images (Multiple)"
 
-#: src/routes/admin/addProperty/+page.svelte
-#: src/routes/agent/[name]/addProperty/+page.svelte
-msgid "Remove image"
-msgstr "Remove image"
+#~ msgid "Remove image"
+#~ msgstr "Remove image"
 
-#. placeholder {0}: imagePreviews.length
-#. placeholder {1}: imagePreviews.length > 1 ? 's' : ''
-#. placeholder {0}: imagePreviews.length
-#. placeholder {1}: imagePreviews.length > 1 ? 's' : ''
-#: src/routes/admin/addProperty/+page.svelte
-#: src/routes/agent/[name]/addProperty/+page.svelte
-msgid "{0} image{1} selected"
-msgstr "{0} image{1} selected"
+#~ msgid "{0} image{1} selected"
+#~ msgstr "{0} image{1} selected"
 
-#: src/routes/admin/addProperty/+page.svelte
-#: src/routes/agent/[name]/addProperty/+page.svelte
-msgid "No images selected"
-msgstr "No images selected"
+#~ msgid "No images selected"
+#~ msgstr "No images selected"
 
 #: src/routes/admin/addProperty/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
@@ -1294,10 +1358,8 @@ msgstr "You don't have any properties yet."
 msgid "Add Your First Property"
 msgstr "Add Your First Property"
 
-#: src/routes/admin/manageProperty/+page.svelte
-#: src/routes/agent/[name]/manageProperty/+page.svelte
-msgid "No image"
-msgstr "No image"
+#~ msgid "No image"
+#~ msgstr "No image"
 
 #: src/routes/admin/manageProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/+page.svelte
@@ -1336,6 +1398,7 @@ msgid "Create your first agent"
 msgstr "Create your first agent"
 
 #: src/routes/admin/manageAgents/+page.svelte
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/requests/+page.svelte
 msgid "Pending"
 msgstr "Pending"
@@ -1386,9 +1449,8 @@ msgstr "Failed to load requests: {0}"
 msgid "Review Requests | Blueprint Real Estate"
 msgstr "Review Requests | Blueprint Real Estate"
 
-#: src/routes/admin/requests/+page.svelte
-msgid "Approve or decline agent property submissions"
-msgstr "Approve or decline agent property submissions"
+#~ msgid "Approve or decline agent property submissions"
+#~ msgstr "Approve or decline agent property submissions"
 
 #: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/requests/+page.svelte
@@ -1399,19 +1461,14 @@ msgstr "Loading requests..."
 msgid "Retry"
 msgstr "Retry"
 
-#: src/routes/admin/requests/+page.svelte
-msgid "No pending requests at the moment."
-msgstr "No pending requests at the moment."
+#~ msgid "No pending requests at the moment."
+#~ msgstr "No pending requests at the moment."
 
-#. placeholder {0}: group.agentId
-#: src/routes/admin/requests/+page.svelte
-msgid "Agent ID: {0}"
-msgstr "Agent ID: {0}"
+#~ msgid "Agent ID: {0}"
+#~ msgstr "Agent ID: {0}"
 
-#: src/routes/admin/requests/+page.svelte
-#: src/routes/agent/[name]/requests/+page.svelte
-msgid "No description"
-msgstr "No description"
+#~ msgid "No description"
+#~ msgstr "No description"
 
 #: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/requests/+page.svelte
@@ -1423,24 +1480,14 @@ msgstr "Price:"
 msgid "Location:"
 msgstr "Location:"
 
-#: src/routes/admin/requests/+page.svelte
-#: src/routes/agent/[name]/requests/+page.svelte
-msgid "Rooms:"
-msgstr "Rooms:"
+#~ msgid "Rooms:"
+#~ msgstr "Rooms:"
 
-#. placeholder {0}: req.m2_living
-#. placeholder {0}: req.m2_living
-#: src/routes/admin/requests/+page.svelte
-#: src/routes/agent/[name]/requests/+page.svelte
-msgid "<0>Living Area:</0> {0} m²"
-msgstr "<0>Living Area:</0> {0} m²"
+#~ msgid "<0>Living Area:</0> {0} m²"
+#~ msgstr "<0>Living Area:</0> {0} m²"
 
-#. placeholder {0}: req.m2_neto
-#. placeholder {0}: req.m2_neto
-#: src/routes/admin/requests/+page.svelte
-#: src/routes/agent/[name]/requests/+page.svelte
-msgid "<0>Net Area:</0> {0} m²"
-msgstr "<0>Net Area:</0> {0} m²"
+#~ msgid "<0>Net Area:</0> {0} m²"
+#~ msgstr "<0>Net Area:</0> {0} m²"
 
 #: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/requests/+page.svelte
@@ -1457,45 +1504,32 @@ msgstr "Month Built:"
 msgid "Coordinates:"
 msgstr "Coordinates:"
 
-#: src/routes/admin/requests/+page.svelte
-msgid "Agent Phone:"
-msgstr "Agent Phone:"
+#~ msgid "Agent Phone:"
+#~ msgstr "Agent Phone:"
 
-#: src/routes/admin/requests/+page.svelte
-msgid "Agent Email:"
-msgstr "Agent Email:"
+#~ msgid "Agent Email:"
+#~ msgstr "Agent Email:"
 
-#. placeholder {0}: req.image_urls.length
-#. placeholder {0}: req.image_urls.length
-#: src/routes/admin/requests/+page.svelte
-#: src/routes/agent/[name]/requests/+page.svelte
-msgid "Images ({0}):"
-msgstr "Images ({0}):"
+#~ msgid "Images ({0}):"
+#~ msgstr "Images ({0}):"
 
-#. placeholder {0}: idx + 1
-#. placeholder {0}: idx + 1
-#: src/routes/admin/requests/+page.svelte
-#: src/routes/agent/[name]/requests/+page.svelte
-msgid "Property {0}"
-msgstr "Property {0}"
+#~ msgid "Property {0}"
+#~ msgstr "Property {0}"
 
 #: src/routes/admin/requests/+page.svelte
 #: src/routes/admin/requests/+page.svelte
 msgid "Processing..."
 msgstr "Processing..."
 
-#: src/routes/admin/requests/+page.svelte
-msgid "Approve"
-msgstr "Approve"
+#~ msgid "Approve"
+#~ msgstr "Approve"
 
-#: src/routes/admin/requests/+page.svelte
 #: src/routes/admin/requests/+page.svelte
 msgid "Decline"
 msgstr "Decline"
 
-#: src/routes/admin/requests/+page.svelte
-msgid "Decline Reason:"
-msgstr "Decline Reason:"
+#~ msgid "Decline Reason:"
+#~ msgstr "Decline Reason:"
 
 #: src/routes/admin/requests/+page.svelte
 msgid "Decline Request"
@@ -1534,6 +1568,7 @@ msgstr "Agent Dashboard"
 msgid "Welcome, {0}!"
 msgstr "Welcome, {0}!"
 
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/+page.svelte
 #: src/routes/agent/[name]/requests/+page.svelte
 msgid "Approved"
@@ -1568,73 +1603,91 @@ msgid "Price ($)"
 msgstr "Price ($)"
 
 #: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/addProperty/+page.svelte
 #: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Bedrooms"
 msgstr "Bedrooms"
 
 #: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/addProperty/+page.svelte
 #: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Bathrooms"
 msgstr "Bathrooms"
 
-#: src/routes/admin/manageProperty/[id]/+page.svelte
-#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
-msgid "Living (m²)"
-msgstr "Living (m²)"
+#~ msgid "Living (m²)"
+#~ msgstr "Living (m²)"
 
 #: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/addProperty/+page.svelte
 #: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Floors"
 msgstr "Floors"
 
+#: src/routes/admin/addProperty/+page.svelte
 #: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
 msgid "Amenities"
 msgstr "Amenities"
 
 #: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/addProperty/+page.svelte
 #: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Parking"
 msgstr "Parking"
 
 #: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/addProperty/+page.svelte
 #: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Garden"
 msgstr "Garden"
 
 #: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/addProperty/+page.svelte
 #: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Pool"
 msgstr "Pool"
 
 #: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/addProperty/+page.svelte
 #: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Balcony"
 msgstr "Balcony"
 
 #: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/addProperty/+page.svelte
 #: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Elevator"
 msgstr "Elevator"
 
 #: src/lib/components/property/PropertyFeatures.svelte
+#: src/routes/admin/addProperty/+page.svelte
 #: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 msgid "Furnished"
 msgstr "Furnished"
 
-#: src/routes/admin/manageProperty/[id]/+page.svelte
-#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
-msgid "Location on Map"
-msgstr "Location on Map"
+#~ msgid "Location on Map"
+#~ msgstr "Location on Map"
 
 #: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
@@ -1747,6 +1800,8 @@ msgid "Track the status of your property submissions"
 msgstr "Track the status of your property submissions"
 
 #. placeholder {0}: activeTab
+#. placeholder {0}: activeTab
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/requests/+page.svelte
 msgid "No {0} requests."
 msgstr "No {0} requests."
@@ -1761,9 +1816,8 @@ msgstr "• Reviewed: {0}"
 msgid "Submitted: {0} <0/>"
 msgstr "Submitted: {0} <0/>"
 
-#: src/routes/agent/[name]/requests/+page.svelte
-msgid "Reason for Decline:"
-msgstr "Reason for Decline:"
+#~ msgid "Reason for Decline:"
+#~ msgstr "Reason for Decline:"
 
 #: src/routes/contact/+page.server.js
 msgid "Please fill in all fields."
@@ -1783,16 +1837,8 @@ msgstr "Title, price, property type, and location are required"
 msgid "Price must be a positive number"
 msgstr "Price must be a positive number"
 
-#. placeholder {0}: accessToken
-#. placeholder {0}: accessToken
-#. placeholder {0}: accessToken
-#. placeholder {0}: accessToken
-#: src/routes/admin/addProperty/+page.server.js
-#: src/routes/admin/requests/+page.server.js
-#: src/routes/admin/requests/+page.server.js
-#: src/routes/agent/[name]/addProperty/+page.server.js
-msgid "Bearer {0}"
-msgstr "Bearer {0}"
+#~ msgid "Bearer {0}"
+#~ msgstr "Bearer {0}"
 
 #: src/routes/admin/requests/+page.server.js
 msgid "Request not found"
@@ -1823,7 +1869,7 @@ msgstr "English"
 
 #: src/lib/components/LanguageSelector.svelte
 msgid "Shqip"
-msgstr "Albanian"
+msgstr "Shqip"
 
 #: src/lib/components/LanguageSelector.svelte
 msgid "Change language"
@@ -1861,8 +1907,8 @@ msgstr "Heating"
 msgid "Energy Class"
 msgstr "Energy Class"
 
+#: src/routes/admin/requests/+page.svelte
 #: src/routes/agent/[name]/requests/+page.svelte
-msgid "Declined"
 msgid "Declined"
 msgstr "Declined"
 
@@ -1975,3 +2021,314 @@ msgstr "📍 Shkodër, Albania"
 
 #~ msgid "listings.pagination.next"
 #~ msgstr "Next"
+
+#~ msgid "Property Videos (Multiple)"
+#~ msgstr "Property Videos (Multiple)"
+
+#~ msgid "Remove video"
+#~ msgstr "Remove video"
+
+#~ msgid "{0} video{1} selected"
+#~ msgstr "{0} video{1} selected"
+
+#~ msgid "No videos selected"
+#~ msgstr "No videos selected"
+
+#. placeholder {0}: error.message || error.code || 'Unknown error'
+#. placeholder {0}: error.message || error.code || 'Unknown error'
+#: src/routes/admin/addProperty/+page.server.js
+#: src/routes/agent/[name]/addProperty/+page.server.js
+msgid "Database error: {0}"
+msgstr "Database error: {0}"
+
+#~ msgid "Videos ({0}):"
+#~ msgstr "Videos ({0}):"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Property Images & Videos (Multiple)"
+msgstr "Property Images & Videos (Multiple)"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Accepts images and videos"
+msgstr "Accepts images and videos"
+
+#. placeholder {0}: preview.type
+#. placeholder {0}: preview.type
+#. placeholder {0}: preview.type
+#. placeholder {0}: preview.type
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Remove {0}"
+msgstr "Remove {0}"
+
+#. placeholder {0}: mediaPreviews.length
+#. placeholder {1}: mediaPreviews.length > 1 ? 's' : ''
+#. placeholder {0}: mediaPreviews.length
+#. placeholder {1}: mediaPreviews.length > 1 ? 's' : ''
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "{0} file{1} selected"
+msgstr "{0} file{1} selected"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "No media selected"
+msgstr "No media selected"
+
+#: src/routes/admin/addProperty/+page.server.js
+#: src/routes/agent/[name]/addProperty/+page.server.js
+msgid "Unknown error"
+msgstr "Unknown error"
+
+#: src/lib/components/MediaGallery.svelte
+#: src/lib/components/MediaGallery.svelte
+msgid "Enter"
+msgstr "Enter"
+
+#: src/lib/components/MediaGallery.svelte
+#: src/lib/components/MediaGallery.svelte
+msgid "Previous media"
+msgstr "Previous media"
+
+#: src/lib/components/MediaGallery.svelte
+#: src/lib/components/MediaGallery.svelte
+msgid "Next media"
+msgstr "Next media"
+
+#: src/lib/components/MediaGallery.svelte
+msgid "View fullscreen"
+msgstr "View fullscreen"
+
+#~ msgid "Media ({0}):"
+#~ msgstr "Media ({0}):"
+
+#. placeholder {0}: insertError.message
+#: src/routes/admin/requests/+page.server.js
+msgid "Failed to create property: {0}"
+msgstr "Failed to create property: {0}"
+
+#. placeholder {0}: updateError.message
+#: src/routes/admin/requests/+page.server.js
+msgid "Failed to decline request: {0}"
+msgstr "Failed to decline request: {0}"
+
+#: src/routes/admin/manageProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/+page.svelte
+msgid "No media"
+msgstr "No media"
+
+#: src/routes/admin/addProperty/+page.svelte
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Gross Area (m²)"
+msgstr "Gross Area (m²)"
+
+#~ msgid "<0/> {0} video{1}"
+#~ msgstr "<0/> {0} video{1}"
+
+#~ msgid "<0/> {0} photo{1}"
+#~ msgstr "<0/> {0} photo{1}"
+
+#. placeholder {0}: property.media_urls.length
+#. placeholder {1}: property.media_urls.length > 1 ? 's' : ''
+#. placeholder {0}: property.media_urls.length
+#. placeholder {1}: property.media_urls.length > 1 ? 's' : ''
+#: src/routes/admin/manageProperty/+page.svelte
+#: src/routes/agent/[name]/manageProperty/+page.svelte
+msgid "<0/> {0} item{1}"
+msgstr "<0/> {0} item{1}"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Click on the map to update the property location"
+msgstr "Click on the map to update the property location"
+
+#~ msgid "Add Property Images & Videos (Multiple)"
+#~ msgstr "Add Property Images & Videos (Multiple)"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Upload new images or videos to add to this property"
+msgstr "Upload new images or videos to add to this property"
+
+#. placeholder {0}: mediaPreviews.length
+#. placeholder {1}: mediaPreviews.length > 1 ? 's' : ''
+#. placeholder {0}: mediaPreviews.length
+#. placeholder {1}: mediaPreviews.length > 1 ? 's' : ''
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "{0} new file{1} selected"
+msgstr "{0} new file{1} selected"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Property Media"
+msgstr "Property Media"
+
+#. placeholder {0}: existingMedia.length
+#. placeholder {0}: existingMedia.length
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Current Media ({0})"
+msgstr "Current Media ({0})"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Property media"
+msgstr "Property media"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Delete media"
+msgstr "Delete media"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "No existing media"
+msgstr "No existing media"
+
+#: src/routes/admin/manageProperty/[id]/+page.svelte
+#: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+msgid "Add New Images & Videos"
+msgstr "Add New Images & Videos"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Price & Location"
+msgstr "Price & Location"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Listing Type:"
+msgstr "Listing Type:"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Property Type:"
+msgstr "Property Type:"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Rooms & Area"
+msgstr "Rooms & Area"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Total Rooms:"
+msgstr "Total Rooms:"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Bedrooms:"
+msgstr "Bedrooms:"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Bathrooms:"
+msgstr "Bathrooms:"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Floors:"
+msgstr "Floors:"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Measurements"
+msgstr "Measurements"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Living Area:"
+msgstr "Living Area:"
+
+#. placeholder {0}: req.m2_living
+#. placeholder {0}: req.m2_neto
+#. placeholder {0}: req.m2_bruto
+#. placeholder {0}: req.m2_living
+#. placeholder {0}: req.m2_neto
+#. placeholder {0}: req.m2_bruto
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "{0} m²"
+msgstr "{0} m²"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Net Area:"
+msgstr "Net Area:"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Gross Area:"
+msgstr "Gross Area:"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Building Information"
+msgstr "Building Information"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "🚗 Parking"
+msgstr "🚗 Parking"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "🌳 Garden"
+msgstr "🌳 Garden"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "🏊 Pool"
+msgstr "🏊 Pool"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "🏡 Balcony"
+msgstr "🏡 Balcony"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "🛗 Elevator"
+msgstr "🛗 Elevator"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "🛋️ Furnished"
+msgstr "🛋️ Furnished"
+
+#. placeholder {0}: req.media_urls.length
+#. placeholder {0}: req.media_urls.length
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Media ({0})"
+msgstr "Media ({0})"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/requests/+page.svelte
+msgid "Decline Reason"
+msgstr "Decline Reason"
+
+#: src/routes/admin/requests/+page.svelte
+msgid "Manage agent property submissions"
+msgstr "Manage agent property submissions"
+
+#: src/routes/admin/requests/+page.svelte
+msgid "✕ Decline"
+msgstr "✕ Decline"
+
+#: src/routes/admin/requests/+page.svelte
+msgid "Agent Contact"
+msgstr "Agent Contact"

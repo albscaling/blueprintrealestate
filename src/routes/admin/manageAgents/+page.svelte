@@ -36,8 +36,8 @@
 		// Load stats for each agent
 		const agentsWithStats = await Promise.all(
 			agents.map(async (agent) => {
-				const stats = await getAgentStats(agent.id);
-				return { ...agent, stats: stats || { propertyCount: 0, pendingCount: 0 } };
+				const { data: stats } = await getAgentStats(agent.id);
+				return { ...agent, stats: stats || { propertyCount: 0, pendingCount: 0, approvedCount: 0 } };
 			})
 		);
 		agents = agentsWithStats;

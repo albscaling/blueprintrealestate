@@ -16,7 +16,7 @@
 	let user = $state(null);
 	let accessToken = $state('');
 	let selectedFiles = $state([]);
-	let imagePreviews = $state([]);
+	let mediaPreviews = $state([]);
 	let uploading = $state(false);
 	let propertyTypes = $state([]);
 	let selectedLocation = $state(null);
@@ -26,25 +26,35 @@
 		const files = Array.from(event.target.files || []);
 		selectedFiles = files;
 		
-		// Generate previews
-		imagePreviews = [];
+		// Generate previews for both images and videos
+		mediaPreviews = [];
 		files.forEach((file) => {
-			const reader = new FileReader();
-			reader.onload = (e) => {
-				imagePreviews = [...imagePreviews, { url: e.target.result, name: file.name }];
-			};
-			reader.readAsDataURL(file);
+			const isVideo = file.type.startsWith('video/');
+			if (isVideo) {
+				const url = URL.createObjectURL(file);
+				mediaPreviews = [...mediaPreviews, { url, name: file.name, type: 'video' }];
+			} else {
+				const reader = new FileReader();
+				reader.onload = (e) => {
+					mediaPreviews = [...mediaPreviews, { url: e.target.result, name: file.name, type: 'image' }];
+				};
+				reader.readAsDataURL(file);
+			}
 		});
 	}
 
 	function removePreview(index) {
-		imagePreviews = imagePreviews.filter((_, i) => i !== index);
+		// Revoke object URL if it's a video
+		if (mediaPreviews[index]?.type === 'video') {
+			URL.revokeObjectURL(mediaPreviews[index].url);
+		}
+		mediaPreviews = mediaPreviews.filter((_, i) => i !== index);
 		selectedFiles = selectedFiles.filter((_, i) => i !== index);
 		
-		// Update the file input (though it won't visually reflect, the form data will be correct)
+		// Update the file input
 		const dt = new DataTransfer();
 		selectedFiles.forEach(file => dt.items.add(file));
-		const fileInput = document.getElementById('images');
+		const fileInput = document.getElementById('media');
 		if (fileInput) fileInput.files = dt.files;
 	}
 
@@ -112,7 +122,10 @@
 		enctype="multipart/form-data"
 		use:enhance={() => {
 			uploading = true;
-			return async ({ update }) => {
+			return async ({ result, update }) => {
+				if (result.type === 'failure') {
+					console.error('Form submission error:', result.data);
+				}
 				await update();
 				uploading = false;
 			};
@@ -217,7 +230,43 @@
 				</div>
 			</div>
 
-			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+			<div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+				<div>
+					<label class="block text-sm font-medium text-slate-700" for="bedrooms">Bedrooms</label>
+					<input
+						id="bedrooms"
+						name="bedrooms"
+						type="number"
+						min="0"
+						placeholder="2"
+						class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
+					/>
+				</div>
+				<div>
+					<label class="block text-sm font-medium text-slate-700" for="bathrooms">Bathrooms</label>
+					<input
+						id="bathrooms"
+						name="bathrooms"
+						type="number"
+						min="0"
+						placeholder="1"
+						class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
+					/>
+				</div>
+				<div>
+					<label class="block text-sm font-medium text-slate-700" for="floors">Floors</label>
+					<input
+						id="floors"
+						name="floors"
+						type="number"
+						min="0"
+						placeholder="2"
+						class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
+					/>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
 				<div>
 					<label class="block text-sm font-medium text-slate-700" for="m2_living">Living Area (m²)</label>
 					<input
@@ -239,6 +288,18 @@
 						min="0"
 						step="0.01"
 						placeholder="100.00"
+						class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
+					/>
+				</div>
+				<div>
+					<label class="block text-sm font-medium text-slate-700" for="m2_bruto">Gross Area (m²)</label>
+					<input
+						id="m2_bruto"
+						name="m2_bruto"
+						type="number"
+						min="0"
+						step="0.01"
+						placeholder="140.00"
 						class="mt-1 w-full rounded-md border-slate-300 focus:border-blue-600 focus:ring-blue-600"
 					/>
 				</div>
@@ -282,6 +343,37 @@
 			</div>
 		</div>
 
+		<!-- Amenities -->
+		<div class="space-y-4">
+			<h2 class="text-lg font-semibold text-slate-900">Amenities</h2>
+			<div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+				<label class="flex items-center gap-2">
+					<input type="checkbox" name="parking" value="true" class="rounded border-slate-300" />
+					<span class="text-sm text-slate-700">Parking</span>
+				</label>
+				<label class="flex items-center gap-2">
+					<input type="checkbox" name="garden" value="true" class="rounded border-slate-300" />
+					<span class="text-sm text-slate-700">Garden</span>
+				</label>
+				<label class="flex items-center gap-2">
+					<input type="checkbox" name="pool" value="true" class="rounded border-slate-300" />
+					<span class="text-sm text-slate-700">Pool</span>
+				</label>
+				<label class="flex items-center gap-2">
+					<input type="checkbox" name="balcony" value="true" class="rounded border-slate-300" />
+					<span class="text-sm text-slate-700">Balcony</span>
+				</label>
+				<label class="flex items-center gap-2">
+					<input type="checkbox" name="elevator" value="true" class="rounded border-slate-300" />
+					<span class="text-sm text-slate-700">Elevator</span>
+				</label>
+				<label class="flex items-center gap-2">
+					<input type="checkbox" name="furnished" value="true" class="rounded border-slate-300" />
+					<span class="text-sm text-slate-700">Furnished</span>
+				</label>
+			</div>
+		</div>
+
 		<!-- Location -->
 		<div class="space-y-4">
 			<h2 class="text-lg font-semibold text-slate-900">Location</h2>
@@ -319,35 +411,47 @@
 			</div>
 		</div>
 
-		<!-- Property Images -->
+		<!-- Property Media (Images & Videos) -->
 		<div>
-			<label class="block text-sm font-medium text-slate-700 mb-2" for="images">
-				Property Images (Multiple)
+			<label class="block text-sm font-medium text-slate-700 mb-2" for="media">
+				Property Images & Videos (Multiple)
 			</label>
 			<input
-				id="images"
-				name="images"
+				id="media"
+				name="media"
 				type="file"
-				accept="image/*"
+				accept="image/*,video/*"
 				multiple
 				onchange={handleFileSelect}
 				class="mt-1 w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
 			/>
+			<p class="mt-1 text-xs text-slate-500">Accepts images and videos</p>
 			
-			{#if imagePreviews.length > 0}
+			{#if mediaPreviews.length > 0}
 				<div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-4">
-					{#each imagePreviews as preview, index}
+					{#each mediaPreviews as preview, index}
 						<div class="relative group">
-							<img
-								src={preview.url}
-								alt={preview.name}
-								class="w-full h-32 object-cover rounded-lg border-2 border-slate-200"
-							/>
+							{#if preview.type === 'video'}
+								<video
+									src={preview.url}
+									controls
+									class="w-full h-32 object-cover rounded-lg border-2 border-slate-200"
+									preload="metadata"
+								>
+									<track kind="captions" />
+								</video>
+							{:else}
+								<img
+									src={preview.url}
+									alt={preview.name}
+									class="w-full h-32 object-cover rounded-lg border-2 border-slate-200"
+								/>
+							{/if}
 							<button
 								type="button"
 								onclick={() => removePreview(index)}
 								class="absolute top-2 right-2 bg-red-600 text-white rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-700"
-								title="Remove image"
+								title="Remove {preview.type}"
 							>
 								<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -358,10 +462,10 @@
 					{/each}
 				</div>
 				<p class="mt-2 text-sm text-slate-600">
-					{imagePreviews.length} image{imagePreviews.length > 1 ? 's' : ''} selected
+					{mediaPreviews.length} file{mediaPreviews.length > 1 ? 's' : ''} selected
 				</p>
 			{:else}
-				<p class="mt-2 text-sm text-slate-500">No images selected</p>
+				<p class="mt-2 text-sm text-slate-500">No media selected</p>
 			{/if}
 		</div>
 

@@ -7,6 +7,7 @@
 	import SearchBar from '$lib/components/SearchBar.svelte';
 	import PropertyCard from '$lib/components/PropertyCard.svelte';
 	import { searchProperties, getPropertyTypes, SORT_OPTIONS } from '$lib/services/search';
+	import { locale } from '$lib/stores/locale';
 
 	let properties = $state([]);
 	let propertyTypes = $state([]);
@@ -14,6 +15,11 @@
 	let totalCount = $state(0);
 	let currentPage = $state(1);
 	const propertiesPerPage = 12;
+	
+	let currentLocale = $state('sq');
+	locale.subscribe(value => {
+		currentLocale = value;
+	});
 
 	// Filter state from URL
 	let query = $state('');
@@ -281,7 +287,7 @@
 						class="rounded-md border-slate-300 text-sm focus:border-slate-600 focus:ring-slate-600"
 					>
 						{#each SORT_OPTIONS as option}
-								<option value={option.value}>{option.label}</option>
+								<option value={option.value}>{currentLocale === 'sq' ? option.labelSq : option.label}</option>
 							{/each}
 						</select>
 					</div>

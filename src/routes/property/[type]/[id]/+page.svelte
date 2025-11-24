@@ -1,6 +1,6 @@
 <script>
 	import { page } from '$app/stores';
-	import PhotoGallery from '$lib/components/PhotoGallery.svelte';
+	import MediaGallery from '$lib/components/MediaGallery.svelte';
 	import Map from '$lib/components/Map.svelte';
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Footer from '$lib/components/Footer.svelte';
@@ -62,14 +62,23 @@
 		<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 			<!-- Left Column - Property Details -->
 			<div class="lg:col-span-2 space-y-8">
-				<!-- Photo Gallery -->
-				{#if property.image_urls && property.image_urls.length > 0}
-					<div class="bg-white rounded-xl shadow-sm overflow-hidden">
-						<PhotoGallery images={property.image_urls} />
-					</div>
-				{/if}
-
-				<!-- Key Features & Additional Details -->
+			<!-- Media Gallery (Photos & Videos) -->
+			{#if property.media_urls && property.media_urls.length > 0}
+				<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+					<MediaGallery 
+						media={property.media_urls}
+						title={property.title}
+					/>
+				</div>
+			{:else if property.image_urls && property.image_urls.length > 0}
+				<!-- Fallback for old data -->
+				<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+					<MediaGallery 
+						media={property.image_urls}
+						title={property.title}
+					/>
+				</div>
+			{/if}				<!-- Key Features & Additional Details -->
 				<PropertyFeatures {property} />
 
 			<!-- Description -->

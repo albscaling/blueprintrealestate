@@ -14,8 +14,8 @@
 	async function loadStats() {
 		// Load stats for each agent
 		for (const agent of agents) {
-			const stats = await getAgentStats(agent.id);
-			agentStats[agent.id] = stats;
+			const { data: stats } = await getAgentStats(agent.id);
+			agentStats[agent.id] = stats || { propertyCount: 0, pendingCount: 0, approvedCount: 0 };
 		}
 		loading = false;
 	}

@@ -100,18 +100,49 @@
 	{:else}
 		<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 			{#each properties as property (property.id)}
+				{@const firstMedia = property.media_urls?.[0]}
+				{@const isVideo = firstMedia && (firstMedia.includes('/videos/') || /\.(mp4|webm|ogg)$/i.test(firstMedia))}
 				<div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-					{#if property.image_urls && property.image_urls.length > 0}
-						<img
-							src={property.image_urls[0]}
-							alt={property.title}
-							class="h-48 w-full rounded-lg object-cover"
-						/>
+					<!-- Media Gallery -->
+					{#if property.media_urls && property.media_urls.length > 0}
+						<div class="space-y-2">
+							
+							<!-- Show first media (video or image) -->
+							{#if isVideo}
+								<video
+									src={firstMedia}
+									controls
+									class="h-48 w-full rounded-lg object-cover"
+									preload="metadata"
+								>
+									<track kind="captions" />
+								</video>
+							{:else}
+								<img
+									src={firstMedia}
+									alt={property.title}
+									class="h-48 w-full rounded-lg object-cover"
+								/>
+							{/if}
+							
+							<!-- Media count badge -->
+							{#if property.media_urls.length > 1}
+								<div class="flex gap-2 text-xs text-slate-600">
+									<span class="flex items-center gap-1">
+										<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+											<path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
+										</svg>
+										{property.media_urls.length} item{property.media_urls.length > 1 ? 's' : ''}
+									</span>
+								</div>
+							{/if}
+						</div>
 					{:else}
 						<div class="h-48 w-full rounded-lg bg-slate-200 flex items-center justify-center">
-							<span class="text-slate-400">No image</span>
+							<span class="text-slate-400">No media</span>
 						</div>
 					{/if}
+					
 					<div class="mt-4">
 						<h3 class="font-semibold text-slate-900">{property.title}</h3>
 						<p class="mt-1 text-sm text-slate-600">{property.location || 'N/A'}</p>

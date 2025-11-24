@@ -13,7 +13,7 @@
 
 	let user = $state(null);
 	let agentName = $state('');
-	let stats = $state({ propertyCount: 0, pendingCount: 0 });
+	let stats = $state({ propertyCount: 0, pendingCount: 0, approvedCount: 0 });
 	let loading = $state(true);
 	
 	// Server-provided data
@@ -138,7 +138,7 @@
 					<div class="flex items-center justify-between">
 						<div>
 							<p class="text-sm font-medium text-slate-500">Approved</p>
-							<p class="mt-2 text-3xl font-bold text-slate-800">{stats.propertyCount}</p>
+							<p class="mt-2 text-3xl font-bold text-slate-800">{stats.approvedCount}</p>
 						</div>
 						<div class="rounded-full bg-emerald-100 p-3">
 							<svg class="h-6 w-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">

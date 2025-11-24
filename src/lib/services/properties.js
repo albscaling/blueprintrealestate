@@ -85,7 +85,7 @@ export async function approveRequest(requestId) {
 		price: request.price,
 		location: request.location,
 		image_url: request.image_url,
-		image_urls: request.image_urls,
+		media_urls: request.media_urls || request.image_urls,
 		property_type_id: request.property_type_id,
 		rooms: request.rooms,
 		m2_living: request.m2_living,

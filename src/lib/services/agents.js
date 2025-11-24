@@ -122,7 +122,7 @@ export async function updateAgentProfile(agentId, profileData) {
  * Get agent statistics (property count, etc.)
  */
 export async function getAgentStats(agentId) {
-	// Get property count
+	// Get approved property count (where agent is the creator)
 	const { count: propertyCount } = await supabase
 		.from('properties')
 		.select('*', { count: 'exact', head: true })
@@ -135,11 +135,18 @@ export async function getAgentStats(agentId) {
 		.eq('agent_id', agentId)
 		.eq('status', 'pending');
 
+	// Get approved requests count (these are in property_requests but approved)
+	const { count: approvedCount } = await supabase
+		.from('property_requests')
+		.select('*', { count: 'exact', head: true })
+		.eq('agent_id', agentId)
+		.eq('status', 'approved');
+
 	return {
 		data: {
 			propertyCount: propertyCount || 0,
-			pendingCount: pendingCount || 0
-		},
-		error: null
+			pendingCount: pendingCount || 0,
+			approvedCount: approvedCount || 0
+		}
 	};
 }

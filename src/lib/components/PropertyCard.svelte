@@ -6,11 +6,16 @@
 
 	let { property, showAgent = false } = $props();
 
-	const images = property.image_urls?.length > 0 
-		? property.image_urls 
+	const mediaItems = property.media_urls?.length > 0 
+		? property.media_urls.map(url => {
+				const isVideo = url.includes('/videos/') || /\.(mp4|webm|ogg|mov|avi|mkv)(\?|$)/i.test(url);
+				return { type: isVideo ? 'video' : 'image', url };
+		  })
 		: property.image_url 
-		? [property.image_url] 
-		: ['/placeholder.jpg'];
+		? [{ type: 'image', url: property.image_url }] 
+		: [{ type: 'image', url: '/placeholder.jpg' }];
+	
+	const images = mediaItems; // Keep backward compatibility
 	
 	const propertyType = property.property_type?.name || 'Property';
 	const listingLabel = property.listing_type === 'rent' ? 'For Rent' : 'For Sale';
@@ -60,11 +65,30 @@
 				/>
 			</div>
 		{:else}
-			<img
-				src={images[currentImageIndex]}
-				alt={property.title}
-				class="h-full w-full object-cover transition group-hover:scale-105"
-			/>
+			{#if mediaItems[currentImageIndex].type === 'video'}
+				<video
+					src={mediaItems[currentImageIndex].url}
+					class="h-full w-full object-cover"
+					preload="metadata"
+					muted
+					loop
+					onmouseenter={(e) => e.target.play()}
+					onmouseleave={(e) => e.target.pause()}
+				>
+					<track kind="captions" />
+				</video>
+				<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+					<svg class="h-12 w-12 text-white/80" fill="currentColor" viewBox="0 0 20 20">
+						<path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+					</svg>
+				</div>
+			{:else}
+				<img
+					src={mediaItems[currentImageIndex].url}
+					alt={property.title}
+					class="h-full w-full object-cover transition group-hover:scale-105"
+				/>
+			{/if}
 			
 			<!-- Photo Navigation Arrows (only if multiple images) -->
 			{#if images.length > 1}
