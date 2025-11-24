@@ -11,7 +11,7 @@ export async function load({ request }) {
 		}
 
 		// Parse the session - we'll get user from client-side instead
-		// For now, return empty since we'll load admin's properties client-side
+		// For now, return empty since we'll load admin's properties client-side 
 		return {
 			properties: []
 		};
