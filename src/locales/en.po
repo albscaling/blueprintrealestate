@@ -2332,3 +2332,7 @@ msgstr "✕ Decline"
 #: src/routes/admin/requests/+page.svelte
 msgid "Agent Contact"
 msgstr "Agent Contact"
+
+#: src/lib/components/Footer.svelte
+msgid "Powered by <0>AlbScaling</0>"
+msgstr "Powered by <0>AlbScaling</0>"

@@ -82,6 +82,7 @@
 		<!-- Bottom Bar -->
 		<div class="mt-8 border-t border-slate-200 pt-8 text-center text-sm text-slate-600">
 			<p>&copy; {currentYear} Blueprint Real Estate. All rights reserved.</p>
+			<p class="mt-2">Powered by <a href="https://albscaling.vercel.app" class="text-blue-600 hover:underline">AlbScaling</a></p>
 		</div>
 	</div>
 </footer>

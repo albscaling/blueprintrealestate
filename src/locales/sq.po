@@ -2331,3 +2331,7 @@ msgstr "✕ Refuzo"
 #: src/routes/admin/requests/+page.svelte
 msgid "Agent Contact"
 msgstr "Kontakti i Agjentit"
+
+#: src/lib/components/Footer.svelte
+msgid "Powered by <0>AlbScaling</0>"
+msgstr ""
