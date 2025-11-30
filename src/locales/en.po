@@ -2069,7 +2069,10 @@ msgstr "Remove {0}"
 #. placeholder {1}: mediaPreviews.length > 1 ? 's' : ''
 #. placeholder {0}: mediaPreviews.length
 #. placeholder {1}: mediaPreviews.length > 1 ? 's' : ''
+#. placeholder {0}: documentPreviews.length
+#. placeholder {1}: documentPreviews.length > 1 ? 's' : ''
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
 msgid "{0} file{1} selected"
 msgstr "{0} file{1} selected"
@@ -2336,3 +2339,93 @@ msgstr "Agent Contact"
 #: src/lib/components/Footer.svelte
 msgid "Powered by <0>AlbScaling</0>"
 msgstr "Powered by <0>AlbScaling</0>"
+
+#~ msgid "Property Documents (PDF, Multiple)"
+#~ msgstr "Property Documents (PDF, Multiple)"
+
+#~ msgid "Upload PDF documents proving ownership, etc. (Visible only to admin)"
+#~ msgstr "Upload PDF documents proving ownership, etc. (Visible only to admin)"
+
+#~ msgid "Preview PDF"
+#~ msgstr "Preview PDF"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Preview"
+msgstr "Preview"
+
+#~ msgid "Download PDF"
+#~ msgstr "Download PDF"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Download"
+msgstr "Download"
+
+#~ msgid "Remove PDF"
+#~ msgstr "Remove PDF"
+
+#~ msgid "{0} PDF{1} selected"
+#~ msgstr "{0} PDF{1} selected"
+
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "No documents selected"
+msgstr "No documents selected"
+
+#. placeholder {0}: req.document_urls.length
+#: src/routes/admin/requests/+page.svelte
+msgid "Documents ({0})"
+msgstr "Documents ({0})"
+
+#~ msgid "PDF Document {0}"
+#~ msgstr "PDF Document {0}"
+
+#~ msgid "Open PDF"
+#~ msgstr "Open PDF"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Open"
+msgstr "Open"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "PDF Preview"
+msgstr "PDF Preview"
+
+#. placeholder {0}: i+1
+#: src/routes/admin/requests/+page.svelte
+msgid "Document {0}"
+msgstr "Document {0}"
+
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Property Documents (PDF, DOCX, etc. Multiple)"
+msgstr "Property Documents (PDF, DOCX, etc. Multiple)"
+
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Upload documents (PDF, DOCX, etc.) proving ownership, etc. (Visible only to admin)"
+msgstr "Upload documents (PDF, DOCX, etc.) proving ownership, etc. (Visible only to admin)"
+
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Remove document"
+msgstr "Remove document"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "DOCX/DOC file preview not supported. Use Preview/Open to view."
+msgstr "DOCX/DOC file preview not supported. Use Preview/Open to view."
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "File preview not supported."
+msgstr "File preview not supported."

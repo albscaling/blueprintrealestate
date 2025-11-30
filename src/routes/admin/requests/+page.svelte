@@ -435,6 +435,70 @@
 								</div>
 							{/if}
 
+							<!-- Property Documents (admin only) -->
+							{#if req.document_urls && req.document_urls.length > 0}
+								<div class="mb-6">
+									<h4 class="text-sm font-semibold text-slate-700 mb-3">
+										Documents ({req.document_urls.length})
+									</h4>
+									<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+										{#each req.document_urls as docUrl, i}
+											<div class="border rounded-lg p-4 bg-slate-50 flex flex-col items-start">
+												<div class="flex items-center gap-2 mb-2">
+													<svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+														<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+													</svg>
+													<span class="font-medium text-slate-800 truncate">Document {i+1}</span>
+												</div>
+												<div class="flex gap-3 mb-2">
+													{#if docUrl.endsWith('.pdf')}
+														<a href={docUrl} target="_blank" rel="noopener noreferrer" class="text-blue-600 underline text-xs" title="Preview">Preview</a>
+													{:else if docUrl.endsWith('.docx') || docUrl.endsWith('.doc')}
+														<a href={docUrl} target="_blank" rel="noopener noreferrer" class="text-blue-600 underline text-xs" title="Preview">Preview</a>
+													{:else}
+														<a href={docUrl} target="_blank" rel="noopener noreferrer" class="text-blue-600 underline text-xs" title="Open">Open</a>
+													{/if}
+													<button type="button" class="text-green-600 underline text-xs" title="Download" onclick={async () => {
+														try {
+															const response = await fetch(docUrl);
+															const blob = await response.blob();
+															const url = window.URL.createObjectURL(blob);
+															const a = document.createElement('a');
+															a.style.display = 'none';
+															a.href = url;
+															a.download = `document_${i+1}`;
+															document.body.appendChild(a);
+															a.click();
+															window.URL.revokeObjectURL(url);
+															document.body.removeChild(a);
+														} catch (e) {
+															alert('Failed to download file.');
+														}
+													}}>Download</button>
+												</div>
+												{#if docUrl.endsWith('.pdf')}
+													<iframe src={docUrl} class="w-full h-40 border rounded bg-white mt-2" style="min-width:200px;" title="PDF Preview"></iframe>
+												{:else if docUrl.endsWith('.docx') || docUrl.endsWith('.doc')}
+													<div class="flex items-center gap-2 mt-2 text-xs text-slate-600">
+														<svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+															<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+														</svg>
+														<span>DOCX/DOC file preview not supported. Use Preview/Open to view.</span>
+													</div>
+												{:else}
+													<div class="flex items-center gap-2 mt-2 text-xs text-slate-600">
+														<svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+															<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+														</svg>
+														<span>File preview not supported.</span>
+													</div>
+												{/if}
+											</div>
+										{/each}
+									</div>
+								</div>
+							{/if}
+
 							<!-- Decline Reason (if declined) -->
 							{#if req.status === 'declined' && req.admin_comment}
 								<div class="rounded-lg bg-red-50 border border-red-200 p-4">
