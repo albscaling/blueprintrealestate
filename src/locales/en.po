@@ -792,7 +792,7 @@ msgid "No agents available at the moment."
 msgstr "No agents available at the moment."
 
 #: src/routes/admin/manageAgents/+page.svelte
-#: src/routes/agents/+page.svelte
+#: src/routes/admin/manageAgents/+page.svelte
 msgid "View Properties"
 msgstr "View Properties"
 
@@ -1383,8 +1383,7 @@ msgstr "Edit"
 
 #: src/routes/admin/manageAgents/+page.svelte
 #: src/routes/admin/manageAgents/+page.svelte
-#: src/routes/admin/manageProperty/+page.svelte
-#: src/routes/agent/[name]/manageProperty/+page.svelte
+#: src/routes/admin/manageAgents/+page.svelte
 msgid "Delete"
 msgstr "Delete"
 
@@ -2521,10 +2520,6 @@ msgstr "Close filters"
 #: src/routes/listings/+page.svelte
 msgid "Clear All"
 msgstr "Clear All"
-
-#: src/routes/admin/manageAgents/+page.svelte
-msgid "medium\"> <0>View PropertiesDelete</0>"
-msgstr "medium\"> <0>View PropertiesDelete</0>"
 
 #: src/routes/admin/manageAgents/+page.svelte
 msgid "<0/> Properties"

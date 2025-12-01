@@ -971,16 +971,15 @@ msgid "No city"
 msgstr "Asnjë qytet"
 
 #: src/routes/admin/manageAgents/+page.svelte
-#: src/routes/agents/+page.svelte
+#: src/routes/admin/manageAgents/+page.svelte
 msgid "View Properties"
-msgstr "View Properties"
+msgstr "Shiko Pronat"
 
 #: src/routes/admin/manageAgents/+page.svelte
 #: src/routes/admin/manageAgents/+page.svelte
-#: src/routes/admin/manageProperty/+page.svelte
-#: src/routes/agent/[name]/manageProperty/+page.svelte
+#: src/routes/admin/manageAgents/+page.svelte
 msgid "Delete"
-msgstr "Fshije"
+msgstr "Fshij"
 
 #: src/routes/admin/manageAgents/+page.svelte
 msgid "Delete Agent?"
@@ -2520,10 +2519,6 @@ msgstr "Hiq filtrat"
 #: src/routes/listings/+page.svelte
 msgid "Clear All"
 msgstr "Fshij të gjitha"
-
-#: src/routes/admin/manageAgents/+page.svelte
-msgid "medium\"> <0>View PropertiesDelete</0>"
-msgstr ""
 
 #: src/routes/admin/manageAgents/+page.svelte
 msgid "<0/> Properties"

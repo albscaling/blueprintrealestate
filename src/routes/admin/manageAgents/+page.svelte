@@ -210,7 +210,7 @@
 										{agent.stats?.pendingCount || 0}
 									</span>
 								</td>
-								<td class="whitespace-nowrap px-3 sm:px-6 py-4 text-right text-sm font-medium">medium">
+								<td class="whitespace-nowrap px-3 sm:px-6 py-4 text-right text-sm font-medium">
 									<div class="flex flex-col sm:flex-row sm:justify-end gap-2">
 									<a
 										href={resolve(`/listings/agent/${agent.id}`)}
