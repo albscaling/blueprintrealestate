@@ -291,6 +291,7 @@ msgstr "About Us"
 #: src/lib/components/Footer.svelte
 #: src/lib/components/Header.svelte
 #: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
 #: src/routes/admin/manageAgents/+page.svelte
 msgid "Contact"
 msgstr "Contact"
@@ -338,7 +339,6 @@ msgstr "Agent"
 msgid "Home Page"
 msgstr "Home Page"
 
-#: src/lib/components/Navigation.svelte
 #: src/lib/components/Navigation.svelte
 #: src/lib/components/Navigation.svelte
 #: src/lib/components/Navigation.svelte
@@ -409,7 +409,6 @@ msgstr "Toggle mobile menu"
 msgid "Agents"
 msgstr "Agents"
 
-#: src/lib/components/Navigation.svelte
 #: src/routes/login/+page.svelte
 #: src/routes/login/+page.svelte
 msgid "Login"
@@ -484,6 +483,7 @@ msgstr "Property"
 #: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "For Rent"
 msgstr "For Rent"
 
@@ -494,6 +494,7 @@ msgstr "For Rent"
 #: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "For Sale"
 msgstr "For Sale"
@@ -538,6 +539,7 @@ msgstr "by {0}"
 
 #: src/lib/components/SearchBar.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Search Location"
 msgstr "Search Location"
 
@@ -553,10 +555,12 @@ msgstr "Search"
 #: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Listing Type"
 msgstr "Listing Type"
 
 #: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "Sale or Rent"
 msgstr "Sale or Rent"
@@ -565,10 +569,12 @@ msgstr "Sale or Rent"
 #: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Property Type"
 msgstr "Property Type"
 
 #: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "All Types"
 msgstr "All Types"
@@ -584,10 +590,12 @@ msgstr "Rooms"
 
 #: src/lib/components/SearchBar.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Any"
 msgstr "Any"
 
 #: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "Price Range (€)"
 msgstr "Price Range (€)"
@@ -837,6 +845,8 @@ msgid "{0} {1} found"
 msgstr "{0} {1} found"
 
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Filters"
 msgstr "Filters"
 
@@ -845,21 +855,26 @@ msgid "Clear all"
 msgstr "Clear all"
 
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "City, street..."
 msgstr "City, street..."
 
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "Minimum Rooms"
 msgstr "Minimum Rooms"
 
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Minimum price"
 msgstr "Minimum price"
 
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Maximum price"
 msgstr "Maximum price"
 
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "Apply Filters"
 msgstr "Apply Filters"
@@ -987,10 +1002,8 @@ msgstr "Tell potential clients about yourself and your experience..."
 msgid "City"
 msgstr "City"
 
-#: src/lib/components/SearchBar.svelte
 #: src/lib/components/agent/AgentProfileForm.svelte
 #: src/routes/agent/[name]/profile/+page.svelte
-#: src/routes/listings/+page.svelte
 msgid "Tirana"
 msgstr "Tirana"
 
@@ -1410,9 +1423,11 @@ msgid "Actions"
 msgstr "Actions"
 
 #: src/routes/admin/manageAgents/+page.svelte
+#: src/routes/admin/manageAgents/+page.svelte
 msgid "Unknown"
 msgstr "Unknown"
 
+#: src/routes/admin/manageAgents/+page.svelte
 #: src/routes/admin/manageAgents/+page.svelte
 msgid "No email"
 msgstr "No email"
@@ -2432,105 +2447,89 @@ msgstr "DOCX/DOC file preview not supported. Use Preview/Open to view."
 msgid "File preview not supported."
 msgstr "File preview not supported."
 
-#: src/lib/components/SearchBar.svelte
+#~ msgid "Shkodër"
+#~ msgstr "Shkodër"
+
+#~ msgid "Gjuhadol"
+#~ msgstr "Gjuhadol"
+
+#~ msgid "Parrucë"
+#~ msgstr "Parrucë"
+
+#~ msgid "Rus"
+#~ msgstr "Rus"
+
+#~ msgid "Dobraç"
+#~ msgstr "Dobraç"
+
+#~ msgid "Kiras"
+#~ msgstr "Kiras"
+
+#~ msgid "Velipojë"
+#~ msgstr "Velipojë"
+
+#~ msgid "Velipojë Beach"
+#~ msgstr "Velipojë Beach"
+
+#~ msgid "Blloku"
+#~ msgstr "Blloku"
+
+#~ msgid "Tirana e Re"
+#~ msgstr "Tirana e Re"
+
+#~ msgid "Don Bosko"
+#~ msgstr "Don Bosko"
+
+#~ msgid "Ali Demi"
+#~ msgstr "Ali Demi"
+
+#~ msgid "Kombinat"
+#~ msgstr "Kombinat"
+
+#~ msgid "Laprakë"
+#~ msgstr "Laprakë"
+
+#~ msgid "Selitë"
+#~ msgstr "Selitë"
+
+#~ msgid "Shëngjin"
+#~ msgstr "Shëngjin"
+
+#~ msgid "Rana e Hedhun"
+#~ msgstr "Rana e Hedhun"
+
+#~ msgid "Shëngjin Beach"
+#~ msgstr "Shëngjin Beach"
+
+#~ msgid "City & Neighborhood"
+#~ msgstr "City & Neighborhood"
+
+#~ msgid "Select location..."
+#~ msgstr "Select location..."
+
+#~ msgid "Done"
+#~ msgstr "Done"
+
 #: src/routes/listings/+page.svelte
-msgid "Shkodër"
-msgstr "Shkodër"
+msgid "Active"
+msgstr "Active"
 
-#: src/lib/components/SearchBar.svelte
 #: src/routes/listings/+page.svelte
-msgid "Gjuhadol"
-msgstr "Gjuhadol"
+msgid "Close filters"
+msgstr "Close filters"
 
-#: src/lib/components/SearchBar.svelte
 #: src/routes/listings/+page.svelte
-msgid "Parrucë"
-msgstr "Parrucë"
+msgid "Clear All"
+msgstr "Clear All"
 
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "Rus"
-msgstr "Rus"
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "medium\"> <0>View PropertiesDelete</0>"
+msgstr "medium\"> <0>View PropertiesDelete</0>"
 
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "Dobraç"
-msgstr "Dobraç"
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "<0/> Properties"
+msgstr "<0/> Properties"
 
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "Kiras"
-msgstr "Kiras"
-
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "Velipojë"
-msgstr "Velipojë"
-
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "Velipojë Beach"
-msgstr "Velipojë Beach"
-
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "Blloku"
-msgstr "Blloku"
-
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "Tirana e Re"
-msgstr "Tirana e Re"
-
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "Don Bosko"
-msgstr "Don Bosko"
-
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "Ali Demi"
-msgstr "Ali Demi"
-
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "Kombinat"
-msgstr "Kombinat"
-
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "Laprakë"
-msgstr "Laprakë"
-
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "Selitë"
-msgstr "Selitë"
-
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "Shëngjin"
-msgstr "Shëngjin"
-
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "Rana e Hedhun"
-msgstr "Rana e Hedhun"
-
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "Shëngjin Beach"
-msgstr "Shëngjin Beach"
-
-#: src/lib/components/SearchBar.svelte
-#: src/routes/listings/+page.svelte
-msgid "City & Neighborhood"
-msgstr "City & Neighborhood"
-
-#: src/lib/components/SearchBar.svelte
-msgid "Select location..."
-msgstr "Select location..."
-
-#: src/lib/components/SearchBar.svelte
-msgid "Done"
-msgstr "Done"
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "<0/> Pending"
+msgstr "<0/> Pending"

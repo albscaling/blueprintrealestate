@@ -30,8 +30,7 @@
 	let maxPrice = $state('');
 	let sortBy = $state('created_at_desc');
 	let sortOrder = $state('desc');
-	let selectedCity = $state('');
-	let selectedNeighborhoods = $state([]);
+	let mobileFiltersOpen = $state(false);
 
 	async function loadPropertyTypes() {
 		const { data } = await getPropertyTypes();
@@ -51,8 +50,6 @@
 			rooms: minRooms ? parseInt(minRooms) : undefined,
 			priceMin: minPrice ? parseFloat(minPrice) : undefined,
 			priceMax: maxPrice ? parseFloat(maxPrice) : undefined,
-			city: selectedCity || undefined,
-			neighborhoods: selectedNeighborhoods.length > 0 ? selectedNeighborhoods : undefined,
 			sortBy: sortBy || 'created_at_desc',
 			page: currentPage || 1
 		};
@@ -111,8 +108,6 @@
 		maxPrice = '';
 		sortBy = 'created_at_desc';
 		currentPage = 1;
-		selectedCity = '';
-		selectedNeighborhoods = [];
 		goto('/listings', { replaceState: false });
 	}
 
@@ -148,8 +143,6 @@
 			const urlMaxPrice = params.get('priceMax') || params.get('max') || '';
 			const urlSortBy = params.get('sort') || 'created_at_desc';
 			const urlPage = parseInt(params.get('page') || '1');
-			const urlCity = params.get('city') || '';
-			const urlNeighborhoods = params.get('neighborhoods') ? params.get('neighborhoods').split(',') : [];
 			
 			// Update state without triggering reactivity
 			query = urlQuery;
@@ -160,8 +153,6 @@
 			maxPrice = urlMaxPrice;
 			sortBy = urlSortBy;
 			currentPage = urlPage;
-			selectedCity = urlCity;
-			selectedNeighborhoods = urlNeighborhoods;
 			
 			// Load properties with URL params
 			loadProperties({
@@ -171,8 +162,6 @@
 				rooms: urlMinRooms ? parseInt(urlMinRooms) : undefined,
 				priceMin: urlMinPrice ? parseFloat(urlMinPrice) : undefined,
 				priceMax: urlMaxPrice ? parseFloat(urlMaxPrice) : undefined,
-				city: urlCity || undefined,
-				neighborhoods: urlNeighborhoods.length > 0 ? urlNeighborhoods : undefined,
 				sortBy: urlSortBy,
 				page: urlPage
 			});
@@ -186,7 +175,7 @@
 
 	// Calculate pagination
 	const totalPages = $derived(Math.ceil(totalCount / propertiesPerPage));
-	const hasFilters = $derived(query || selectedTypeId || listingType || minRooms || minPrice || maxPrice || selectedCity || selectedNeighborhoods.length > 0);
+	const hasFilters = $derived(query || selectedTypeId || listingType || minRooms || minPrice || maxPrice);
 </script>
 
 <svelte:head>
@@ -212,10 +201,25 @@
 	</div>
 
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+		<!-- Mobile Filter Toggle Button -->
+		<div class="lg:hidden mb-4">
+			<button
+				onclick={() => mobileFiltersOpen = !mobileFiltersOpen}
+				class="w-full flex items-center justify-center gap-2 bg-white rounded-xl shadow-sm px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50 transition"
+			>
+				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+				<span>Filters</span>
+				{#if hasFilters}
+					<span class="rounded-full bg-slate-900 px-2 py-0.5 text-xs text-white">Active</span>
+				{/if}
+			</button>
+		</div>
+
 		<div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
-			<!-- Filters Sidebar -->
+			<!-- Filters Sidebar (Desktop) / Modal (Mobile) -->
 			<div class="lg:col-span-1">
-				<div class="bg-white rounded-xl shadow-sm p-6 sticky top-6 space-y-6">
+				<!-- Desktop Sidebar -->
+				<div class="hidden lg:block bg-white rounded-xl shadow-sm p-6 sticky top-24 space-y-6">
 					<div class="flex items-center justify-between">
 						<h2 class="text-lg font-bold text-slate-900">Filters</h2>
 						{#if hasFilters}
@@ -240,64 +244,6 @@
 							placeholder="City, street..."
 							class="w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
 						/>
-					</div>
-
-					<!-- City & Neighborhood Filter -->
-					<div>
-						<!-- svelte-ignore a11y_label_has_associated_control -->
-						<label class="block text-sm font-medium text-slate-700 mb-2">
-							City & Neighborhood
-						</label>
-						<div class="space-y-3">
-							{#each [{city: 'Shkodër', neighborhoods: ['Gjuhadol', 'Parrucë', 'Rus', 'Dobraç', 'Kiras']}, {city: 'Velipojë', neighborhoods: ['Velipojë Beach']}, {city: 'Tirana', neighborhoods: ['Blloku', 'Tirana e Re', 'Don Bosko', 'Ali Demi', 'Kombinat', 'Laprakë', 'Selitë']}, {city: 'Shëngjin', neighborhoods: ['Rana e Hedhun', 'Shëngjin Beach']}] as cityGroup}
-								<div class="border border-slate-200 rounded-lg p-3">
-									<label class="flex items-center gap-2 font-semibold text-slate-800 mb-2 cursor-pointer">
-										<input 
-											type="checkbox" 
-											checked={selectedCity === cityGroup.city}
-											onchange={(e) => {
-												if (e.target.checked) {
-													selectedCity = cityGroup.city;
-													selectedNeighborhoods = [...cityGroup.neighborhoods];
-												} else {
-													if (selectedCity === cityGroup.city) selectedCity = '';
-													selectedNeighborhoods = selectedNeighborhoods.filter(n => !cityGroup.neighborhoods.includes(n));
-												}
-											}}
-											class="rounded border-slate-300 text-slate-700 focus:ring-slate-700"
-										/>
-										{cityGroup.city}
-									</label>
-									<div class="ml-6 space-y-1">
-										{#each cityGroup.neighborhoods as neighborhood}
-											<label class="flex items-center gap-2 text-sm cursor-pointer hover:text-slate-700">
-												<input 
-													type="checkbox" 
-													checked={selectedNeighborhoods.includes(neighborhood)}
-													onchange={(e) => {
-														if (e.target.checked) {
-															selectedNeighborhoods = [...selectedNeighborhoods, neighborhood];
-															// Check if all neighborhoods are selected
-															if (cityGroup.neighborhoods.every(n => selectedNeighborhoods.includes(n))) {
-																selectedCity = cityGroup.city;
-															}
-														} else {
-															selectedNeighborhoods = selectedNeighborhoods.filter(n => n !== neighborhood);
-															// Uncheck city if not all neighborhoods are selected
-															if (selectedCity === cityGroup.city) {
-																selectedCity = '';
-															}
-														}
-													}}
-													class="rounded border-slate-300 text-slate-700 focus:ring-slate-700"
-												/>
-												{neighborhood}
-											</label>
-										{/each}
-									</div>
-								</div>
-							{/each}
-						</div>
 					</div>
 
 					<!-- Property Type -->
@@ -379,24 +325,154 @@
 						Apply Filters
 					</button>
 				</div>
+
+				<!-- Mobile Filters Modal -->
+				{#if mobileFiltersOpen}
+					<!-- Backdrop -->
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<!-- svelte-ignore a11y_no_static_element_interactions -->
+					<div 
+						class="fixed inset-0 bg-black/50 z-40 lg:hidden" 
+						onclick={() => mobileFiltersOpen = false}
+					></div>
+					
+					<!-- Modal Content -->
+					<div class="fixed inset-x-0 bottom-0 z-50 bg-white rounded-t-2xl shadow-xl max-h-[80vh] overflow-y-auto lg:hidden">
+						<div class="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+							<h2 class="text-lg font-bold text-slate-900">Filters</h2>
+							<button
+								onclick={() => mobileFiltersOpen = false}
+								class="text-slate-400 hover:text-slate-600"
+								aria-label="Close filters"
+							>
+								<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+							</button>
+						</div>
+
+						<div class="p-6 space-y-6">
+							<!-- Search Query -->
+							<div>
+								<label for="mobile-search-query" class="block text-sm font-medium text-slate-700 mb-2">
+									Search Location
+								</label>
+								<input
+									id="mobile-search-query"
+									type="text"
+									bind:value={query}
+									placeholder="City, street..."
+									class="w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
+								/>
+							</div>
+
+							<!-- Property Type -->
+							<div>
+								<label for="mobile-property-type" class="block text-sm font-medium text-slate-700 mb-2">
+									Property Type
+								</label>
+								<select
+									id="mobile-property-type"
+									bind:value={selectedTypeId}
+									class="w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
+								>
+									<option value="">All Types</option>
+									{#each propertyTypes as type}
+										<option value={type.id}>{type.name}</option>
+									{/each}
+								</select>
+							</div>
+
+							<!-- Listing Type -->
+							<div>
+								<label for="mobile-listing-type" class="block text-sm font-medium text-slate-700 mb-2">
+									Listing Type
+								</label>
+								<select
+									id="mobile-listing-type"
+									bind:value={listingType}
+									class="w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
+								>
+									<option value="">Sale or Rent</option>
+									<option value="sale">For Sale</option>
+									<option value="rent">For Rent</option>
+								</select>
+							</div>
+
+							<!-- Minimum Rooms -->
+							<div>
+								<label for="mobile-rooms" class="block text-sm font-medium text-slate-700 mb-2">
+									Minimum Rooms
+								</label>
+								<input
+									id="mobile-rooms"
+									type="number"
+									min="0"
+									bind:value={minRooms}
+									placeholder="Any"
+									class="w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
+								/>
+							</div>
+
+							<!-- Price Range -->
+							<div>
+								<div class="block text-sm font-medium text-slate-700 mb-2">
+									Price Range (€)
+								</div>
+								<div class="space-y-2">
+									<input
+										type="number"
+										min="0"
+										bind:value={minPrice}
+										placeholder="Minimum price"
+										class="w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
+									/>
+									<input
+										type="number"
+										min="0"
+										bind:value={maxPrice}
+										placeholder="Maximum price"
+										class="w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
+									/>
+								</div>
+							</div>
+
+							<!-- Action Buttons -->
+							<div class="flex gap-3 pt-4 border-t border-slate-200">
+								{#if hasFilters}
+									<button
+										onclick={clearFilters}
+										class="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+									>
+										Clear All
+									</button>
+								{/if}
+								<button
+									onclick={() => { applyFilters(); mobileFiltersOpen = false; }}
+									class="flex-1 rounded-lg bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800"
+								>
+									Apply Filters
+								</button>
+							</div>
+						</div>
+					</div>
+				{/if}
 			</div>
 
 			<!-- Properties Grid -->
 			<div class="lg:col-span-3 space-y-6">
 			<!-- Sort & View Options -->
-			<div class="flex items-center justify-between bg-white rounded-xl shadow-sm p-4">
+			<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white rounded-xl shadow-sm p-4">
 				<div class="text-sm text-slate-600">
 					{#if !loading}
 						Showing {Math.min((currentPage - 1) * propertiesPerPage + 1, totalCount)}-{Math.min(currentPage * propertiesPerPage, totalCount)} of {totalCount}
 					{/if}
 				</div>
-				<div class="flex items-center gap-2">
-					<label for="sort-select" class="text-sm text-slate-700">Sort by:</label>
+				<div class="flex items-center gap-2 w-full sm:w-auto">
+					<label for="sort-select" class="text-sm text-slate-700 whitespace-nowrap">Sort by:</label>
 					<select
 						id="sort-select"
 						value={sortBy}
 						onchange={(e) => changeSorting(e.target.value)}
-						class="rounded-md border-slate-300 text-sm focus:border-slate-600 focus:ring-slate-600"
+						class="flex-1 sm:flex-none rounded-md border-slate-300 text-sm focus:border-slate-600 focus:ring-slate-600"
 					>
 						{#each SORT_OPTIONS as option}
 								<option value={option.value}>{currentLocale === 'sq' ? option.labelSq : option.label}</option>
@@ -440,37 +516,39 @@
 
 				<!-- Pagination -->
 				{#if totalPages > 1}
-					<div class="flex items-center justify-center gap-2 mt-8">
+					<div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
 						<button
 							onclick={() => changePage(currentPage - 1)}
 							disabled={currentPage === 1}
-							class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed"
+							class="w-full sm:w-auto px-6 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-sm font-medium"
 						>
 							Previous
-						</button>							<div class="flex gap-1">
-								{#each Array(totalPages) as _, i}
-									{#if i + 1 === 1 || i + 1 === totalPages || (i + 1 >= currentPage - 1 && i + 1 <= currentPage + 1)}
-										<button
-											onclick={() => changePage(i + 1)}
-											class="px-4 py-2 border rounded-lg {currentPage === i + 1 ? 'bg-slate-800 text-white border-slate-800' : 'border-slate-300 hover:bg-slate-50'}"
-										>
-											{i + 1}
-										</button>
-									{:else if i + 1 === currentPage - 2 || i + 1 === currentPage + 2}
-										<span class="px-2 py-2">...</span>
-									{/if}
-								{/each}
-							</div>
-
-							<button
-								onclick={() => changePage(currentPage + 1)}
-								disabled={currentPage === totalPages}
-								class="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed"
-							>
-								Next
-							</button>
+						</button>
+						
+						<div class="flex gap-1 flex-wrap justify-center">
+							{#each Array(totalPages) as _, i}
+								{#if i + 1 === 1 || i + 1 === totalPages || (i + 1 >= currentPage - 1 && i + 1 <= currentPage + 1)}
+									<button
+										onclick={() => changePage(i + 1)}
+										class="px-3 sm:px-4 py-2 border rounded-lg text-sm {currentPage === i + 1 ? 'bg-slate-800 text-white border-slate-800' : 'border-slate-300 hover:bg-slate-50'}"
+									>
+										{i + 1}
+									</button>
+								{:else if i + 1 === currentPage - 2 || i + 1 === currentPage + 2}
+									<span class="px-2 py-2 text-sm">...</span>
+								{/if}
+							{/each}
 						</div>
-					{/if}
+
+						<button
+							onclick={() => changePage(currentPage + 1)}
+							disabled={currentPage === totalPages}
+							class="w-full sm:w-auto px-6 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-sm font-medium"
+						>
+							Next
+						</button>
+					</div>
+				{/if}
 				{/if}
 			</div>
 		</div>

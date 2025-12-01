@@ -98,13 +98,13 @@
 <div class="min-h-screen bg-slate-50">
 	<Navigation variant="admin" />
 
-	<div class="mx-auto max-w-7xl px-4 pt-28 pb-8 sm:px-6 lg:px-8">
-		<div class="mb-8">
-			<a href={resolve('/admin')} class="text-sm text-slate-700 hover:text-slate-900 font-medium"
+	<div class="mx-auto max-w-7xl px-4 pt-24 sm:pt-28 pb-8 sm:px-6 lg:px-8">
+		<div class="mb-6 sm:mb-8">
+			<a href={resolve('/admin')} class="text-xs sm:text-sm text-slate-700 hover:text-slate-900 font-medium"
 				>← Back to Dashboard</a
 			>
-			<h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">Add Property</h1>
-			<p class="mt-2 text-slate-600">Directly add a property to the live listings</p>
+			<h1 class="mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Add Property</h1>
+			<p class="mt-2 text-sm sm:text-base text-slate-600">Directly add a property to the live listings</p>
 		</div>
 
 		{#if form?.success}
@@ -130,7 +130,7 @@
 				uploading = false;
 			};
 		}}
-		class="space-y-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+		class="space-y-6 rounded-xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm"
 	>
 		{#if accessToken}
 			<input type="hidden" name="access_token" value={accessToken} />
@@ -146,7 +146,7 @@
 
 		<!-- Basic Info -->
 		<div class="space-y-4">
-			<h2 class="text-lg font-semibold text-slate-900">Basic Information</h2>
+			<h2 class="text-base sm:text-lg font-semibold text-slate-900">Basic Information</h2>
 			
 			<div>
 				<label class="block text-sm font-medium text-slate-700" for="title">Property Title *</label>

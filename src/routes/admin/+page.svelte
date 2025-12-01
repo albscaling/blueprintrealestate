@@ -103,10 +103,10 @@
 <div class="min-h-screen bg-slate-50">
 	<Navigation variant="admin" />
 
-	<div class="mx-auto max-w-7xl px-4 pt-28 pb-8 sm:px-6 lg:px-8">
+	<div class="mx-auto max-w-7xl px-4 pt-24 sm:pt-28 pb-8 sm:px-6 lg:px-8">
 		<!-- Header -->
-		<div class="mb-8">
-			<h1 class="text-3xl font-bold text-slate-800">Admin Dashboard</h1>
+		<div class="mb-6 sm:mb-8">
+			<h1 class="text-2xl sm:text-3xl font-bold text-slate-800">Admin Dashboard</h1>
 			<p class="mt-1 text-slate-500">Manage your real estate platform</p>
 		</div>
 
@@ -179,16 +179,16 @@
 
 			<!-- Quick Actions -->
 			<div>
-				<h2 class="mb-4 text-lg font-semibold text-slate-800">Quick Actions</h2>
-				<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+				<h2 class="mb-4 text-base sm:text-lg font-semibold text-slate-800">Quick Actions</h2>
+				<div class="grid gap-4 sm:gap-6 grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
 					{#each quickActions as action}
 						<a
 							href={resolve(action.href)}
-							class="group rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-md hover:border-{action.color}-200"
+							class="group rounded-xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm transition hover:shadow-md hover:border-{action.color}-200"
 						>
-							<div class="mb-4 text-4xl">{action.icon}</div>
-							<h3 class="mb-2 text-base font-semibold text-slate-800">{action.title}</h3>
-							<p class="text-sm text-slate-500">{action.description}</p>
+							<div class="mb-3 sm:mb-4 text-3xl sm:text-4xl">{action.icon}</div>
+							<h3 class="mb-1 sm:mb-2 text-sm sm:text-base font-semibold text-slate-800">{action.title}</h3>
+							<p class="text-xs sm:text-sm text-slate-500">{action.description}</p>
 						</a>
 					{/each}
 				</div>
@@ -196,12 +196,12 @@
 
 			{#if properties && properties.length}
 				<!-- Admin's own properties -->
-			<div class="mt-8">
+			<div class="mt-6 sm:mt-8">
 				<div class="flex items-center justify-between mb-4">
-					<h2 class="text-lg font-semibold text-slate-800">My Properties</h2>
-					<a href={resolve('/admin/manageProperty')} class="text-sm font-medium text-slate-700 hover:text-slate-900">Manage all →</a>
+					<h2 class="text-base sm:text-lg font-semibold text-slate-800">My Properties</h2>
+					<a href={resolve('/admin/manageProperty')} class="text-xs sm:text-sm font-medium text-slate-700 hover:text-slate-900">Manage all →</a>
 					</div>
-					<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+					<div class="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 						{#each properties as property}
 							<PropertyCard {property} />
 						{/each}

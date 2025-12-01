@@ -35,13 +35,13 @@
 <div class="min-h-screen bg-slate-50">
 	<Navigation variant="admin" />
 
-	<div class="mx-auto max-w-7xl px-4 pt-28 pb-8 sm:px-6 lg:px-8">
-		<div class="mb-8">
-			<a href={resolve('/admin')} class="text-sm text-slate-700 hover:text-slate-900 font-medium"
+	<div class="mx-auto max-w-7xl px-4 pt-24 sm:pt-28 pb-8 sm:px-6 lg:px-8">
+		<div class="mb-6 sm:mb-8">
+			<a href={resolve('/admin')} class="text-xs sm:text-sm text-slate-700 hover:text-slate-900 font-medium"
 				>← Back to Dashboard</a
 			>
-			<h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900">Create Agent</h1>
-			<p class="mt-2 text-slate-600">Add a new agent account to the system</p>
+			<h1 class="mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Create Agent</h1>
+			<p class="mt-2 text-sm sm:text-base text-slate-600">Add a new agent account to the system</p>
 		</div>
 
 		<CreateAgentForm {accessToken} {form} />

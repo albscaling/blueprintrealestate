@@ -11,8 +11,6 @@ export async function searchProperties({
 	rooms = null,
 	priceMin = null,
 	priceMax = null,
-	city = null,
-	neighborhoods = null,
 	sortBy = 'created_at',
 	sortOrder = 'desc',
 	limit = 50,
@@ -67,50 +65,10 @@ export async function searchProperties({
 			.toLowerCase();
 	};
 
-	// Define city-neighborhood mappings
-	const cityNeighborhoods = {
-		'shkoder': ['gjuhadol', 'parruce', 'rus', 'dobrac', 'kiras'],
-		'shkodër': ['gjuhadol', 'parrucë', 'rus', 'dobraç', 'kiras'],
-		'velipoje': ['velipoje beach'],
-		'velipojë': ['velipojë beach'],
-		'tirana': ['blloku', 'tirana e re', 'don bosko', 'ali demi', 'kombinat', 'laprake', 'selite'],
-		'tiranë': ['blloku', 'tirana e re', 'don bosko', 'ali demi', 'kombinat', 'laprakë', 'selitë'],
-		'shengjin': ['rana e hedhun', 'shengjin beach'],
-		'shëngjin': ['rana e hedhun', 'shëngjin beach']
-	};
-
-	// Collect all text search terms
-	const textSearchTerms = [];
-	
-	if (query && query.trim()) {
-		textSearchTerms.push(normalize(query.trim()));
-	}
-	
-	// If city is selected, add both the city and all its neighborhoods for search
-	if (city) {
-		const cityList = Array.isArray(city) 
-			? city 
-			: city.split(',').map(c => c.trim()).filter(Boolean);
-		
-		cityList.forEach(c => {
-			const normalizedCity = normalize(c);
-			textSearchTerms.push(normalizedCity);
-			
-			// Add all neighborhoods for this city
-			const neighborhoods = cityNeighborhoods[normalizedCity] || [];
-			textSearchTerms.push(...neighborhoods);
-		});
-	}
-	// If only neighborhoods are selected (without city), search by neighborhoods
-	else if (neighborhoods) {
-		const neighborhoodList = Array.isArray(neighborhoods) 
-			? neighborhoods 
-			: neighborhoods.split(',').map(n => n.trim()).filter(Boolean);
-		textSearchTerms.push(...neighborhoodList.map(n => normalize(n)));
-	}
-
 	// Apply text search filter on client side
-	if (textSearchTerms.length > 0) {
+	if (query && query.trim()) {
+		const normalizedQuery = normalize(query.trim());
+		
 		filteredProperties = allProperties.filter(property => {
 			// Normalize all property fields
 			const location = normalize(property.location || '');
@@ -122,8 +80,8 @@ export async function searchProperties({
 			// Combine all searchable fields into one string
 			const searchableText = `${location} ${title} ${description} ${address} ${details}`;
 			
-			// Check if any search term is found in the combined text
-			return textSearchTerms.some(term => searchableText.includes(term));
+			// Check if query is found in the combined text
+			return searchableText.includes(normalizedQuery);
 		});
 	}
 

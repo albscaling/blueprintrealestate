@@ -53,17 +53,17 @@
 				</a>
 
 				<!-- Desktop Navigation -->
-				<div class="hidden items-center gap-8 md:flex">
+				<div class="hidden items-center gap-6 lg:gap-8 md:flex">
 					{#if role === 'admin'}
 						<a
 							href={resolve('/')}
-							class="text-base font-medium transition text-slate-600 hover:text-slate-800"
+							class="text-sm lg:text-base font-medium transition text-slate-600 hover:text-slate-800"
 						>
 							Home Page
 						</a>
 						<a
 							href={resolve('/admin')}
-							class="text-base font-medium transition {isActive('/admin')
+							class="text-sm lg:text-base font-medium transition {isActive('/admin')
 								? 'text-slate-800'
 								: 'text-slate-600 hover:text-slate-800'}"
 						>
@@ -71,7 +71,7 @@
 						</a>
 						<a
 							href={resolve('/admin/manageAgents')}
-							class="text-base font-medium transition {isActive('/admin/manageAgents')
+							class="text-sm lg:text-base font-medium transition {isActive('/admin/manageAgents')
 								? 'text-slate-800'
 								: 'text-slate-600 hover:text-slate-800'}"
 						>
@@ -79,7 +79,7 @@
 						</a>
 						<a
 							href={resolve('/admin/createAgent')}
-							class="text-base font-medium transition {isActive('/admin/createAgent')
+							class="text-sm lg:text-base font-medium transition {isActive('/admin/createAgent')
 								? 'text-slate-800'
 								: 'text-slate-600 hover:text-slate-800'}"
 						>
@@ -87,7 +87,7 @@
 						</a>
 						<a
 							href={resolve('/admin/addProperty')}
-							class="text-base font-medium transition {isActive('/admin/addProperty')
+							class="text-sm lg:text-base font-medium transition {isActive('/admin/addProperty')
 								? 'text-slate-800'
 								: 'text-slate-600 hover:text-slate-800'}"
 						>
@@ -95,7 +95,7 @@
 						</a>
 						<a
 							href={resolve('/admin/requests')}
-							class="text-base font-medium transition {isActive('/admin/requests')
+							class="text-sm lg:text-base font-medium transition {isActive('/admin/requests')
 								? 'text-slate-800'
 								: 'text-slate-600 hover:text-slate-800'}"
 						>
@@ -170,10 +170,10 @@
 				</button>
 			</div>
 		</div>
-
+		<!-- Mobile menu -->
 		<!-- Mobile menu -->
 		{#if mobileMenuOpen}
-			<div class="border-t border-slate-200 md:hidden">
+			<div class="border-t border-slate-200 bg-white md:hidden">
 				<div class="space-y-1 px-4 py-3">
 					{#if role === 'admin'}
 						<a
@@ -261,7 +261,11 @@
 						>
 							Edit Profile
 						</a>
-					{/if}
+						{/if}
+
+						<div class="mt-3 pt-3 border-t border-slate-200">
+							<LanguageSelector />
+						</div>
 					<button
 						onclick={handleLogout}
 						class="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-red-600 hover:bg-red-50"
@@ -270,7 +274,7 @@
 					</button>
 				</div>
 			</div>
-		{/if}
+			{/if}
 	</nav>
 {:else}
 	<!-- Public Navigation -->
@@ -284,10 +288,10 @@
 				</a>
 
 				<!-- Desktop Navigation -->
-				<div class="hidden items-center gap-8 md:flex">
+				<div class="hidden items-center gap-6 lg:gap-8 md:flex">
 					<a
 						href={resolve('/')}
-						class="text-base font-medium transition {isActive('/')
+						class="text-sm lg:text-base font-medium transition {isActive('/')
 							? 'text-slate-800'
 							: 'text-slate-600 hover:text-slate-900'}"
 					>
@@ -295,7 +299,7 @@
 					</a>
 					<a
 						href={resolve('/listings')}
-						class="text-base font-medium transition {$page.url.pathname.startsWith('/listings')
+						class="text-sm lg:text-base font-medium transition {$page.url.pathname.startsWith('/listings')
 							? 'text-slate-800'
 							: 'text-slate-600 hover:text-slate-900'}"
 					>
@@ -303,7 +307,7 @@
 					</a>
 					<a
 						href={resolve('/agents')}
-						class="text-base font-medium transition {$page.url.pathname.startsWith('/agents')
+						class="text-sm lg:text-base font-medium transition {$page.url.pathname.startsWith('/agents')
 							? 'text-slate-800'
 							: 'text-slate-600 hover:text-slate-900'}"
 					>
@@ -311,7 +315,7 @@
 					</a>
 				<a
 					href={resolve('/about')}
-					class="text-base font-medium transition {isActive('/about')
+					class="text-sm lg:text-base font-medium transition {isActive('/about')
 						? 'text-slate-800'
 						: 'text-slate-600 hover:bg-slate-50'}}"
 				>
@@ -319,7 +323,7 @@
 				</a>
 				<a
 					href={resolve('/contact')}
-					class="text-base font-medium transition {isActive('/contact')
+					class="text-sm lg:text-base font-medium transition {isActive('/contact')
 						? 'text-slate-800'
 						: 'text-slate-600 hover:text-slate-900'}"
 				>
@@ -350,7 +354,7 @@
 
 		<!-- Mobile menu -->
 		{#if mobileMenuOpen}
-			<div class="border-t border-slate-200 md:hidden">
+			<div class="border-t border-slate-200 bg-white md:hidden">
 				<div class="space-y-1 px-4 py-3">
 					<a
 						href={resolve('/')}
@@ -384,21 +388,17 @@
 					>
 						About Us
 					</a>
-					{#if user}
-						<a
-							href={resolve(role === 'admin' ? '/admin' : `/agent/${user?.user_metadata?.slug || 'dashboard'}`)}
-							class="block rounded-lg bg-slate-800 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-700"
-						>
-							Dashboard
-						</a>
-					{:else}
-						<a
-							href={resolve('/login')}
-							class="block rounded-lg bg-slate-800 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-700"
-						>
-							Login
-						</a>
-					{/if}
+					<a
+						href={resolve('/contact')}
+						class="block rounded-lg px-3 py-2 text-sm font-medium {isActive('/contact')
+							? 'bg-slate-100 text-slate-800'
+							: 'text-slate-600 hover:bg-slate-50'}"
+					>
+						Contact
+					</a>
+					<div class="mt-4 pt-4 border-t border-slate-200">
+						<LanguageSelector />
+					</div>
 				</div>
 			</div>
 		{/if}
