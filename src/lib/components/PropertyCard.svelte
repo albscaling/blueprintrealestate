@@ -13,7 +13,7 @@
 		  })
 		: property.image_url 
 		? [{ type: 'image', url: property.image_url }] 
-		: [{ type: 'image', url: '/placeholder.jpg' }];
+		: [{ type: 'image', url: '/placeholder.svg' }];
 	
 	const images = mediaItems; // Keep backward compatibility
 	

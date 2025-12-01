@@ -1,5 +1,5 @@
 <script>
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
 	import Navigation from '$lib/components/Navigation.svelte';
@@ -30,6 +30,8 @@
 	let maxPrice = $state('');
 	let sortBy = $state('created_at_desc');
 	let sortOrder = $state('desc');
+	let selectedCity = $state('');
+	let selectedNeighborhoods = $state([]);
 
 	async function loadPropertyTypes() {
 		const { data } = await getPropertyTypes();
@@ -38,19 +40,36 @@
 		}
 	}
 
-	async function loadProperties() {
+	async function loadProperties(params = null) {
 		loading = true;
 
-		const offset = (currentPage - 1) * propertiesPerPage;
-		const sortOption = SORT_OPTIONS.find(opt => opt.value === sortBy);
-		
-		const { data, count } = await searchProperties({
+		// If params provided, use them directly; otherwise use state
+		const searchParams = params || {
 			query: query || undefined,
 			propertyTypeId: selectedTypeId || undefined,
 			listingType: listingType || undefined,
 			rooms: minRooms ? parseInt(minRooms) : undefined,
 			priceMin: minPrice ? parseFloat(minPrice) : undefined,
 			priceMax: maxPrice ? parseFloat(maxPrice) : undefined,
+			city: selectedCity || undefined,
+			neighborhoods: selectedNeighborhoods.length > 0 ? selectedNeighborhoods : undefined,
+			sortBy: sortBy || 'created_at_desc',
+			page: currentPage || 1
+		};
+
+		const offset = ((params?.page || currentPage) - 1) * propertiesPerPage;
+		const sortOption = SORT_OPTIONS.find(opt => opt.value === (params?.sortBy || sortBy));
+		
+		const { data, count } = await searchProperties({
+			...searchParams,
+			query: searchParams.query,
+			propertyTypeId: searchParams.propertyTypeId,
+			listingType: searchParams.listingType,
+			rooms: searchParams.rooms,
+			priceMin: searchParams.priceMin,
+			priceMax: searchParams.priceMax,
+			city: searchParams.city,
+			neighborhoods: searchParams.neighborhoods,
 			sortBy: (sortOption && sortOption.field) || 'created_at',
 			sortOrder: (sortOption && sortOption.order) || 'desc',
 			limit: propertiesPerPage,
@@ -62,18 +81,6 @@
 		loading = false;
 	}
 
-	function updateFiltersFromURL() {
-		const params = $page.url.searchParams;
-		query = params.get('q') || '';
-		selectedTypeId = params.get('type') || '';
-		listingType = params.get('listing') || '';
-		minRooms = params.get('rooms') || '';
-	minPrice = params.get('priceMin') || params.get('min') || '';
-	maxPrice = params.get('priceMax') || params.get('max') || '';
-		sortBy = params.get('sort') || 'created_at_desc';
-		currentPage = parseInt(params.get('page') || '1');
-	}
-
 	function applyFilters() {
 		const params = new URLSearchParams();
 		if (query) params.set('q', query);
@@ -82,6 +89,14 @@
 		if (minRooms) params.set('rooms', minRooms);
 		if (minPrice) params.set('priceMin', minPrice);
 		if (maxPrice) params.set('priceMax', maxPrice);
+		// Only include city if selected
+		if (selectedCity) {
+			params.set('city', selectedCity);
+		} 
+		// Only include neighborhoods if city is NOT selected
+		else if (selectedNeighborhoods.length > 0) {
+			params.set('neighborhoods', selectedNeighborhoods.join(','));
+		}
 		if (sortBy !== 'created_at_desc') params.set('sort', sortBy);
 		params.set('page', '1'); // Reset to first page
 		
@@ -96,6 +111,8 @@
 		maxPrice = '';
 		sortBy = 'created_at_desc';
 		currentPage = 1;
+		selectedCity = '';
+		selectedNeighborhoods = [];
 		goto('/listings', { replaceState: false });
 	}
 
@@ -118,21 +135,58 @@
 
 	// Reactive: reload when URL changes
 	$effect(() => {
-		if ($page.url.searchParams) {
-			updateFiltersFromURL();
-			loadProperties();
-		}
+		const params = $page.url.searchParams;
+		
+		// Use untrack to prevent infinite loop when updating state
+		untrack(() => {
+			// Read params directly
+			const urlQuery = params.get('q') || '';
+			const urlTypeId = params.get('type') || '';
+			const urlListingType = params.get('listing') || '';
+			const urlMinRooms = params.get('rooms') || '';
+			const urlMinPrice = params.get('priceMin') || params.get('min') || '';
+			const urlMaxPrice = params.get('priceMax') || params.get('max') || '';
+			const urlSortBy = params.get('sort') || 'created_at_desc';
+			const urlPage = parseInt(params.get('page') || '1');
+			const urlCity = params.get('city') || '';
+			const urlNeighborhoods = params.get('neighborhoods') ? params.get('neighborhoods').split(',') : [];
+			
+			// Update state without triggering reactivity
+			query = urlQuery;
+			selectedTypeId = urlTypeId;
+			listingType = urlListingType;
+			minRooms = urlMinRooms;
+			minPrice = urlMinPrice;
+			maxPrice = urlMaxPrice;
+			sortBy = urlSortBy;
+			currentPage = urlPage;
+			selectedCity = urlCity;
+			selectedNeighborhoods = urlNeighborhoods;
+			
+			// Load properties with URL params
+			loadProperties({
+				query: urlQuery || undefined,
+				propertyTypeId: urlTypeId || undefined,
+				listingType: urlListingType || undefined,
+				rooms: urlMinRooms ? parseInt(urlMinRooms) : undefined,
+				priceMin: urlMinPrice ? parseFloat(urlMinPrice) : undefined,
+				priceMax: urlMaxPrice ? parseFloat(urlMaxPrice) : undefined,
+				city: urlCity || undefined,
+				neighborhoods: urlNeighborhoods.length > 0 ? urlNeighborhoods : undefined,
+				sortBy: urlSortBy,
+				page: urlPage
+			});
+		});
 	});
 
 	onMount(() => {
 		loadPropertyTypes();
-		updateFiltersFromURL();
-		loadProperties();
+		// Properties will be loaded by the $effect when it runs
 	});
 
 	// Calculate pagination
 	const totalPages = $derived(Math.ceil(totalCount / propertiesPerPage));
-	const hasFilters = $derived(query || selectedTypeId || listingType || minRooms || minPrice || maxPrice);
+	const hasFilters = $derived(query || selectedTypeId || listingType || minRooms || minPrice || maxPrice || selectedCity || selectedNeighborhoods.length > 0);
 </script>
 
 <svelte:head>
@@ -186,6 +240,64 @@
 							placeholder="City, street..."
 							class="w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
 						/>
+					</div>
+
+					<!-- City & Neighborhood Filter -->
+					<div>
+						<!-- svelte-ignore a11y_label_has_associated_control -->
+						<label class="block text-sm font-medium text-slate-700 mb-2">
+							City & Neighborhood
+						</label>
+						<div class="space-y-3">
+							{#each [{city: 'Shkodër', neighborhoods: ['Gjuhadol', 'Parrucë', 'Rus', 'Dobraç', 'Kiras']}, {city: 'Velipojë', neighborhoods: ['Velipojë Beach']}, {city: 'Tirana', neighborhoods: ['Blloku', 'Tirana e Re', 'Don Bosko', 'Ali Demi', 'Kombinat', 'Laprakë', 'Selitë']}, {city: 'Shëngjin', neighborhoods: ['Rana e Hedhun', 'Shëngjin Beach']}] as cityGroup}
+								<div class="border border-slate-200 rounded-lg p-3">
+									<label class="flex items-center gap-2 font-semibold text-slate-800 mb-2 cursor-pointer">
+										<input 
+											type="checkbox" 
+											checked={selectedCity === cityGroup.city}
+											onchange={(e) => {
+												if (e.target.checked) {
+													selectedCity = cityGroup.city;
+													selectedNeighborhoods = [...cityGroup.neighborhoods];
+												} else {
+													if (selectedCity === cityGroup.city) selectedCity = '';
+													selectedNeighborhoods = selectedNeighborhoods.filter(n => !cityGroup.neighborhoods.includes(n));
+												}
+											}}
+											class="rounded border-slate-300 text-slate-700 focus:ring-slate-700"
+										/>
+										{cityGroup.city}
+									</label>
+									<div class="ml-6 space-y-1">
+										{#each cityGroup.neighborhoods as neighborhood}
+											<label class="flex items-center gap-2 text-sm cursor-pointer hover:text-slate-700">
+												<input 
+													type="checkbox" 
+													checked={selectedNeighborhoods.includes(neighborhood)}
+													onchange={(e) => {
+														if (e.target.checked) {
+															selectedNeighborhoods = [...selectedNeighborhoods, neighborhood];
+															// Check if all neighborhoods are selected
+															if (cityGroup.neighborhoods.every(n => selectedNeighborhoods.includes(n))) {
+																selectedCity = cityGroup.city;
+															}
+														} else {
+															selectedNeighborhoods = selectedNeighborhoods.filter(n => n !== neighborhood);
+															// Uncheck city if not all neighborhoods are selected
+															if (selectedCity === cityGroup.city) {
+																selectedCity = '';
+															}
+														}
+													}}
+													class="rounded border-slate-300 text-slate-700 focus:ring-slate-700"
+												/>
+												{neighborhood}
+											</label>
+										{/each}
+									</div>
+								</div>
+							{/each}
+						</div>
 					</div>
 
 					<!-- Property Type -->

@@ -987,8 +987,10 @@ msgstr "Tell potential clients about yourself and your experience..."
 msgid "City"
 msgstr "City"
 
+#: src/lib/components/SearchBar.svelte
 #: src/lib/components/agent/AgentProfileForm.svelte
 #: src/routes/agent/[name]/profile/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Tirana"
 msgstr "Tirana"
 
@@ -2429,3 +2431,106 @@ msgstr "DOCX/DOC file preview not supported. Use Preview/Open to view."
 #: src/routes/agent/[name]/addProperty/+page.svelte
 msgid "File preview not supported."
 msgstr "File preview not supported."
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Shkodër"
+msgstr "Shkodër"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Gjuhadol"
+msgstr "Gjuhadol"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Parrucë"
+msgstr "Parrucë"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Rus"
+msgstr "Rus"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Dobraç"
+msgstr "Dobraç"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Kiras"
+msgstr "Kiras"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Velipojë"
+msgstr "Velipojë"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Velipojë Beach"
+msgstr "Velipojë Beach"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Blloku"
+msgstr "Blloku"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Tirana e Re"
+msgstr "Tirana e Re"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Don Bosko"
+msgstr "Don Bosko"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Ali Demi"
+msgstr "Ali Demi"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Kombinat"
+msgstr "Kombinat"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Laprakë"
+msgstr "Laprakë"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Selitë"
+msgstr "Selitë"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Shëngjin"
+msgstr "Shëngjin"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Rana e Hedhun"
+msgstr "Rana e Hedhun"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "Shëngjin Beach"
+msgstr "Shëngjin Beach"
+
+#: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
+msgid "City & Neighborhood"
+msgstr "City & Neighborhood"
+
+#: src/lib/components/SearchBar.svelte
+msgid "Select location..."
+msgstr "Select location..."
+
+#: src/lib/components/SearchBar.svelte
+msgid "Done"
+msgstr "Done"
