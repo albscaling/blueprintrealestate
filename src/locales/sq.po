@@ -211,7 +211,6 @@ msgstr "Faqja Kryesore"
 #: src/lib/components/Navigation.svelte
 #: src/lib/components/Navigation.svelte
 #: src/lib/components/Navigation.svelte
-#: src/lib/components/Navigation.svelte
 msgid "Dashboard"
 msgstr "Paneli"
 
@@ -304,11 +303,11 @@ msgstr "Rreth Nesh"
 #: src/lib/components/Footer.svelte
 #: src/lib/components/Footer.svelte
 #: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
 #: src/routes/admin/manageAgents/+page.svelte
 msgid "Contact"
 msgstr "Kontakt"
 
-#: src/lib/components/Navigation.svelte
 #: src/routes/login/+page.svelte
 #: src/routes/login/+page.svelte
 msgid "Login"
@@ -354,6 +353,7 @@ msgstr "© {0} Blueprint Real Estate. Të gjitha të drejtat e rezervuara."
 
 #: src/lib/components/SearchBar.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Search Location"
 msgstr "Kërkoni Vendndodhjen"
 
@@ -369,10 +369,12 @@ msgstr "Kërko"
 #: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Listing Type"
 msgstr "Lloji i Listimit"
 
 #: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "Sale or Rent"
 msgstr "Shitje ose Qira"
@@ -385,6 +387,7 @@ msgstr "Shitje ose Qira"
 #: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "For Sale"
 msgstr "Në Shitje"
 
@@ -396,6 +399,7 @@ msgstr "Në Shitje"
 #: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "For Rent"
 msgstr "Me Qira"
 
@@ -403,10 +407,12 @@ msgstr "Me Qira"
 #: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Property Type"
 msgstr "Lloji i Pronës"
 
 #: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "All Types"
 msgstr "Të Gjitha Llojet"
@@ -422,10 +428,12 @@ msgstr "Dhoma"
 
 #: src/lib/components/SearchBar.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Any"
 msgstr "Çfarëdo"
 
 #: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "Price Range (€)"
 msgstr "Çmimi (€)"
@@ -945,9 +953,11 @@ msgid "Actions"
 msgstr "Veprimet"
 
 #: src/routes/admin/manageAgents/+page.svelte
+#: src/routes/admin/manageAgents/+page.svelte
 msgid "Unknown"
 msgstr "E panjohur"
 
+#: src/routes/admin/manageAgents/+page.svelte
 #: src/routes/admin/manageAgents/+page.svelte
 msgid "No email"
 msgstr "Asnjë email"
@@ -961,16 +971,15 @@ msgid "No city"
 msgstr "Asnjë qytet"
 
 #: src/routes/admin/manageAgents/+page.svelte
-#: src/routes/agents/+page.svelte
+#: src/routes/admin/manageAgents/+page.svelte
 msgid "View Properties"
-msgstr "View Properties"
+msgstr "Shiko Pronat"
 
 #: src/routes/admin/manageAgents/+page.svelte
 #: src/routes/admin/manageAgents/+page.svelte
-#: src/routes/admin/manageProperty/+page.svelte
-#: src/routes/agent/[name]/manageProperty/+page.svelte
+#: src/routes/admin/manageAgents/+page.svelte
 msgid "Delete"
-msgstr "Fshije"
+msgstr "Fshij"
 
 #: src/routes/admin/manageAgents/+page.svelte
 msgid "Delete Agent?"
@@ -1351,6 +1360,8 @@ msgid "{0} {1} found"
 msgstr "{0} {1} u gjetën"
 
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Filters"
 msgstr "Filtrat"
 
@@ -1359,21 +1370,26 @@ msgid "Clear all"
 msgstr "Pastro të gjitha"
 
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "City, street..."
 msgstr "Qyteti, rruga..."
 
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "Minimum Rooms"
 msgstr "Dhoma minimale"
 
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Minimum price"
 msgstr "Çmimi minimal"
 
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Maximum price"
 msgstr "Çmimi maksimal"
 
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "Apply Filters"
 msgstr "Vendos filtrat"
@@ -2068,7 +2084,10 @@ msgstr "Fshij {0}"
 #. placeholder {1}: mediaPreviews.length > 1 ? 's' : ''
 #. placeholder {0}: mediaPreviews.length
 #. placeholder {1}: mediaPreviews.length > 1 ? 's' : ''
+#. placeholder {0}: documentPreviews.length
+#. placeholder {1}: documentPreviews.length > 1 ? 's' : ''
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
 msgid "{0} file{1} selected"
 msgstr "{0} dokument{1} të zgjedhura"
@@ -2334,4 +2353,177 @@ msgstr "Kontakti i Agjentit"
 
 #: src/lib/components/Footer.svelte
 msgid "Powered by <0>AlbScaling</0>"
-msgstr ""
+msgstr "Mundësuar nga <0>AlbScaling</0>"
+
+#~ msgid "Property Documents (PDF, Multiple)"
+#~ msgstr "Dokumentet e Pronës (PDF, disa)"
+
+#~ msgid "Upload PDF documents proving ownership, etc. (Visible only to admin)"
+#~ msgstr "Ngarko dokumente PDF që vërtetojnë pronësinë, etj. (Të dukshme vetëm për administratorin)"
+
+#~ msgid "Preview PDF"
+#~ msgstr "Shiko PDF"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Preview"
+msgstr "Shikoni"
+
+#~ msgid "Download PDF"
+#~ msgstr "Shkarko PDF"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Download"
+msgstr "Shkarko"
+
+#~ msgid "Remove PDF"
+#~ msgstr "Hiqe PDF-në"
+
+#~ msgid "{0} PDF{1} selected"
+#~ msgstr "{0} PDF{1} të përzgjedhura"
+
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "No documents selected"
+msgstr "Nuk janë zgjedhur dokumente"
+
+#. placeholder {0}: req.document_urls.length
+#: src/routes/admin/requests/+page.svelte
+msgid "Documents ({0})"
+msgstr "Dokumente ({0})"
+
+#~ msgid "PDF Document {0}"
+#~ msgstr "Dokument PDF {0}"
+
+#~ msgid "Open PDF"
+#~ msgstr "Hap PDF-në"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Open"
+msgstr "Hap"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "PDF Preview"
+msgstr "Shiko PDF"
+
+#. placeholder {0}: i+1
+#: src/routes/admin/requests/+page.svelte
+msgid "Document {0}"
+msgstr "Dokument {0}"
+
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Property Documents (PDF, DOCX, etc. Multiple)"
+msgstr "Dokumentet e Pronës (PDF, DOCX, etj. Shumë)"
+
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Upload documents (PDF, DOCX, etc.) proving ownership, etc. (Visible only to admin)"
+msgstr "Ngarko dokumente (PDF, DOCX, etj.) që vërtetojnë pronësinë, etj. (Të dukshme vetëm për administratorin)"
+
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Remove document"
+msgstr "Hiqe dokumentin"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "DOCX/DOC file preview not supported. Use Preview/Open to view."
+msgstr "Shikimi për dokumentet DOCX/DOC nuk suportohet. Përdorni Shikoni për t’i parë."
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "File preview not supported."
+msgstr "Shikimi i dokumentit nuk suportohet."
+
+#~ msgid "Shkodër"
+#~ msgstr "Shkodër"
+
+#~ msgid "Gjuhadol"
+#~ msgstr "Gjuhadol"
+
+#~ msgid "Parrucë"
+#~ msgstr "Parrucë"
+
+#~ msgid "Rus"
+#~ msgstr "Rus"
+
+#~ msgid "Dobraç"
+#~ msgstr "Dobraç"
+
+#~ msgid "Kiras"
+#~ msgstr "Kiras"
+
+#~ msgid "Velipojë"
+#~ msgstr "Velipojë"
+
+#~ msgid "Velipojë Beach"
+#~ msgstr "Plazhi i Velipojës"
+
+#~ msgid "Blloku"
+#~ msgstr "Blloku"
+
+#~ msgid "Tirana e Re"
+#~ msgstr "Tirana e Re"
+
+#~ msgid "Don Bosko"
+#~ msgstr "Don Bosko"
+
+#~ msgid "Ali Demi"
+#~ msgstr "Ali Demi"
+
+#~ msgid "Kombinat"
+#~ msgstr "Kombinat"
+
+#~ msgid "Laprakë"
+#~ msgstr "Laprakë"
+
+#~ msgid "Selitë"
+#~ msgstr "Selitë"
+
+#~ msgid "Shëngjin"
+#~ msgstr "Shëngjin"
+
+#~ msgid "Rana e Hedhun"
+#~ msgstr "Rana e Hedhun"
+
+#~ msgid "Shëngjin Beach"
+#~ msgstr "Plazhi i Shëngjinit"
+
+#~ msgid "City & Neighborhood"
+#~ msgstr "Qyteti & Lagjja"
+
+#~ msgid "Select location..."
+#~ msgstr "Zgjidh vendndodhjen..."
+
+#~ msgid "Done"
+#~ msgstr "U krye"
+
+#: src/routes/listings/+page.svelte
+msgid "Active"
+msgstr "Aktive"
+
+#: src/routes/listings/+page.svelte
+msgid "Close filters"
+msgstr "Hiq filtrat"
+
+#: src/routes/listings/+page.svelte
+msgid "Clear All"
+msgstr "Fshij të gjitha"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "<0/> Properties"
+msgstr "<0/> Prona"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "<0/> Pending"
+msgstr "<0/> Të pashqyrtuera"

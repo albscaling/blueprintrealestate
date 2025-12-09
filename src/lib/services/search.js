@@ -16,14 +16,10 @@ export async function searchProperties({
 	limit = 50,
 	offset = 0
 } = {}) {
+	// First, get all properties (or apply non-text filters)
 	let queryBuilder = supabase
 		.from('properties')
 		.select('*, property_type:property_type_id(id, name, slug, icon)', { count: 'exact' });
-
-	// Text search on location
-	if (query) {
-		queryBuilder = queryBuilder.or(`location.ilike.%${query}%,title.ilike.%${query}%`);
-	}
 
 	// Property type filter
 	if (propertyTypeId) {
@@ -51,12 +47,52 @@ export async function searchProperties({
 	// Sorting
 	queryBuilder = queryBuilder.order(sortBy, { ascending: sortOrder === 'asc' });
 
-	// Pagination
-	queryBuilder = queryBuilder.range(offset, offset + limit - 1);
+	// Get all matching properties
+	const { data: allProperties, error, count: totalCount } = await queryBuilder;
 
-	const { data, error, count } = await queryBuilder;
+	if (error || !allProperties) {
+		return { data: [], error, count: 0 };
+	}
 
-	return { data: data || [], error, count: count ?? 0 };
+	// Now filter by text search on the client side
+	let filteredProperties = allProperties;
+
+	// Helper function to normalize text (remove accents and convert to lowercase)
+	const normalize = (text) => {
+		return text
+			.normalize('NFD')
+			.replace(/[\u0300-\u036f]/g, '')
+			.toLowerCase();
+	};
+
+	// Apply text search filter on client side
+	if (query && query.trim()) {
+		const normalizedQuery = normalize(query.trim());
+		
+		filteredProperties = allProperties.filter(property => {
+			// Normalize all property fields
+			const location = normalize(property.location || '');
+			const title = normalize(property.title || '');
+			const description = normalize(property.description || '');
+			const address = normalize(property.address || '');
+			const details = normalize(property.details || '');
+			
+			// Combine all searchable fields into one string
+			const searchableText = `${location} ${title} ${description} ${address} ${details}`;
+			
+			// Check if query is found in the combined text
+			return searchableText.includes(normalizedQuery);
+		});
+	}
+
+	// Apply pagination to filtered results
+	const paginatedProperties = filteredProperties.slice(offset, offset + limit);
+
+	return { 
+		data: paginatedProperties, 
+		error: null, 
+		count: filteredProperties.length 
+	};
 }
 
 /**

@@ -53,10 +53,10 @@ export const actions = {
 			return fail(400, { message: 'Price must be a positive number' });
 		}
 
+
 		// Handle multiple media uploads (images and videos combined)
 		const mediaFiles = form.getAll('media');
 		const mediaUrls = [];
-
 		for (const file of mediaFiles) {
 			if (file && typeof file === 'object' && file.size > 0 && file.name) {
 				try {
@@ -65,12 +65,10 @@ export const actions = {
 					const isVideo = file.type.startsWith('video/');
 					const folder = isVideo ? 'videos' : 'images';
 					const fileName = `BlueprintRealEstate/${folder}/${timestamp}_${randomSuffix}_${file.name}`;
-
 					const { url } = await put(fileName, file, {
 						access: 'public',
 						token: BLOB_READ_WRITE_TOKEN
 					});
-
 					mediaUrls.push(url);
 				} catch (err) {
 					console.error('Media upload error:', err);
@@ -79,6 +77,28 @@ export const actions = {
 			}
 		}
 
+		// Handle PDF document uploads
+		const documentFiles = form.getAll('documents');
+		const documentUrls = [];
+		for (const file of documentFiles) {
+			if (file && typeof file === 'object' && file.size > 0 && file.name && file.type === 'application/pdf') {
+				try {
+					const timestamp = Date.now();
+					const randomSuffix = Math.random().toString(36).substring(2, 8);
+					const fileName = `BlueprintRealEstate/documents/${timestamp}_${randomSuffix}_${file.name}`;
+					const { url } = await put(fileName, file, {
+						access: 'public',
+						token: BLOB_READ_WRITE_TOKEN
+					});
+					documentUrls.push(url);
+				} catch (err) {
+					console.error('Document upload error:', err);
+					return fail(500, { message: `Failed to upload document: ${err.message}` });
+				}
+			}
+		}
+
+
 		// Build property request object (using supabaseAdmin since role is already verified)
 		const propertyData = {
 			title,
@@ -86,6 +106,7 @@ export const actions = {
 			price,
 			location,
 			media_urls: mediaUrls,
+			document_urls: documentUrls,
 			property_type_id,
 			listing_type,
 			agent_id: user.id,

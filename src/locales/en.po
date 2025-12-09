@@ -291,6 +291,7 @@ msgstr "About Us"
 #: src/lib/components/Footer.svelte
 #: src/lib/components/Header.svelte
 #: src/lib/components/Navigation.svelte
+#: src/lib/components/Navigation.svelte
 #: src/routes/admin/manageAgents/+page.svelte
 msgid "Contact"
 msgstr "Contact"
@@ -338,7 +339,6 @@ msgstr "Agent"
 msgid "Home Page"
 msgstr "Home Page"
 
-#: src/lib/components/Navigation.svelte
 #: src/lib/components/Navigation.svelte
 #: src/lib/components/Navigation.svelte
 #: src/lib/components/Navigation.svelte
@@ -409,7 +409,6 @@ msgstr "Toggle mobile menu"
 msgid "Agents"
 msgstr "Agents"
 
-#: src/lib/components/Navigation.svelte
 #: src/routes/login/+page.svelte
 #: src/routes/login/+page.svelte
 msgid "Login"
@@ -484,6 +483,7 @@ msgstr "Property"
 #: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "For Rent"
 msgstr "For Rent"
 
@@ -494,6 +494,7 @@ msgstr "For Rent"
 #: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "For Sale"
 msgstr "For Sale"
@@ -538,6 +539,7 @@ msgstr "by {0}"
 
 #: src/lib/components/SearchBar.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Search Location"
 msgstr "Search Location"
 
@@ -553,10 +555,12 @@ msgstr "Search"
 #: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Listing Type"
 msgstr "Listing Type"
 
 #: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "Sale or Rent"
 msgstr "Sale or Rent"
@@ -565,10 +569,12 @@ msgstr "Sale or Rent"
 #: src/routes/admin/manageProperty/[id]/+page.svelte
 #: src/routes/agent/[name]/manageProperty/[id]/+page.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Property Type"
 msgstr "Property Type"
 
 #: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "All Types"
 msgstr "All Types"
@@ -584,10 +590,12 @@ msgstr "Rooms"
 
 #: src/lib/components/SearchBar.svelte
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Any"
 msgstr "Any"
 
 #: src/lib/components/SearchBar.svelte
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "Price Range (€)"
 msgstr "Price Range (€)"
@@ -784,7 +792,7 @@ msgid "No agents available at the moment."
 msgstr "No agents available at the moment."
 
 #: src/routes/admin/manageAgents/+page.svelte
-#: src/routes/agents/+page.svelte
+#: src/routes/admin/manageAgents/+page.svelte
 msgid "View Properties"
 msgstr "View Properties"
 
@@ -837,6 +845,8 @@ msgid "{0} {1} found"
 msgstr "{0} {1} found"
 
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Filters"
 msgstr "Filters"
 
@@ -845,21 +855,26 @@ msgid "Clear all"
 msgstr "Clear all"
 
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "City, street..."
 msgstr "City, street..."
 
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "Minimum Rooms"
 msgstr "Minimum Rooms"
 
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Minimum price"
 msgstr "Minimum price"
 
 #: src/routes/listings/+page.svelte
+#: src/routes/listings/+page.svelte
 msgid "Maximum price"
 msgstr "Maximum price"
 
+#: src/routes/listings/+page.svelte
 #: src/routes/listings/+page.svelte
 msgid "Apply Filters"
 msgstr "Apply Filters"
@@ -1368,8 +1383,7 @@ msgstr "Edit"
 
 #: src/routes/admin/manageAgents/+page.svelte
 #: src/routes/admin/manageAgents/+page.svelte
-#: src/routes/admin/manageProperty/+page.svelte
-#: src/routes/agent/[name]/manageProperty/+page.svelte
+#: src/routes/admin/manageAgents/+page.svelte
 msgid "Delete"
 msgstr "Delete"
 
@@ -1408,9 +1422,11 @@ msgid "Actions"
 msgstr "Actions"
 
 #: src/routes/admin/manageAgents/+page.svelte
+#: src/routes/admin/manageAgents/+page.svelte
 msgid "Unknown"
 msgstr "Unknown"
 
+#: src/routes/admin/manageAgents/+page.svelte
 #: src/routes/admin/manageAgents/+page.svelte
 msgid "No email"
 msgstr "No email"
@@ -2069,7 +2085,10 @@ msgstr "Remove {0}"
 #. placeholder {1}: mediaPreviews.length > 1 ? 's' : ''
 #. placeholder {0}: mediaPreviews.length
 #. placeholder {1}: mediaPreviews.length > 1 ? 's' : ''
+#. placeholder {0}: documentPreviews.length
+#. placeholder {1}: documentPreviews.length > 1 ? 's' : ''
 #: src/routes/admin/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
 #: src/routes/agent/[name]/addProperty/+page.svelte
 msgid "{0} file{1} selected"
 msgstr "{0} file{1} selected"
@@ -2336,3 +2355,176 @@ msgstr "Agent Contact"
 #: src/lib/components/Footer.svelte
 msgid "Powered by <0>AlbScaling</0>"
 msgstr "Powered by <0>AlbScaling</0>"
+
+#~ msgid "Property Documents (PDF, Multiple)"
+#~ msgstr "Property Documents (PDF, Multiple)"
+
+#~ msgid "Upload PDF documents proving ownership, etc. (Visible only to admin)"
+#~ msgstr "Upload PDF documents proving ownership, etc. (Visible only to admin)"
+
+#~ msgid "Preview PDF"
+#~ msgstr "Preview PDF"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Preview"
+msgstr "Preview"
+
+#~ msgid "Download PDF"
+#~ msgstr "Download PDF"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Download"
+msgstr "Download"
+
+#~ msgid "Remove PDF"
+#~ msgstr "Remove PDF"
+
+#~ msgid "{0} PDF{1} selected"
+#~ msgstr "{0} PDF{1} selected"
+
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "No documents selected"
+msgstr "No documents selected"
+
+#. placeholder {0}: req.document_urls.length
+#: src/routes/admin/requests/+page.svelte
+msgid "Documents ({0})"
+msgstr "Documents ({0})"
+
+#~ msgid "PDF Document {0}"
+#~ msgstr "PDF Document {0}"
+
+#~ msgid "Open PDF"
+#~ msgstr "Open PDF"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Open"
+msgstr "Open"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "PDF Preview"
+msgstr "PDF Preview"
+
+#. placeholder {0}: i+1
+#: src/routes/admin/requests/+page.svelte
+msgid "Document {0}"
+msgstr "Document {0}"
+
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Property Documents (PDF, DOCX, etc. Multiple)"
+msgstr "Property Documents (PDF, DOCX, etc. Multiple)"
+
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Upload documents (PDF, DOCX, etc.) proving ownership, etc. (Visible only to admin)"
+msgstr "Upload documents (PDF, DOCX, etc.) proving ownership, etc. (Visible only to admin)"
+
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "Remove document"
+msgstr "Remove document"
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "DOCX/DOC file preview not supported. Use Preview/Open to view."
+msgstr "DOCX/DOC file preview not supported. Use Preview/Open to view."
+
+#: src/routes/admin/requests/+page.svelte
+#: src/routes/agent/[name]/addProperty/+page.svelte
+msgid "File preview not supported."
+msgstr "File preview not supported."
+
+#~ msgid "Shkodër"
+#~ msgstr "Shkodër"
+
+#~ msgid "Gjuhadol"
+#~ msgstr "Gjuhadol"
+
+#~ msgid "Parrucë"
+#~ msgstr "Parrucë"
+
+#~ msgid "Rus"
+#~ msgstr "Rus"
+
+#~ msgid "Dobraç"
+#~ msgstr "Dobraç"
+
+#~ msgid "Kiras"
+#~ msgstr "Kiras"
+
+#~ msgid "Velipojë"
+#~ msgstr "Velipojë"
+
+#~ msgid "Velipojë Beach"
+#~ msgstr "Velipojë Beach"
+
+#~ msgid "Blloku"
+#~ msgstr "Blloku"
+
+#~ msgid "Tirana e Re"
+#~ msgstr "Tirana e Re"
+
+#~ msgid "Don Bosko"
+#~ msgstr "Don Bosko"
+
+#~ msgid "Ali Demi"
+#~ msgstr "Ali Demi"
+
+#~ msgid "Kombinat"
+#~ msgstr "Kombinat"
+
+#~ msgid "Laprakë"
+#~ msgstr "Laprakë"
+
+#~ msgid "Selitë"
+#~ msgstr "Selitë"
+
+#~ msgid "Shëngjin"
+#~ msgstr "Shëngjin"
+
+#~ msgid "Rana e Hedhun"
+#~ msgstr "Rana e Hedhun"
+
+#~ msgid "Shëngjin Beach"
+#~ msgstr "Shëngjin Beach"
+
+#~ msgid "City & Neighborhood"
+#~ msgstr "City & Neighborhood"
+
+#~ msgid "Select location..."
+#~ msgstr "Select location..."
+
+#~ msgid "Done"
+#~ msgstr "Done"
+
+#: src/routes/listings/+page.svelte
+msgid "Active"
+msgstr "Active"
+
+#: src/routes/listings/+page.svelte
+msgid "Close filters"
+msgstr "Close filters"
+
+#: src/routes/listings/+page.svelte
+msgid "Clear All"
+msgstr "Clear All"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "<0/> Properties"
+msgstr "<0/> Properties"
+
+#: src/routes/admin/manageAgents/+page.svelte
+msgid "<0/> Pending"
+msgstr "<0/> Pending"

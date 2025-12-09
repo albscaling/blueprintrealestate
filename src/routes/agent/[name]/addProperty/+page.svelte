@@ -18,16 +18,17 @@
 	let accessToken = $state('');
 	let selectedFiles = $state([]);
 	let mediaPreviews = $state([]);
+	let documentFiles = $state([]);
+	let documentPreviews = $state([]);
 	let uploading = $state(false);
 	let propertyTypes = $state([]);
 	let selectedLocation = $state(null);
 	let userContact = $state(null);
 
+
 	function handleFileSelect(event) {
 		const files = Array.from(event.target.files || []);
 		selectedFiles = files;
-		
-		// Generate previews for both images and videos
 		mediaPreviews = [];
 		files.forEach((file) => {
 			const isVideo = file.type.startsWith('video/');
@@ -44,18 +45,36 @@
 		});
 	}
 
+
+	function handleDocumentSelect(event) {
+		const files = Array.from(event.target.files || []);
+		// Add new files to existing ones, avoiding duplicates by name
+		const existingNames = new Set(documentFiles.map(f => f.name));
+		const newFiles = files.filter(f => !existingNames.has(f.name));
+		documentFiles = [...documentFiles, ...newFiles];
+		documentPreviews = documentFiles.map((file) => ({ name: file.name, url: URL.createObjectURL(file), type: file.type }));
+	}
+
+
 	function removePreview(index) {
-		// Revoke object URL if it's a video
 		if (mediaPreviews[index]?.type === 'video') {
 			URL.revokeObjectURL(mediaPreviews[index].url);
 		}
 		mediaPreviews = mediaPreviews.filter((_, i) => i !== index);
 		selectedFiles = selectedFiles.filter((_, i) => i !== index);
-		
-		// Update the file input
 		const dt = new DataTransfer();
 		selectedFiles.forEach(file => dt.items.add(file));
 		const fileInput = document.getElementById('media');
+		if (fileInput) fileInput.files = dt.files;
+	}
+
+	function removeDocument(index) {
+		URL.revokeObjectURL(documentPreviews[index].url);
+		documentPreviews = documentPreviews.filter((_, i) => i !== index);
+		documentFiles = documentFiles.filter((_, i) => i !== index);
+		const dt = new DataTransfer();
+		documentFiles.forEach(file => dt.items.add(file));
+		const fileInput = document.getElementById('documents');
 		if (fileInput) fileInput.files = dt.files;
 	}
 
@@ -410,6 +429,7 @@
 			</div>
 		</div>
 
+
 		<!-- Media (Images & Videos) -->
 		<div>
 			<label class="block text-sm font-medium text-slate-700 mb-2" for="media">
@@ -425,7 +445,6 @@
 				class="mt-1 w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
 			/>
 			<p class="mt-1 text-xs text-slate-500">Accepts images and videos</p>
-			
 			{#if mediaPreviews.length > 0}
 				<div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-4">
 					{#each mediaPreviews as preview, index}
@@ -465,6 +484,96 @@
 				</p>
 			{:else}
 				<p class="mt-2 text-sm text-slate-500">No media selected</p>
+			{/if}
+		</div>
+
+
+		<!-- Property Documents (PDF, DOCX, etc.) -->
+		<div class="mt-8">
+			<label class="block text-sm font-medium text-slate-700 mb-2" for="documents">
+				Property Documents (PDF, DOCX, etc. Multiple)
+			</label>
+			<input
+				id="documents"
+				name="documents"
+				type="file"
+				accept="application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword"
+				multiple
+				onchange={handleDocumentSelect}
+				class="mt-1 w-full rounded-md border-slate-300 focus:border-slate-600 focus:ring-slate-600"
+			/>
+			<p class="mt-1 text-xs text-slate-500">Upload documents (PDF, DOCX, etc.) proving ownership, etc. (Visible only to admin)</p>
+			{#if documentPreviews.length > 0}
+				<div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+					{#each documentPreviews as doc, index}
+						<div class="relative group border rounded-lg p-3 bg-slate-50 flex flex-col items-start">
+							<div class="flex items-center gap-2 mb-2">
+								<svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+								</svg>
+								<span class="truncate flex-1">{doc.name}</span>
+							</div>
+							<div class="flex gap-3 mb-2">
+								{#if doc.name.endsWith('.pdf')}
+									<a href={doc.url} target="_blank" rel="noopener noreferrer" class="text-blue-600 underline text-xs" title="Preview">Preview</a>
+								{:else if doc.name.endsWith('.docx') || doc.name.endsWith('.doc')}
+									<a href={doc.url} target="_blank" rel="noopener noreferrer" class="text-blue-600 underline text-xs" title="Preview">Preview</a>
+								{:else}
+									<a href={doc.url} target="_blank" rel="noopener noreferrer" class="text-blue-600 underline text-xs" title="Open">Open</a>
+								{/if}
+								<button type="button" class="text-green-600 underline text-xs" title="Download" onclick={async () => {
+									try {
+										const response = await fetch(doc.url);
+										const blob = await response.blob();
+										const url = window.URL.createObjectURL(blob);
+										const a = document.createElement('a');
+										a.style.display = 'none';
+										a.href = url;
+										a.download = doc.name;
+										document.body.appendChild(a);
+										a.click();
+										window.URL.revokeObjectURL(url);
+										document.body.removeChild(a);
+									} catch (e) {
+										alert('Failed to download file.');
+									}
+								}}>Download</button>
+								<button
+									type="button"
+									onclick={() => removeDocument(index)}
+									class="ml-2 bg-red-600 text-white rounded-full p-1.5 hover:bg-red-700"
+									title="Remove document"
+								>
+									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+									</svg>
+								</button>
+							</div>
+							{#if doc.name.endsWith('.pdf')}
+								<iframe src={doc.url} class="w-full h-40 border rounded bg-white mt-2" style="min-width:200px;" title="PDF Preview"></iframe>
+							{:else if doc.name.endsWith('.docx') || doc.name.endsWith('.doc')}
+								<div class="flex items-center gap-2 mt-2 text-xs text-slate-600">
+									<svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+									</svg>
+									<span>DOCX/DOC file preview not supported. Use Preview/Open to view.</span>
+								</div>
+							{:else}
+								<div class="flex items-center gap-2 mt-2 text-xs text-slate-600">
+									<svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+									</svg>
+									<span>File preview not supported.</span>
+								</div>
+							{/if}
+						</div>
+					{/each}
+				</div>
+				<p class="mt-2 text-sm text-slate-600">
+					{documentPreviews.length} file{documentPreviews.length > 1 ? 's' : ''} selected
+				</p>
+			{:else}
+				<p class="mt-2 text-sm text-slate-500">No documents selected</p>
 			{/if}
 		</div>
 

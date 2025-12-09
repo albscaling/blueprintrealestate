@@ -5,13 +5,13 @@
 </script>
 
 <footer class="border-t border-slate-200 bg-slate-50">
-	<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-		<div class="grid grid-cols-1 gap-8 md:grid-cols-4">
+	<div class="mx-auto max-w-7xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8">
+		<div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
 			<!-- Brand -->
-			<div class="col-span-1 md:col-span-2">
+			<div class="col-span-1 sm:col-span-2 md:col-span-2">
 				<div class="flex items-center gap-3">
 					<img src="/logo.jpg" alt="Blueprint Real Estate Logo" class="h-10 w-10 rounded-lg object-cover" />
-					<span class="text-xl font-bold text-slate-900">Blueprint Real Estate</span>
+					<span class="text-lg sm:text-xl font-bold text-slate-900">Blueprint Real Estate</span>
 				</div>
 				<p class="mt-4 text-sm text-slate-600">
 					Your trusted partner in finding the perfect property. Professional real estate services

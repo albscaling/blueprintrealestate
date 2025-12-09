@@ -171,21 +171,21 @@
 				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/></svg>
 				Trusted Local Market
 			</span>
-			<h1 class="mt-4 text-5xl font-extrabold tracking-tight sm:text-6xl">Find Your Ideal Property</h1>
-			<p class="mt-5 text-lg text-slate-600">Discover homes, apartments, and commercial spaces across Albania—with clear details and modern search.</p>				<div class="mt-10"><SearchBar propertyTypes={propertyTypes} /></div>
+			<h1 class="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight lg:text-6xl">Find Your Ideal Property</h1>
+			<p class="mt-5 text-base sm:text-lg text-slate-600">Discover homes, apartments, and commercial spaces across Albania—with clear details and modern search.</p>				<div class="mt-10"><SearchBar propertyTypes={propertyTypes} /></div>
 
-			<div class="mt-10 grid grid-cols-3 gap-6 max-w-2xl mx-auto">
-				<div class="rounded-xl p-4 ring-1 ring-slate-200">
-					<div class="text-3xl font-bold text-slate-800">{(featuredProperties.length + recentProperties.length) || 0}+</div>
-					<div class="text-sm text-slate-500 mt-1">Properties</div>
+			<div class="mt-10 grid grid-cols-3 gap-3 sm:gap-6 max-w-2xl mx-auto">
+				<div class="rounded-xl p-3 sm:p-4 ring-1 ring-slate-200">
+					<div class="text-2xl sm:text-3xl font-bold text-slate-800">{(featuredProperties.length + recentProperties.length) || 0}+</div>
+					<div class="text-xs sm:text-sm text-slate-500 mt-1">Properties</div>
 				</div>
-				<div class="rounded-xl p-4 ring-1 ring-slate-200">
-					<div class="text-3xl font-bold text-slate-800">{propertyTypes.length}</div>
-					<div class="text-sm text-slate-500 mt-1">Categories</div>
+				<div class="rounded-xl p-3 sm:p-4 ring-1 ring-slate-200">
+					<div class="text-2xl sm:text-3xl font-bold text-slate-800">{propertyTypes.length}</div>
+					<div class="text-xs sm:text-sm text-slate-500 mt-1">Categories</div>
 				</div>
-				<div class="rounded-xl p-4 ring-1 ring-slate-200">
-					<div class="text-3xl font-bold text-slate-800">100+</div>
-					<div class="text-sm text-slate-500 mt-1">Happy Clients</div>
+				<div class="rounded-xl p-3 sm:p-4 ring-1 ring-slate-200">
+					<div class="text-2xl sm:text-3xl font-bold text-slate-800">100+</div>
+					<div class="text-xs sm:text-sm text-slate-500 mt-1">Happy Clients</div>
 				</div>
 			</div>			</div>
 		</div>
@@ -315,11 +315,11 @@
 		<section class="py-16 bg-slate-100 text-slate-800">
 			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 				<div class="text-center max-w-3xl mx-auto">
-					<h2 class="text-4xl font-bold">Ready to Find Your Ideal Property?</h2>
-					<p class="mt-4 text-lg text-slate-600">Start your search today and discover the perfect home or investment opportunity</p>
-					<div class="mt-8 flex justify-center gap-4">
-						<a href="/listings" class="bg-slate-800 text-white px-8 py-3 rounded-lg font-semibold hover:bg-slate-700 transition">Browse All Properties</a>
-						<a href="/login" class="border-2 border-slate-800 text-slate-800 px-8 py-3 rounded-lg font-semibold hover:bg-slate-200 transition">List Your Property</a>
+					<h2 class="text-3xl sm:text-4xl font-bold">Ready to Find Your Ideal Property?</h2>
+					<p class="mt-4 text-base sm:text-lg text-slate-600">Start your search today and discover the perfect home or investment opportunity</p>
+					<div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/listings" class="bg-slate-800 text-white px-6 sm:px-8 py-3 rounded-lg font-semibold hover:bg-slate-700 transition">Browse All Properties</a>
+						<a href="/login" class="border-2 border-slate-800 text-slate-800 px-6 sm:px-8 py-3 rounded-lg font-semibold hover:bg-slate-200 transition">List Your Property</a>
 					</div>
 				</div>
 			</div>
