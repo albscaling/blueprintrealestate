@@ -142,7 +142,7 @@
 								</div>
 								<div>
 									<div class="font-semibold text-slate-900">Email</div>
-									<div class="text-slate-600">ronronigjecaj13@gmail.com</div>
+									<div class="text-slate-600">ronigjecaj13@gmail.com</div>
 								</div>
 							</a>
 

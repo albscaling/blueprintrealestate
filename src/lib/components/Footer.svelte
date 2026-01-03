@@ -72,7 +72,7 @@
 			<div>
 				<h3 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-900">Contact</h3>
 				<ul class="space-y-2 text-sm text-slate-600">
-					<li>📧 ronronigjecaj13@gmail.com</li>
+					<li>📧 ronigjecaj13@gmail.com</li>
 					<li>📞 +355 69 453 2020</li>
 					<li>📍 Shkodër, Albania</li>
 				</ul>
