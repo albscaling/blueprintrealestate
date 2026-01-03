@@ -1,6 +1,9 @@
 <script>
 	import Navigation from '$lib/components/Navigation.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import img9 from '$lib/assets/content/images/img9.jpeg';
+	import img10 from '$lib/assets/content/images/img10.jpeg';
+	import img11 from '$lib/assets/content/images/img11.jpeg';
 </script>
 
 <svelte:head>
@@ -69,14 +72,14 @@
 			<!-- Image Grid -->
 			<div class="space-y-4">
 				<div class="bg-white rounded-xl shadow-sm overflow-hidden">
-					<img src="/src/lib/assets/content/images/img9.jpeg" alt="About us" class="w-full h-64 object-cover" />
+					<img src={img9} alt="About us" class="w-full h-64 object-cover" />
 				</div>
 				<div class="grid grid-cols-2 gap-4">
 					<div class="bg-white rounded-xl shadow-sm overflow-hidden">
-						<img src="/src/lib/assets/content/images/img10.jpeg" alt="Our service" class="w-full h-48 object-cover" />
+						<img src={img10} alt="Our service" class="w-full h-48 object-cover" />
 					</div>
 					<div class="bg-white rounded-xl shadow-sm overflow-hidden">
-						<img src="/src/lib/assets/content/images/img11.jpeg" alt="Our properties" class="w-full h-48 object-cover" />
+						<img src={img11} alt="Our properties" class="w-full h-48 object-cover" />
 					</div>
 				</div>
 			</div>
