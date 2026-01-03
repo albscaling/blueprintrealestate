@@ -86,14 +86,6 @@
 		if (minRooms) params.set('rooms', minRooms);
 		if (minPrice) params.set('priceMin', minPrice);
 		if (maxPrice) params.set('priceMax', maxPrice);
-		// Only include city if selected
-		if (selectedCity) {
-			params.set('city', selectedCity);
-		} 
-		// Only include neighborhoods if city is NOT selected
-		else if (selectedNeighborhoods.length > 0) {
-			params.set('neighborhoods', selectedNeighborhoods.join(','));
-		}
 		if (sortBy !== 'created_at_desc') params.set('sort', sortBy);
 		params.set('page', '1'); // Reset to first page
 		

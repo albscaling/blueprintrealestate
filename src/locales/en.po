@@ -793,6 +793,7 @@ msgstr "No agents available at the moment."
 
 #: src/routes/admin/manageAgents/+page.svelte
 #: src/routes/admin/manageAgents/+page.svelte
+#: src/routes/agents/+page.svelte
 msgid "View Properties"
 msgstr "View Properties"
 

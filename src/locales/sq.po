@@ -972,6 +972,7 @@ msgstr "Asnjë qytet"
 
 #: src/routes/admin/manageAgents/+page.svelte
 #: src/routes/admin/manageAgents/+page.svelte
+#: src/routes/agents/+page.svelte
 msgid "View Properties"
 msgstr "Shiko Pronat"
 
